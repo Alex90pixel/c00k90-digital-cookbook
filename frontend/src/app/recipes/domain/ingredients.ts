@@ -223,7 +223,7 @@ const TRAILING = new RegExp(String.raw`^(.+?)\s*[:–—-]?\s+(${QTY})\s*(?:de\s
 export function parseIngredientLines(text: string): Ingredient[] {
   const lines = splitLines(text);
   // "chicken, rice, peppers" on one line is a list too (but not "0,5 kg": no space after it).
-  const items = lines.length === 1 ? lines[0].split(/\s*[,;]\s+/) : lines;
+  const items = lines.length === 1 ? splitList(lines[0]) : lines;
   return items.filter(Boolean).map((raw) => {
     const line = raw.replace(/^[-•*·]\s*/, '');
     const leading = line.match(LEADING);
@@ -268,7 +268,7 @@ function splitOneLine(line: string): string[] {
   const sentences = line.split(/(?<=[.!?;])\s+(?=\p{L})/u);
   if (sentences.length >= 3) return sentences;
   // A list of short actions, without full stops.
-  const parts = line.split(/\s*[,;]\s+/);
+  const parts = splitList(line);
   if (parts.length >= 3 && parts.every((part) => part.split(/\s+/).length <= 5)) return parts;
   return [line];
 }
@@ -286,10 +286,37 @@ function splitLines(text: string): string[] {
  */
 export function withQuantity(ingredient: Ingredient): Ingredient {
   if (ingredient.qty?.trim() || !ingredient.name?.trim()) return ingredient;
-  const [parsed] = parseIngredientLines(ingredient.name);
+  // One ingredient: never split at its commas ("almonds (or hazelnuts, pistachios)").
+  const [parsed] = parseIngredientLines(ingredient.name.replace(/[,;]/g, '\u0000')).map((i) => ({
+    ...i,
+    name: i.name.replace(/\u0000/g, ','),
+  }));
   if (!parsed?.qty) return ingredient;
   // "2 tablespoons tbsp milk": drop a second unit word that repeats the first.
   const [first, ...rest] = parsed.name.split(/\s+/);
   const name = rest.length && knownUnit(first) === parsed.unit ? rest.join(' ') : parsed.name;
   return { ...ingredient, qty: parsed.qty, unit: parsed.unit, name };
+}
+
+/**
+ * Splits "chicken, rice; peppers" at commas and semicolons followed by a space, but not inside
+ * brackets: "almonds (or hazelnuts, pistachios)" stays one item.
+ */
+function splitList(line: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let current = '';
+  for (let i = 0; i < line.length; i++) {
+    const char = line[i];
+    if (char === '(' || char === '[') depth++;
+    else if ((char === ')' || char === ']') && depth > 0) depth--;
+    if (depth === 0 && (char === ',' || char === ';') && /\s/.test(line[i + 1] ?? '')) {
+      parts.push(current.trim());
+      current = '';
+      continue;
+    }
+    current += char;
+  }
+  parts.push(current.trim());
+  return parts.filter(Boolean);
 }

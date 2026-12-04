@@ -212,3 +212,23 @@ describe('withQuantity', () => {
     expect(withQuantity(salt)).toBe(salt);
   });
 });
+
+describe('commas inside brackets', () => {
+  it('keeps one ingredient whole when its name has a comma in brackets', () => {
+    expect(
+      withQuantity({
+        qty: '',
+        unit: '',
+        name: '150 grams whole almonds (or hazelnuts, pistachios)',
+      }),
+    ).toEqual({ qty: '150', unit: 'g', name: 'whole almonds (or hazelnuts, pistachios)' });
+  });
+
+  it('does not split a pasted line at commas inside brackets', () => {
+    expect(parseIngredientLines('almonds (or hazelnuts, pistachios), 2 eggs, salt')).toEqual([
+      { qty: '', unit: '', name: 'almonds (or hazelnuts, pistachios)' },
+      { qty: '2', unit: '', name: 'eggs' },
+      { qty: '', unit: '', name: 'salt' },
+    ]);
+  });
+});
