@@ -450,6 +450,8 @@ export const es: Translations = {
     sendFooter: 'De mi recetario C00K90 💛 cookbook.antdevlabs.com',
     extras: '✨ Combina bien con',
     showMetric: '📏 Ver en sistema métrico',
+    changeUnits: '📏 Cambiar unidades',
+    cookStepByStep: 'Cocinar paso a paso',
     showUs: '📏 Mostrar en unidades de EE. UU. (tazas, oz, °F)',
     usHint: 'Gramos y mililitros en onzas, tazas y cucharas; °C en °F',
     originalUnits: '↩ Unidades originales',

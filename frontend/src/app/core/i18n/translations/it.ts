@@ -449,6 +449,8 @@ export const it: Translations = {
     sendFooter: 'Dal mio ricettario C00K90 💛 cookbook.antdevlabs.com',
     extras: '✨ Si abbina bene con',
     showMetric: '📏 Mostra in sistema metrico',
+    changeUnits: '📏 Cambia unità',
+    cookStepByStep: 'Cucina passo passo',
     showUs: '📏 Mostra in unità USA (tazze, oz, °F)',
     usHint: 'Grammi e millilitri in once, tazze e cucchiai; °C in °F',
     originalUnits: '↩ Unità originali',

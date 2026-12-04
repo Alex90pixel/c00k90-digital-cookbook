@@ -115,17 +115,6 @@
         <!-- The less frequent actions, in a menu so the recipe stays calm to look at. -->
         <ng-template #moreMenu>
           <div class="more-menu" cdkMenu>
-            @if (r.steps?.length) {
-              <button type="button" cdkMenuItem (cdkMenuItemTriggered)="openCookMode(r)">
-                👩‍🍳 {{ 'cookMode.open' | t }}
-              </button>
-            }
-            @if (ingredients().length) {
-              <button type="button" cdkMenuItem (cdkMenuItemTriggered)="openShoppingList(r)">
-                🛒 {{ 'shopping.open' | t }}
-              </button>
-            }
-            <hr />
             <button type="button" cdkMenuItem (cdkMenuItemTriggered)="addToCollection(r)">
               {{ 'collections.addButton' | t }}
             </button>
@@ -208,35 +197,43 @@
       <section>
         <h3 class="section-heading">
           {{ 'detail.ingredients' | t }}
-          @if (convertTo(); as to) {
-            <button
-              type="button"
-              class="cook-icon"
-              [class.on]="metric()"
-              [attr.aria-pressed]="metric()"
-              [attr.aria-label]="
-                (metric()
-                  ? 'detail.originalUnits'
-                  : to === 'us'
-                    ? 'detail.showUs'
-                    : 'detail.showMetric'
-                ) | t
-              "
-              [title]="
-                ((metric()
-                  ? 'detail.originalUnits'
-                  : to === 'us'
-                    ? 'detail.showUs'
-                    : 'detail.showMetric'
-                ) | t) +
-                ': ' +
-                ((to === 'us' ? 'detail.usHint' : 'detail.metricHint') | t)
-              "
-              (click)="metric.set(!metric())"
-            >
-              📏
-            </button>
-          }
+          <!-- Tools with words on them, so nobody has to guess what an icon does. -->
+          <span class="section-tools">
+            @if (ingredients().length) {
+              <button type="button" class="tool-pill" (click)="openShoppingList(r)">
+                🛒 {{ 'shopping.open' | t }}
+              </button>
+            }
+            @if (convertTo(); as to) {
+              <button
+                type="button"
+                class="tool-pill"
+                [class.on]="metric()"
+                [attr.aria-pressed]="metric()"
+                [attr.aria-label]="
+                  (metric()
+                    ? 'detail.originalUnits'
+                    : to === 'us'
+                      ? 'detail.showUs'
+                      : 'detail.showMetric'
+                  ) | t
+                "
+                [title]="
+                  ((metric()
+                    ? 'detail.originalUnits'
+                    : to === 'us'
+                      ? 'detail.showUs'
+                      : 'detail.showMetric'
+                  ) | t) +
+                  ': ' +
+                  ((to === 'us' ? 'detail.usHint' : 'detail.metricHint') | t)
+                "
+                (click)="metric.set(!metric())"
+              >
+                {{ (metric() ? 'detail.originalUnits' : 'detail.changeUnits') | t }}
+              </button>
+            }
+          </span>
         </h3>
         <ul class="ingredients-grid">
           @for (ingredient of ingredients(); track $index) {
@@ -256,15 +253,16 @@
         <h3 class="section-heading">
           {{ 'detail.steps' | t }}
           @if (r.steps?.length) {
-            <button
-              type="button"
-              class="cook-icon"
-              [attr.aria-label]="'cookMode.open' | t"
-              [title]="('cookMode.open' | t) + ': ' + ('cookMode.hint' | t)"
-              (click)="openCookMode(r)"
-            >
-              👩‍🍳
-            </button>
+            <span class="section-tools">
+              <button
+                type="button"
+                class="tool-pill cook-pill"
+                [title]="'cookMode.hint' | t"
+                (click)="openCookMode(r)"
+              >
+                👩‍🍳 {{ 'detail.cookStepByStep' | t }}
+              </button>
+            </span>
           }
         </h3>
         <ol class="steps-list">

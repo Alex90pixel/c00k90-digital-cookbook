@@ -446,6 +446,8 @@ export const en = {
     sendFooter: 'From my C00K90 cookbook 💛 cookbook.antdevlabs.com',
     extras: '✨ Goes well with',
     showMetric: '📏 Show in metric',
+    changeUnits: '📏 Change units',
+    cookStepByStep: 'Cook step by step',
     showUs: '📏 Show in US units (cups, oz, °F)',
     usHint: 'Grams and millilitres in ounces, cups and spoons; °C in °F',
     originalUnits: '↩ Original units',

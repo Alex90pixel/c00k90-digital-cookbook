@@ -460,6 +460,8 @@ export const ro: Translations = {
     sendFooter: 'Din cartea mea de rețete C00K90 💛 cookbook.antdevlabs.com',
     extras: '✨ Merge bine cu',
     showMetric: '📏 Arată în sistem metric',
+    changeUnits: '📏 Schimbă unitățile',
+    cookStepByStep: 'Gătește pas cu pas',
     showUs: '📏 Arată în unități americane (căni, uncii, °F)',
     usHint: 'Grame și mililitri în uncii, căni și linguri; °C în °F',
     originalUnits: '↩ Unitățile originale',
