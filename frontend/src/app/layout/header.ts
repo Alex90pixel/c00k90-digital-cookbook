@@ -51,6 +51,9 @@ export class Header {
     }),
   );
 
+  /** "New Recipe" belongs to My Recipes, where the cook adds and manages their own recipes. */
+  protected readonly onMyRecipes = computed(() => this.path() === '/');
+
   protected onSearch(event: Event): void {
     this.store.search.set((event.target as HTMLInputElement).value);
   }

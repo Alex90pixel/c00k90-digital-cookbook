@@ -36,14 +36,16 @@
     <!-- Outside the nav: on phones the nav scrolls sideways, and iPhone hides anything floating
          that sits inside a scrolling box. -->
     <div class="header-actions">
-      <button
-        type="button"
-        class="btn-new"
-        [attr.aria-label]="'header.newRecipe' | t"
-        (click)="dialogs.openForm()"
-      >
-        <span class="plus-icon" aria-hidden="true">🍳</span> {{ 'header.newRecipe' | t }}
-      </button>
+      @if (onMyRecipes()) {
+        <button
+          type="button"
+          class="btn-new"
+          [attr.aria-label]="'header.newRecipe' | t"
+          (click)="dialogs.openForm()"
+        >
+          <span class="plus-icon" aria-hidden="true">🍳</span> {{ 'header.newRecipe' | t }}
+        </button>
+      }
       <app-account-menu class="account-menu" />
     </div>
   </div>
