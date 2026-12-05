@@ -2,7 +2,7 @@ import { CookbookOptions, CookbookSection, CookbookStyle } from '../models/cookb
 import { CATEGORIES } from '../models/recipe.constants';
 import { Ingredient, Recipe } from '../models/recipe.model';
 import { totalMinutes } from './diets';
-import { formatQuantity, parseQuantity } from './ingredients';
+import { formatQuantity, formatRange, parseQuantity, quantityRange } from './ingredients';
 import { recipeImages, safeImageUrl } from './recipe-images';
 
 const FONTS =
@@ -85,8 +85,13 @@ const CONTENTS_ROWS: Record<CookbookStyle, number> = {
 };
 
 function quantity(ingredient: Ingredient): string {
+  const range = quantityRange(ingredient.qty);
   const value = parseQuantity(ingredient.qty);
-  const qty = value === null ? (ingredient.qty ?? '') : formatQuantity(value);
+  const qty = range
+    ? formatRange(range.low, range.high)
+    : value === null
+      ? (ingredient.qty ?? '')
+      : formatQuantity(value);
   return [qty, ingredient.unit].filter((part) => part?.trim()).join(' ');
 }
 

@@ -94,3 +94,13 @@ describe('toUs', () => {
     expect(usesMetricUnits([{ qty: '2', unit: '', name: 'eggs' }], ['Mix.'])).toBe(false);
   });
 });
+
+describe('ranges in unit conversion', () => {
+  it('converts both ends of a range', () => {
+    expect(toUs({ qty: '100-150', unit: 'g', name: 'flour' })).toEqual({
+      qty: '3½–5¼',
+      unit: 'oz',
+      name: 'flour',
+    });
+  });
+});

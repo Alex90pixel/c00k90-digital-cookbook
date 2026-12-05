@@ -1,4 +1,6 @@
 import {
+  formatRange,
+  quantityRange,
   withQuantity,
   formatQuantity,
   parseIngredientLines,
@@ -235,6 +237,28 @@ describe('commas inside brackets', () => {
       { qty: '', unit: '', name: 'almonds (or hazelnuts, pistachios)' },
       { qty: '2', unit: '', name: 'eggs' },
       { qty: '', unit: '', name: 'salt' },
+    ]);
+  });
+});
+
+describe('quantity ranges', () => {
+  it('reads "2–3", "2-3" and "½ - 1"', () => {
+    expect(quantityRange('2–3')).toEqual({ low: 2, high: 3 });
+    expect(quantityRange('2-3')).toEqual({ low: 2, high: 3 });
+    expect(quantityRange('½ - 1')).toEqual({ low: 0.5, high: 1 });
+    expect(quantityRange('200')).toBeNull();
+    expect(formatRange(4, 6)).toBe('4–6');
+  });
+
+  it('scales both ends and uses the larger one for totals', () => {
+    expect(scaleIngredients([{ qty: '2-3', unit: '', name: 'onions' }], 2)[0].qty).toBe('4–6');
+    expect(parseQuantity('2–3')).toBe(3);
+  });
+
+  it('understands a range when pasting', () => {
+    expect(parseIngredientLines('2-3 cepe\nusturoi 2 - 3 căței')).toEqual([
+      { qty: '2–3', unit: '', name: 'cepe' },
+      { qty: '2–3', unit: 'cloves', name: 'usturoi' },
     ]);
   });
 });

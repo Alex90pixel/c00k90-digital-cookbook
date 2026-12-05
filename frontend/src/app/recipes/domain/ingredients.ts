@@ -156,6 +156,30 @@ export function splitLeadingUnit(name: string): { unit: string; name: string } |
  */
 export function parseQuantity(qty: string | number | undefined): number | null {
   if (typeof qty === 'number') return Number.isFinite(qty) ? qty : null;
+  // "2–3": the larger amount, so a shopping list or a nutrition estimate is never short.
+  const range = quantityRange(qty);
+  if (range) return range.high;
+  return parseSingle(qty);
+}
+
+/** A range like "2–3", "2-3", "½ – 1": its two ends, or null when it isn't a range. */
+export function quantityRange(qty: string | undefined): { low: number; high: number } | null {
+  const parts = (qty ?? '').split(/\s*[–—-]\s*/);
+  if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim()) return null;
+  const low = parseSingle(parts[0]);
+  const high = parseSingle(parts[1]);
+  if (low === null || high === null) return null;
+  return low <= high ? { low, high } : { low: high, high: low };
+}
+
+/** "2–3" written the kitchen way; a single amount when both ends are the same. */
+export function formatRange(low: number, high: number): string {
+  const a = formatQuantity(low);
+  const b = formatQuantity(high);
+  return a === b ? a : `${a}–${b}`;
+}
+
+function parseSingle(qty: string | undefined): number | null {
   const text = (qty ?? '')
     .trim()
     .replace(',', '.')
@@ -203,13 +227,18 @@ export function formatQuantity(value: number): string {
 /** Scales every numeric quantity by `factor`; quantities like "a pinch" stay as they are. */
 export function scaleIngredients(ingredients: readonly Ingredient[], factor: number): Ingredient[] {
   return ingredients.map((ingredient) => {
+    // "2–3 onions" for twice as many people: "4–6 onions".
+    const range = quantityRange(ingredient.qty);
+    if (range) return { ...ingredient, qty: formatRange(range.low * factor, range.high * factor) };
     const qty = parseQuantity(ingredient.qty);
     return qty === null ? { ...ingredient } : { ...ingredient, qty: formatQuantity(qty * factor) };
   });
 }
 
-/** A quantity as people type it: 200, 0.5, 0,5, 1/2, 1½, ½. */
-const QTY = String.raw`\d+(?:[.,]\d+)?(?:\s*\/\s*\d+)?[⅛¼⅓⅜½⅝⅔¾⅞]?|[⅛¼⅓⅜½⅝⅔¾⅞]`;
+/** One amount as people type it: 200, 0.5, 0,5, 1/2, 1½, ½. */
+const AMOUNT = String.raw`(?:\d+(?:[.,]\d+)?(?:\s*\/\s*\d+)?[⅛¼⅓⅜½⅝⅔¾⅞]?|[⅛¼⅓⅜½⅝⅔¾⅞])`;
+/** An amount or a range of amounts: 2, 2–3, 2-3, ½ - 1. */
+const QTY = String.raw`${AMOUNT}(?:\s*[–—-]\s*${AMOUNT})?`;
 /** Quantity first: "200g flour", "2 eggs", "1/2 tsp salt". */
 const LEADING = new RegExp(String.raw`^(${QTY})\s*(?:de\s+)?(\p{L}*)\.?\s*(.*)$`, 'u');
 /** Quantity last: "flour 200 g", "eggs: 2", "milk - 300ml", "făină 200 gr". */
@@ -230,14 +259,15 @@ export function parseIngredientLines(text: string): Ingredient[] {
     if (leading) {
       const [, qty, word, rest] = leading;
       const unit = word ? knownUnit(word) : '';
-      if (unit !== null) return { qty, unit, name: (rest || unit).trim() };
-      return { qty, unit: '', name: `${word} ${rest}`.trim() };
+      if (unit !== null) return { qty: tidyQty(qty), unit, name: (rest || unit).trim() };
+      return { qty: tidyQty(qty), unit: '', name: `${word} ${rest}`.trim() };
     }
     const trailing = line.match(TRAILING);
     if (trailing) {
       const [, name, qty, word] = trailing;
       const unit = word ? knownUnit(word) : '';
-      if (unit !== null) return { qty, unit, name: name.replace(/[,:–—-]+$/, '').trim() };
+      if (unit !== null)
+        return { qty: tidyQty(qty), unit, name: name.replace(/[,:–—-]+$/, '').trim() };
     }
     return { qty: '', unit: '', name: line };
   });
@@ -319,4 +349,9 @@ function splitList(line: string): string[] {
   }
   parts.push(current.trim());
   return parts.filter(Boolean);
+}
+
+/** "2 - 3" → "2–3"; a single amount stays as typed. */
+function tidyQty(qty: string): string {
+  return qty.replace(/\s*[–—-]\s*/, '–');
 }

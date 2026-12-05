@@ -1,5 +1,11 @@
 import { Ingredient } from '../models/recipe.model';
-import { formatQuantity, knownUnit, parseQuantity, splitLeadingUnit } from './ingredients';
+import {
+  formatQuantity,
+  knownUnit,
+  parseQuantity,
+  quantityRange,
+  splitLeadingUnit,
+} from './ingredients';
 
 interface Conversion {
   unit: 'g' | 'ml';
@@ -48,7 +54,9 @@ export function toMetric(ingredient: Ingredient): Ingredient {
   const conversion = conversionFor(leading?.unit ?? ingredient.unit ?? '');
   const qty = parseQuantity(ingredient.qty);
   if (conversion && qty !== null) {
-    const amount = metricAmount(qty * conversion.factor, conversion.unit);
+    const amount = convertRange(ingredient.qty, qty, (value) =>
+      metricAmount(value * conversion.factor, conversion.unit),
+    );
     return { ...amount, name: convertSizes(leading?.name ?? ingredient.name ?? '') };
   }
   const name = convertSizes(ingredient.name ?? '');
@@ -118,7 +126,10 @@ export function toUs(ingredient: Ingredient): Ingredient {
   const metric = FROM_METRIC[unit];
   const qty = parseQuantity(ingredient.qty);
   if (!metric || qty === null) return ingredient;
-  return { ...ingredient, ...usAmount(qty * metric.factor, metric.kind) };
+  return {
+    ...ingredient,
+    ...convertRange(ingredient.qty, qty, (value) => usAmount(value * metric.factor, metric.kind)),
+  };
 }
 
 /** "Bake at 180°C" → "Bake at 350°F" (rounded to 25 °F, the way ovens are marked). */
@@ -135,4 +146,21 @@ export function usesMetricUnits(
   steps: readonly string[],
 ): boolean {
   return ingredients.some((i) => toUs(i) !== i) || steps.some((s) => stepToUs(s) !== s);
+}
+
+/**
+ * Converts an amount, or both ends of a range ("100–150 g" → "3½–5¼ oz"). When the two ends would
+ * end up in different units (e.g. ml and cups), only the larger amount is kept.
+ */
+function convertRange(
+  qty: string | undefined,
+  value: number,
+  convert: (value: number) => { qty: string; unit: string },
+): { qty: string; unit: string } {
+  const range = quantityRange(qty);
+  if (!range) return convert(value);
+  const low = convert(range.low);
+  const high = convert(range.high);
+  if (low.unit !== high.unit) return high;
+  return { qty: low.qty === high.qty ? high.qty : `${low.qty}–${high.qty}`, unit: high.unit };
 }
