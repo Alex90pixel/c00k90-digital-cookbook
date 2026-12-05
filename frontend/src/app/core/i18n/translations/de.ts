@@ -513,6 +513,10 @@ export const de: Translations = {
     hideFailed: '⚠️ Ausblenden nicht möglich: {error}',
   },
   form: {
+    ingredientsTip:
+      'Keine Sorge 😉 Schreib einfach alles hin, in Zeilen oder mit Kommas, den Rest machen wir.',
+    stepsTip:
+      'Keine Sorge 😉 Schreib alle Schritte auf einmal, mit einem Punkt nach jedem oder in Zeilen, wir teilen sie auf.',
     totalTime: '⏱ Gesamtzeit',
     estimatedAuto: 'aus den Schritten geschätzt, du kannst sie ändern',
     quickTitle: '⚡ Für mich ausfüllen (optional)',
@@ -565,7 +569,7 @@ export const de: Translations = {
     cover: 'Titelbild',
     removePhoto: 'Foto {number} entfernen',
     ingredients: 'Zutaten',
-    ingredientsPlaceholder: 'Zutat eingeben und Enter drücken oder die ganze Liste einfügen',
+    ingredientsPlaceholder: 'Füge die ganze Liste ein, oder tippe eine Zutat und drücke Enter',
     addIngredients: '＋ Zur Liste hinzufügen',
     qty: 'Menge',
     quantity: 'Menge',
@@ -573,7 +577,7 @@ export const de: Translations = {
     ingredientName: 'Name der Zutat',
     removeIngredient: 'Zutat {number} entfernen',
     steps: 'Schritte',
-    stepsPlaceholder: 'Schritt eingeben und Enter drücken oder alle Schritte einfügen',
+    stepsPlaceholder: 'Füge alle Schritte ein, oder tippe einen und drücke Enter',
     addSteps: '＋ Zu den Schritten hinzufügen',
     stepPlaceholder: 'Beschreibe Schritt {number}…',
     stepLabel: 'Schritt {number}',

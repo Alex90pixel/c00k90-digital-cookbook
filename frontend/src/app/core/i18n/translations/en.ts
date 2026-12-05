@@ -506,6 +506,10 @@ export const en = {
     hideFailed: '⚠️ Could not hide: {error}',
   },
   form: {
+    ingredientsTip:
+      "Don't worry 😉 Just write everything, on separate lines or with commas, and we'll do the rest.",
+    stepsTip:
+      "Don't worry 😉 Write all the steps at once, with a full stop after each or on separate lines, and we'll split them.",
     totalTime: '⏱ Total time',
     estimatedAuto: 'estimated from the steps, change it if you like',
     quickTitle: '⚡ Fill it in for me (optional)',
@@ -557,7 +561,7 @@ export const en = {
     cover: 'Cover',
     removePhoto: 'Remove photo {number}',
     ingredients: 'Ingredients',
-    ingredientsPlaceholder: 'Type an ingredient and press Enter, or paste the whole list',
+    ingredientsPlaceholder: 'Paste the whole list, or type one and press Enter',
     addIngredients: '＋ Add to the list',
     qty: 'Qty',
     quantity: 'Quantity',
@@ -565,7 +569,7 @@ export const en = {
     ingredientName: 'Ingredient name',
     removeIngredient: 'Remove ingredient {number}',
     steps: 'Steps',
-    stepsPlaceholder: 'Type a step and press Enter, or paste all the steps',
+    stepsPlaceholder: 'Paste all the steps, or type one and press Enter',
     addSteps: '＋ Add to the steps',
     stepPlaceholder: 'Describe step {number}…',
     stepLabel: 'Step {number}',

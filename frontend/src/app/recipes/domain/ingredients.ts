@@ -246,7 +246,7 @@ export function parseIngredientLines(text: string): Ingredient[] {
 /**
  * Parses pasted steps: one per line, without numbering ("1.", "2)") or bullets ("-", "•").
  * Text pasted as a single line is split too, when it clearly holds several steps:
- * "1. Mix 2. Fry", three or more sentences, or a short list like "wash rice, chop chicken, boil rice".
+ * "1. Mix 2. Fry", two or more sentences, or a short list like "wash rice, chop chicken, boil rice".
  */
 export function parseStepLines(text: string): string[] {
   const lines = splitLines(text);
@@ -266,7 +266,7 @@ function splitOneLine(line: string): string[] {
   const numbered = line.split(/\s+(?=\d+[.)]\s)/);
   if (numbered.length > 1) return numbered;
   const sentences = line.split(/(?<=[.!?;])\s+(?=\p{L})/u);
-  if (sentences.length >= 3) return sentences;
+  if (sentences.length >= 2) return sentences;
   // A list of short actions, without full stops.
   const parts = splitList(line);
   if (parts.length >= 3 && parts.every((part) => part.split(/\s+/).length <= 5)) return parts;

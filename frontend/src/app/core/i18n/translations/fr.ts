@@ -514,6 +514,10 @@ export const fr: Translations = {
     hideFailed: '⚠️ Impossible de masquer : {error}',
   },
   form: {
+    ingredientsTip:
+      "Pas de souci 😉 Écrivez tout comme ça vient, sur des lignes ou avec des virgules, on s'occupe du reste.",
+    stepsTip:
+      "Pas de souci 😉 Écrivez toutes les étapes d'un coup, avec un point après chacune ou sur des lignes, on les sépare.",
     totalTime: '⏱ Temps total',
     estimatedAuto: "estimé d'après les étapes, modifiable",
     quickTitle: '⚡ Remplis-la pour moi (facultatif)',
@@ -565,7 +569,7 @@ export const fr: Translations = {
     cover: 'Couverture',
     removePhoto: 'Retirer la photo {number}',
     ingredients: 'Ingrédients',
-    ingredientsPlaceholder: 'Tapez un ingrédient et appuyez sur Entrée, ou collez toute la liste',
+    ingredientsPlaceholder: 'Collez toute la liste, ou tapez-en un et appuyez sur Entrée',
     addIngredients: '＋ Ajouter à la liste',
     qty: 'Qté',
     quantity: 'Quantité',
@@ -573,7 +577,7 @@ export const fr: Translations = {
     ingredientName: "Nom de l'ingrédient",
     removeIngredient: "Retirer l'ingrédient {number}",
     steps: 'Étapes',
-    stepsPlaceholder: 'Tapez une étape et appuyez sur Entrée, ou collez toutes les étapes',
+    stepsPlaceholder: 'Collez toutes les étapes, ou tapez-en une et appuyez sur Entrée',
     addSteps: '＋ Ajouter aux étapes',
     stepPlaceholder: "Décrivez l'étape {number}…",
     stepLabel: 'Étape {number}',

@@ -520,6 +520,10 @@ export const ro: Translations = {
     hideFailed: '⚠️ Nu am putut ascunde: {error}',
   },
   form: {
+    ingredientsTip:
+      'Nu-ți face griji 😉 Scrie tot cum îți vine, pe rânduri sau cu virgule, și noi facem restul.',
+    stepsTip:
+      'Nu-ți face griji 😉 Scrie toți pașii deodată, cu punct după fiecare sau pe rânduri, și noi îi despărțim.',
     totalTime: '⏱ Timp total',
     estimatedAuto: 'estimat din pași, îl poți schimba',
     quickTitle: '⚡ Completează-mi rețeta (opțional)',
@@ -570,7 +574,7 @@ export const ro: Translations = {
     cover: 'Copertă',
     removePhoto: 'Șterge fotografia {number}',
     ingredients: 'Ingrediente',
-    ingredientsPlaceholder: 'Scrie un ingredient și apasă Enter, sau lipește toată lista',
+    ingredientsPlaceholder: 'Lipește toată lista, sau scrie câte unul și apasă Enter',
     addIngredients: '＋ Adaugă în listă',
     qty: 'Cant.',
     quantity: 'Cantitate',
@@ -578,7 +582,7 @@ export const ro: Translations = {
     ingredientName: 'Numele ingredientului',
     removeIngredient: 'Șterge ingredientul {number}',
     steps: 'Pași',
-    stepsPlaceholder: 'Scrie un pas și apasă Enter, sau lipește toți pașii',
+    stepsPlaceholder: 'Lipește toți pașii, sau scrie câte unul și apasă Enter',
     addSteps: '＋ Adaugă la pași',
     stepPlaceholder: 'Descrie pasul {number}…',
     stepLabel: 'Pasul {number}',

@@ -149,13 +149,19 @@ describe('parseStepLines on one line', () => {
     ]);
   });
 
-  it('keeps one step with a comma or two sentences as it is', () => {
+  it('keeps one step with a comma as it is, and splits two sentences', () => {
     expect(parseStepLines('Add the flour, then stir well')).toEqual([
       'Add the flour, then stir well',
     ]);
     expect(parseStepLines('Bake 30 minutes. Let it cool.')).toEqual([
-      'Bake 30 minutes. Let it cool.',
+      'Bake 30 minutes.',
+      'Let it cool.',
     ]);
+    expect(
+      parseStepLines(
+        'Fierbem pastele si in alta tigaie prajim kaizerul. Punem peste kaizer sosul de rosii si amestecam.',
+      ),
+    ).toHaveLength(2);
   });
 });
 

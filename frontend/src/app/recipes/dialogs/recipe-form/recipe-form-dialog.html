@@ -137,6 +137,9 @@
         (paste)="afterPaste('ingredients')"
         (blur)="addPastedIngredients()"
       ></textarea>
+      <p class="paste-tip" [class.gone]="model().ingredients.length" aria-live="polite">
+        {{ 'form.ingredientsTip' | t }}
+      </p>
       <button
         type="button"
         class="btn-add-row"
@@ -195,6 +198,9 @@
         (paste)="afterPaste('steps')"
         (blur)="addPastedSteps()"
       ></textarea>
+      <p class="paste-tip" [class.gone]="model().steps.length" aria-live="polite">
+        {{ 'form.stepsTip' | t }}
+      </p>
       <button
         type="button"
         class="btn-add-row"

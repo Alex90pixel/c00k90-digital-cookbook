@@ -431,3 +431,28 @@ fieldset {
 .estimated {
   margin: 4px 0 0;
 }
+
+// "Don't worry, write it all at once": shown while the list is empty, fades away after the first item.
+.paste-tip {
+  max-height: 80px;
+  margin: 6px 0 8px;
+  overflow: hidden;
+  color: var(--text-mid);
+  font-size: 13px;
+  line-height: 1.5;
+  transition:
+    opacity 0.6s ease,
+    max-height 0.6s ease,
+    margin 0.6s ease;
+
+  &.gone {
+    max-height: 0;
+    margin: 0;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paste-tip {
+    transition: none;
+  }
+}
