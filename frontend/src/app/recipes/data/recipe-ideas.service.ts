@@ -1,3 +1,4 @@
+import { LANGUAGE_NAMES } from '../../core/i18n/language-names';
 import { AiUsageService } from '../../core/ai/ai-usage.service';
 import { lazyImport } from '../../core/app-update/stale-chunk';
 import { Injectable, inject } from '@angular/core';
@@ -18,15 +19,6 @@ const OPTION_PROMPTS: Record<IdeaOption, string> = {
   onePot: 'Each recipe must be cooked in a single pot, pan or tray, so there is little washing up.',
   kids: 'Make them kid-friendly: mild, simple flavours, nothing spicy.',
   protein: 'Make them high in protein (at least 25 g per serving).',
-};
-
-const LANGUAGE_NAMES: Record<string, string> = {
-  en: 'English',
-  ro: 'Romanian',
-  es: 'Spanish',
-  fr: 'French',
-  it: 'Italian',
-  de: 'German',
 };
 
 /**

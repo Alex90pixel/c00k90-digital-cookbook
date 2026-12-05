@@ -254,11 +254,10 @@ export class RecipeFormDialog {
     this.enriching.set(true);
     this.enrichStatus.set('form.enriching');
     try {
-      const result = await this.enricher.enrich({
-        name: value.name,
-        ingredients,
-        steps: value.steps,
-      });
+      const result = await this.enricher.enrich(
+        { name: value.name, ingredients, steps: value.steps },
+        this.i18n.language(),
+      );
       this.model.update((v) => ({
         ...v,
         description: v.description.trim() || result.description,
