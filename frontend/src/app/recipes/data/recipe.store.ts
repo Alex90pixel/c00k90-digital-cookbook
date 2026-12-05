@@ -14,6 +14,7 @@ import {
 } from '../domain/filters';
 import { EXAMPLE_VERSION, toBlueberries } from '../domain/example-recipe';
 import { formToRecipeData } from '../domain/recipe-form';
+import { pickSurprise } from '../domain/surprise';
 import { recipeStoragePaths } from '../domain/recipe-images';
 import { matchesSearch } from '../domain/search';
 import { sortRecipes } from '../domain/sort';
@@ -76,11 +77,19 @@ export class RecipeStore {
   readonly sort = signal<RecipeSort>('recent');
   /** Set by the guide to open "More filters" above the recipes. */
   readonly openMoreFilters = signal(false);
-  /** Changing it gives "Surprise me" a new random order. */
+  /** Changing it gives a new random order (for a "random" sort saved before "Surprise me" opened a recipe). */
   readonly shuffleSeed = signal(Date.now());
+  private lastSurpriseId: string | null = null;
 
   shuffle(): void {
     this.shuffleSeed.set(Date.now() + Math.random());
+  }
+
+  /** "Surprise me": a random recipe among those on screen (filters included). */
+  surpriseRecipe(): Recipe | null {
+    const recipe = pickSurprise(this.visible(), this.lastSurpriseId);
+    this.lastSurpriseId = recipe?.id ?? null;
+    return recipe;
   }
   /** Shows only the recipes of one of my collections (its id). */
   readonly collection = signal<string | null>(null);

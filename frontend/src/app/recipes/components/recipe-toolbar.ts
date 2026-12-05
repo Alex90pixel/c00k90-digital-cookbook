@@ -1,3 +1,4 @@
+import { RecipeDialogs } from '../recipe-dialogs.service';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { MyAllergiesService } from '../../account/allergies/my-allergies.service';
 import { I18nService } from '../../core/i18n/i18n.service';
@@ -91,17 +92,6 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
             }
           </select>
         </label>
-        @if (store.sort() === 'random') {
-          <button
-            type="button"
-            class="shuffle"
-            [attr.aria-label]="'sort.shuffle' | t"
-            [title]="'sort.shuffle' | t"
-            (click)="store.shuffle()"
-          >
-            🎲
-          </button>
-        }
       </div>
     </div>
     @if (moreOpen()) {
@@ -369,20 +359,6 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
         font-weight: 600;
       }
     }
-    .shuffle {
-      width: 32px;
-      height: 32px;
-      border: 1.5px solid var(--border);
-      border-radius: 50%;
-      background: transparent;
-      font-size: 16px;
-      cursor: pointer;
-      transition: transform 0.3s;
-
-      &:hover {
-        transform: rotate(20deg);
-      }
-    }
     .recipe-count {
       color: var(--text-light);
       font-size: 13px;
@@ -391,6 +367,7 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
 })
 export class RecipeToolbar {
   protected readonly store = inject(RecipeStore);
+  private readonly dialogs = inject(RecipeDialogs);
   protected readonly collections = inject(CollectionsService);
   protected readonly i18n = inject(I18nService);
   protected readonly categories = CATEGORIES;
@@ -445,8 +422,14 @@ export class RecipeToolbar {
 
   protected setSort(event: Event): void {
     const sort = selectValue(event) as RecipeSort;
-    if (sort === 'random') this.store.shuffle();
-    this.store.sort.set(sort);
+    if (sort !== 'random') {
+      this.store.sort.set(sort);
+      return;
+    }
+    // "Surprise me" opens a random recipe; the list keeps its order and the menu its choice.
+    (event.target as HTMLSelectElement).value = this.store.sort();
+    const recipe = this.store.surpriseRecipe();
+    if (recipe) void this.dialogs.openDetail(recipe.id);
   }
 }
 

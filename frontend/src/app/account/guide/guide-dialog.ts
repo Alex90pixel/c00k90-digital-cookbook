@@ -280,8 +280,10 @@ export class GuideDialog {
         return;
       case 'start.5':
         await this.router.navigateByUrl('/');
-        this.store.shuffle();
-        this.store.sort.set('random');
+        {
+          const recipe = this.store.surpriseRecipe();
+          if (recipe) void this.recipeDialogs.openDetail(recipe.id);
+        }
         return;
       case 'more.4':
       case 'more.5':
