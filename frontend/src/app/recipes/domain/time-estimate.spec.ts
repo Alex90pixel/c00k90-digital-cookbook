@@ -3,9 +3,11 @@ import { estimateTimeAndServings } from './time-estimate';
 describe('estimateTimeAndServings', () => {
   const ingredients = [{ qty: '600', unit: 'g', name: 'potatoes' }];
 
-  it('needs at least one step and one ingredient', () => {
+  it('needs at least one step; without ingredients it still gives a time, but no servings', () => {
     expect(estimateTimeAndServings([], ingredients, 'Mains', null)).toBeNull();
-    expect(estimateTimeAndServings(['Mix.'], [], 'Mains', null)).toBeNull();
+    const noIngredients = estimateTimeAndServings(['Boil 10 minutes.'], [], 'Mains', null)!;
+    expect(noIngredients.prepTime + noIngredients.cookTime).toBe(15);
+    expect(noIngredients.servings).toBeNull();
   });
 
   it('counts a few minutes for each step without a time, and servings from the weight', () => {

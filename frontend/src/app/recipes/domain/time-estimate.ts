@@ -44,7 +44,8 @@ export function estimateTimeAndServings(
   category: string,
   wholeRecipeNutrition: NutritionEstimate | null,
 ): TimeEstimate | null {
-  if (!steps.length || !ingredients.length) return null;
+  // The time comes from the steps alone; only the servings need ingredients.
+  if (!steps.length) return null;
 
   let handsOn = START_MINUTES;
   let waiting = 0;
