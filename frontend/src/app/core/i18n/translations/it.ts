@@ -509,13 +509,15 @@ export const it: Translations = {
     hideFailed: '⚠️ Impossibile nascondere: {error}',
   },
   form: {
+    totalTime: '⏱ Tempo totale',
+    estimatedAuto: 'stimato dai passaggi, puoi cambiarlo',
     quickTitle: '⚡ Compilala per me (facoltativo)',
     quickHint: 'Fotografa una ricetta scritta e compiliamo noi ingredienti e passaggi.',
     orWriteIt: 'oppure scrivila tu',
     linkOrSource: '🔗 Link o fonte',
     photoShort: 'Foto del piatto',
     enoughNote:
-      '✨ Basta così! Il resto è facoltativo: tempi, porzioni, diete, allergeni, una descrizione e un consiglio li completiamo noi.',
+      '✨ Basta così! Il resto è facoltativo: porzioni, diete, allergeni, una descrizione e un consiglio li completiamo noi.',
     moreDetails: '➕ Altri dettagli (facoltativi)',
     lessDetails: '➖ Nascondi i dettagli facoltativi',
     newTitle: 'Nuova ricetta ✨',

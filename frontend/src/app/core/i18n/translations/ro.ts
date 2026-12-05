@@ -520,13 +520,15 @@ export const ro: Translations = {
     hideFailed: '⚠️ Nu am putut ascunde: {error}',
   },
   form: {
+    totalTime: '⏱ Timp total',
+    estimatedAuto: 'estimat din pași, îl poți schimba',
     quickTitle: '⚡ Completează-mi rețeta (opțional)',
     quickHint: 'Fă o poză unei rețete scrise și completăm noi ingredientele și pașii.',
     orWriteIt: 'sau scrie-o tu',
     linkOrSource: '🔗 Link sau sursă',
     photoShort: 'Poza mâncării',
     enoughNote:
-      '✨ Atât e suficient! Restul e opțional: timpii, porțiile, dietele, alergenii, descrierea și sfatul de bucătar le completăm automat.',
+      '✨ Atât e suficient! Restul e opțional: porțiile, dietele, alergenii, descrierea și sfatul de bucătar le completăm automat.',
     moreDetails: '➕ Mai multe detalii (opțional)',
     lessDetails: '➖ Ascunde detaliile opționale',
     newTitle: 'Rețetă nouă ✨',

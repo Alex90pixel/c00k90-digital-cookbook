@@ -1,6 +1,7 @@
 import { NutritionEstimate } from '../models/nutrition.model';
 import { Ingredient } from '../models/recipe.model';
 import { ingredientGrams } from './nutrition';
+import { stepDurations } from './step-timers';
 
 /** Typical calories per serving, used to guess how many servings a recipe makes. */
 const KCAL_PER_SERVING: Readonly<Record<string, number>> = {
@@ -26,19 +27,33 @@ export interface TimeEstimate {
   maxMinutes: number;
 }
 
+/** Getting things out and ready, before the first step. */
+const START_MINUTES = 5;
+/** A step that doesn't say how long it takes (chop, mix, serve…). */
+const MINUTES_PER_UNTIMED_STEP = 4;
+
 /**
- * Rough guess of times and servings from the number of steps and the ingredients.
- * `wholeRecipeNutrition` is the nutrition estimate for the entire recipe (1 serving).
+ * Rough guess of times and servings from the steps and the ingredients. Times written in a step
+ * ("boil for 10 minutes", "bake 1 hour") count as they are, like the timers in Cook mode; other
+ * steps count a few minutes each. `wholeRecipeNutrition` is the nutrition estimate for the entire
+ * recipe (1 serving).
  */
 export function estimateTimeAndServings(
-  stepCount: number,
+  steps: readonly string[],
   ingredients: readonly Ingredient[],
   category: string,
   wholeRecipeNutrition: NutritionEstimate | null,
 ): TimeEstimate | null {
-  if (!stepCount || !ingredients.length) return null;
+  if (!steps.length || !ingredients.length) return null;
 
-  const minutes = 10 + stepCount * 6;
+  let handsOn = START_MINUTES;
+  let waiting = 0;
+  for (const step of steps) {
+    const seconds = stepDurations(step).reduce((sum, s) => sum + s, 0);
+    if (seconds) waiting += seconds / 60;
+    else handsOn += MINUTES_PER_UNTIMED_STEP;
+  }
+  const minutes = Math.round(handsOn + waiting);
   const low = Math.max(5, Math.round(minutes * 0.8));
   const high = Math.round(minutes * 1.2);
   const totalGrams = ingredients.reduce((sum, i) => sum + ingredientGrams(i, false), 0);
@@ -56,9 +71,11 @@ export function estimateTimeAndServings(
       )
     : Math.max(1, Math.round(totalGrams / GRAMS_PER_SERVING));
 
+  // Steps with a time are mostly cooking; when none says, split the time like most recipes do.
+  const prepTime = waiting ? Math.round(handsOn) : Math.round(minutes * 0.4);
   return {
-    prepTime: Math.round(minutes * 0.35),
-    cookTime: Math.round(minutes * 0.65),
+    prepTime,
+    cookTime: minutes - prepTime,
     servings: totalGrams > 0 ? servings : null,
     minMinutes: low,
     maxMinutes: high,

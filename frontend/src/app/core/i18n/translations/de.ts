@@ -513,6 +513,8 @@ export const de: Translations = {
     hideFailed: '⚠️ Ausblenden nicht möglich: {error}',
   },
   form: {
+    totalTime: '⏱ Gesamtzeit',
+    estimatedAuto: 'aus den Schritten geschätzt, du kannst sie ändern',
     quickTitle: '⚡ Für mich ausfüllen (optional)',
     quickHint:
       'Fotografiere ein geschriebenes Rezept und wir füllen Zutaten und Schritte für dich aus.',
@@ -520,7 +522,7 @@ export const de: Translations = {
     linkOrSource: '🔗 Link oder Quelle',
     photoShort: 'Foto vom Gericht',
     enoughNote:
-      '✨ Mehr braucht es nicht! Der Rest ist optional: Zeiten, Portionen, Ernährung, Allergene, eine Beschreibung und ein Tipp werden für dich ergänzt.',
+      '✨ Mehr braucht es nicht! Der Rest ist optional: Portionen, Ernährung, Allergene, eine Beschreibung und ein Tipp werden für dich ergänzt.',
     moreDetails: '➕ Mehr Details (optional)',
     lessDetails: '➖ Optionale Details ausblenden',
     newTitle: 'Neues Rezept ✨',

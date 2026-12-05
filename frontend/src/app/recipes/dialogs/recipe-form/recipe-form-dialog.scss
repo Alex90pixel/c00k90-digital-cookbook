@@ -400,3 +400,34 @@ fieldset {
     background: var(--border);
   }
 }
+
+// ----- Total time and difficulty, on one row in part 1 -----
+.time-diff-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px 20px;
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+}
+.total-time {
+  flex: 0 0 auto;
+}
+.total-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  input {
+    width: 96px;
+  }
+  span {
+    color: var(--text-mid);
+    font-size: 14px;
+  }
+}
+.estimated {
+  margin: 4px 0 0;
+}

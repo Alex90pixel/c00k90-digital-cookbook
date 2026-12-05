@@ -511,6 +511,8 @@ export const es: Translations = {
     hideFailed: '⚠️ No se pudo ocultar: {error}',
   },
   form: {
+    totalTime: '⏱ Tiempo total',
+    estimatedAuto: 'estimado a partir de los pasos, puedes cambiarlo',
     quickTitle: '⚡ Rellénala por mí (opcional)',
     quickHint:
       'Haz una foto de una receta escrita y rellenamos por ti los ingredientes y los pasos.',
@@ -518,7 +520,7 @@ export const es: Translations = {
     linkOrSource: '🔗 Enlace o fuente',
     photoShort: 'Foto del plato',
     enoughNote:
-      '✨ ¡Con esto basta! Lo demás es opcional: tiempos, raciones, dietas, alérgenos, una descripción y un consejo se completan solos.',
+      '✨ ¡Con esto basta! Lo demás es opcional: raciones, dietas, alérgenos, una descripción y un consejo se completan solos.',
     moreDetails: '➕ Más detalles (opcional)',
     lessDetails: '➖ Ocultar los detalles opcionales',
     newTitle: 'Nueva receta ✨',

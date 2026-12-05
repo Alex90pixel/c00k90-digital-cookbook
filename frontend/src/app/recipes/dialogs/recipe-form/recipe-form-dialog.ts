@@ -91,6 +91,30 @@ export class RecipeFormDialog {
    * Part 2 of the form (times, diets, allergens, description…) is optional and starts hidden for a
    * new recipe. When editing, it starts open if something there is already filled in.
    */
+  /**
+   * True while the times are the app's estimate: they follow the steps. Typing a time (total,
+   * prep or cook) makes them the cook's own, never changed again.
+   */
+  protected readonly timesAuto = signal(
+    !this.existing || (this.existing.prepTime == null && this.existing.cookTime == null),
+  );
+  protected readonly totalTime = computed(() => {
+    const { prepTime, cookTime } = this.model();
+    return (prepTime ?? 0) + (cookTime ?? 0) || null;
+  });
+
+  /** The "Total time" field of part 1: split into prep and cook (prep kept if it fits). */
+  protected setTotalTime(event: Event): void {
+    const total = Math.round(Number((event.target as HTMLInputElement).value));
+    this.timesAuto.set(false);
+    this.model.update((v) => {
+      if (!total || total < 0) return { ...v, prepTime: null, cookTime: null };
+      const prep = v.prepTime && v.prepTime < total ? v.prepTime : Math.round(total * 0.4);
+      return { ...v, prepTime: prep, cookTime: total - prep };
+    });
+    this.recipeForm().markAsDirty();
+  }
+
   protected readonly showMore = signal(this.existing ? hasOptionalDetails(this.model()) : false);
 
   // Paste boxes: they fill the lists below them (also on save, if "Add pasted…" wasn't pressed).
@@ -284,16 +308,18 @@ export class RecipeFormDialog {
   private fillEstimates(): void {
     const value = this.model();
     const estimate = estimateTimeAndServings(
-      value.steps.length,
+      value.steps,
       value.ingredients,
       value.category,
       this.nutrition.estimate(value.ingredients, 1),
     );
     if (!estimate) return;
+    // The estimate follows the steps as they change, until the cook writes a time.
+    const auto = this.timesAuto();
     this.model.update((v) => ({
       ...v,
-      prepTime: v.prepTime ?? estimate.prepTime,
-      cookTime: v.cookTime ?? estimate.cookTime,
+      prepTime: auto ? estimate.prepTime : v.prepTime,
+      cookTime: auto ? estimate.cookTime : v.cookTime,
       servings: v.servings ?? estimate.servings,
     }));
     this.estimate.set(estimate);

@@ -506,6 +506,8 @@ export const en = {
     hideFailed: '⚠️ Could not hide: {error}',
   },
   form: {
+    totalTime: '⏱ Total time',
+    estimatedAuto: 'estimated from the steps, change it if you like',
     quickTitle: '⚡ Fill it in for me (optional)',
     quickHint:
       "Take a photo of a written recipe and we'll fill in the ingredients and steps for you.",
@@ -513,7 +515,7 @@ export const en = {
     linkOrSource: '🔗 Link or source',
     photoShort: 'Dish photo',
     enoughNote:
-      "✨ That's all you need! The rest is optional: times, servings, diets, allergens, a description and a cook's tip are filled in for you.",
+      "✨ That's all you need! The rest is optional: servings, diets, allergens, a description and a cook's tip are filled in for you.",
     moreDetails: '➕ More details (optional)',
     lessDetails: '➖ Hide the optional details',
     newTitle: 'New Recipe ✨',

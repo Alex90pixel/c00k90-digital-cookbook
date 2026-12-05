@@ -514,6 +514,8 @@ export const fr: Translations = {
     hideFailed: '⚠️ Impossible de masquer : {error}',
   },
   form: {
+    totalTime: '⏱ Temps total',
+    estimatedAuto: "estimé d'après les étapes, modifiable",
     quickTitle: '⚡ Remplis-la pour moi (facultatif)',
     quickHint:
       'Prenez en photo une recette écrite et nous remplissons les ingrédients et les étapes pour vous.',
@@ -521,7 +523,7 @@ export const fr: Translations = {
     linkOrSource: '🔗 Lien ou source',
     photoShort: 'Photo du plat',
     enoughNote:
-      "✨ C'est tout ce qu'il faut ! Le reste est facultatif : temps, portions, régimes, allergènes, description et astuce sont remplis pour vous.",
+      "✨ C'est tout ce qu'il faut ! Le reste est facultatif : portions, régimes, allergènes, description et astuce sont remplis pour vous.",
     moreDetails: '➕ Plus de détails (facultatif)',
     lessDetails: '➖ Masquer les détails facultatifs',
     newTitle: 'Nouvelle recette ✨',
