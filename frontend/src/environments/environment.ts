@@ -16,7 +16,7 @@ export const environment = {
 
   /** Cloud Function that reads title/author/thumbnail of a YouTube or TikTok link (oEmbed). */
   importFunctionUrl:
-    'https://us-central1-a-pinch-of-everything-e7101.cloudfunctions.net/getRecipeMetadata',
+    'https://europe-west1-a-pinch-of-everything-e7101.cloudfunctions.net/getRecipeMetadata',
 
     /**
    * The moderator accounts (Alexandra, Adrian): they see reports and the feedback inbox. Keep in
