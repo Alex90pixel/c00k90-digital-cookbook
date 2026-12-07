@@ -37,9 +37,11 @@ import { CookModeDialog } from '../cook-mode-dialog';
 import { AddToCollectionDialog } from '../add-to-collection-dialog';
 import { AddToPlanDialog } from '../add-to-plan-dialog';
 
+import { TipDirective } from '../../../shared/tip/tip.directive';
 @Component({
   selector: 'app-recipe-detail-dialog',
   imports: [
+    TipDirective,
     TranslatePipe,
     ChefBadge,
     FollowButton,
@@ -61,10 +63,6 @@ export class RecipeDetailDialog {
   private readonly toast = inject(ToastService);
   private readonly nutritionService = inject(NutritionService);
   private readonly pairingService = inject(PairingService);
-  /** Tapping 🔒/🌍 says what it means (phones have no hover). */
-  protected explain(text: string): void {
-    this.toast.show(text);
-  }
 
   protected readonly i18n = inject(I18nService);
 

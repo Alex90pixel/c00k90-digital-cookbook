@@ -29,16 +29,15 @@
           <span class="detail-meta-item"
             >{{ difficultyIcon() }} {{ i18n.label('difficulty', difficulty()) }}</span
           >
-          <!-- Who can see it (own recipes only): just 🔒 or 🌍; the words on hover, or in a toast
-               when tapped on a phone. -->
+          <!-- Who can see it (own recipes only): just 🔒 or 🌍; the words in a bubble above it, on
+               hover or tap. -->
           @if (isOwner() && !r.hiddenByModerator) {
             @let visibility = (r.shared ? 'detail.publicHint' : 'detail.privateHint') | t;
             <button
               type="button"
               class="detail-meta-item visibility-pill"
-              [title]="visibility"
+              [appTip]="visibility"
               [attr.aria-label]="visibility"
-              (click)="explain(visibility)"
             >
               {{ r.shared ? '🌍' : '🔒' }}
             </button>
@@ -88,14 +87,12 @@
               {{ 'detail.edit' | t }}
             </button>
             @if (r.hiddenByModerator) {
-              <button
-                type="button"
-                class="btn-action"
-                disabled
-                [title]="'detail.hiddenByModeratorHint' | t"
-              >
-                {{ 'detail.hiddenByModerator' | t }}
-              </button>
+              <!-- A disabled button gets no hover or tap, so the explanation sits on a wrapper. -->
+              <span [appTip]="'detail.hiddenByModeratorHint' | t">
+                <button type="button" class="btn-action" disabled>
+                  {{ 'detail.hiddenByModerator' | t }}
+                </button>
+              </span>
             } @else {
               <button
                 type="button"
@@ -271,7 +268,8 @@
                       : 'detail.showMetric'
                   ) | t
                 "
-                [title]="
+                appTipMode="hover"
+                [appTip]="
                   ((metric()
                     ? 'detail.originalUnits'
                     : to === 'us'
@@ -310,7 +308,8 @@
               <button
                 type="button"
                 class="tool-pill cook-pill"
-                [title]="'cookMode.hint' | t"
+                appTipMode="hover"
+                [appTip]="'cookMode.hint' | t"
                 (click)="openCookMode(r)"
               >
                 👩‍🍳 {{ 'detail.cookStepByStep' | t }}

@@ -9,9 +9,10 @@ import { RecipeCollection } from '../../recipes/models/collection.model';
 import { AppDialog } from '../../shared/dialog/app-dialog.service';
 
 /** Settings → My collections: create, rename and delete the user's recipe collections. */
+import { TipDirective } from '../../shared/tip/tip.directive';
 @Component({
   selector: 'app-collections-dialog',
-  imports: [TranslatePipe],
+  imports: [TipDirective, TranslatePipe],
   template: `
     <div class="confirm-dialog text-left" role="dialog" aria-labelledby="collections-title">
       <h2 id="collections-title">📁 {{ 'collections.title' | t }}</h2>
@@ -59,7 +60,8 @@ import { AppDialog } from '../../shared/dialog/app-dialog.service';
                 type="button"
                 class="icon"
                 [attr.aria-label]="'collections.rename' | t"
-                [title]="'collections.rename' | t"
+                appTipMode="hover"
+                [appTip]="'collections.rename' | t"
                 (click)="editing.set(list.id)"
               >
                 ✏️
@@ -68,7 +70,8 @@ import { AppDialog } from '../../shared/dialog/app-dialog.service';
                 type="button"
                 class="icon"
                 [attr.aria-label]="'collections.delete' | t"
-                [title]="'collections.delete' | t"
+                appTipMode="hover"
+                [appTip]="'collections.delete' | t"
                 (click)="remove(list)"
               >
                 🗑️

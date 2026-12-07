@@ -4,9 +4,10 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ChefProfile } from '../chef.model';
 
 /** Round icon links to a chef's social media profiles. */
+import { TipDirective } from '../../shared/tip/tip.directive';
 @Component({
   selector: 'app-social-icons',
-  imports: [TranslatePipe],
+  imports: [TipDirective, TranslatePipe],
   template: `
     @for (link of links(); track link.id) {
       <a
@@ -14,7 +15,8 @@ import { ChefProfile } from '../chef.model';
         [href]="link.url"
         target="_blank"
         rel="noopener noreferrer nofollow"
-        [title]="link.label"
+        appTipMode="hover"
+        [appTip]="link.label"
         [attr.aria-label]="'chefs.socialLink' | t: { platform: link.label, name: name() }"
       >
         <span aria-hidden="true">{{ link.icon }}</span>

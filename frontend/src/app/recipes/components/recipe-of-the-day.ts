@@ -12,9 +12,10 @@ import { RecipeDialogs } from '../recipe-dialogs.service';
 const HIDDEN_KEY = 'c00k90-recipe-of-day-hidden';
 
 /** "Recipe of the day": one recipe from the user's cookbook, highlighted above the grid. */
+import { TipDirective } from '../../shared/tip/tip.directive';
 @Component({
   selector: 'app-recipe-of-the-day',
-  imports: [TranslatePipe],
+  imports: [TipDirective, TranslatePipe],
   template: `
     @if (recipe(); as r) {
       <article class="rotd">
@@ -45,7 +46,8 @@ const HIDDEN_KEY = 'c00k90-recipe-of-day-hidden';
           type="button"
           class="hide"
           [attr.aria-label]="'recipeOfDay.hide' | t"
-          [title]="'recipeOfDay.hide' | t"
+          appTipMode="hover"
+          [appTip]="'recipeOfDay.hide' | t"
           (click)="hideToday()"
         >
           ✕

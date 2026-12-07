@@ -25,9 +25,10 @@ const OPTIONS: readonly { id: IdeaOption; label: TranslationKey }[] = [
  * "What can I cook?": the user types what they have at home and Gemini suggests three recipes
  * that use it. Any of them can be saved to the user's cookbook in one tap.
  */
+import { TipDirective } from '../../shared/tip/tip.directive';
 @Component({
   selector: 'app-recipe-ideas-dialog',
-  imports: [TranslatePipe],
+  imports: [TipDirective, TranslatePipe],
   template: `
     <div class="confirm-dialog text-left" role="dialog" aria-labelledby="ideas-title">
       <h2 id="ideas-title">{{ 'ideas.title' | t }}</h2>
@@ -58,7 +59,8 @@ const OPTIONS: readonly { id: IdeaOption; label: TranslationKey }[] = [
             class="btn-confirm-cancel photo-btn"
             [disabled]="loading() || readingPhoto()"
             [attr.aria-label]="'ideas.photo' | t"
-            [title]="'ideas.photoHint' | t"
+            appTipMode="hover"
+            [appTip]="'ideas.photoHint' | t"
             (click)="pickFridge(fridgePhoto)"
           >
             📸

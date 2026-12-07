@@ -82,9 +82,10 @@ interface WakeLockNavigator {
  * Cook mode: one step at a time in large text, with the ingredients one tap away. The screen
  * stays on while it is open (where the browser supports it), so floury hands don't have to.
  */
+import { TipDirective } from '../../shared/tip/tip.directive';
 @Component({
   selector: 'app-cook-mode-dialog',
-  imports: [TranslatePipe],
+  imports: [TipDirective, TranslatePipe],
   host: { '(document:keydown)': 'onKey($event)' },
   template: `
     <div class="cook-mode" role="dialog" aria-labelledby="cook-title">
@@ -97,7 +98,8 @@ interface WakeLockNavigator {
             class="voice-btn"
             [class.on]="listening()"
             [attr.aria-pressed]="listening()"
-            [title]="(listening() ? 'cookMode.voiceOn' : 'cookMode.voiceHint') | t"
+            appTipMode="hover"
+            [appTip]="(listening() ? 'cookMode.voiceOn' : 'cookMode.voiceHint') | t"
             (click)="toggleVoice()"
           >
             🎙️ {{ (listening() ? 'cookMode.voiceListening' : 'cookMode.voice') | t }}

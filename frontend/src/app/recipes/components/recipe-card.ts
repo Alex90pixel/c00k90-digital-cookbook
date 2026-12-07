@@ -9,9 +9,10 @@ import { youtubeVideoId } from '../domain/video';
 import { difficultyIcon } from '../models/recipe.constants';
 import { Recipe } from '../models/recipe.model';
 
+import { TipDirective } from '../../shared/tip/tip.directive';
 @Component({
   selector: 'app-recipe-card',
-  imports: [TranslatePipe, ChefBadge],
+  imports: [TipDirective, TranslatePipe, ChefBadge],
   template: `
     @let r = recipe();
     <article class="recipe-card">
@@ -59,7 +60,7 @@ import { Recipe } from '../models/recipe.model';
           @if (myAllergensHere().length) {
             <span
               class="meta-pill allergy"
-              [title]="'myAllergies.warning' | t: { list: myAllergensHere().join(', ') }"
+              [appTip]="'myAllergies.warning' | t: { list: myAllergensHere().join(', ') }"
               >{{ 'myAllergies.badge' | t }}</span
             >
           }

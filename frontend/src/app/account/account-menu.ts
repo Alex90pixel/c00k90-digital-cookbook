@@ -26,9 +26,10 @@ import { ThemeDialog } from './dialogs/theme-dialog';
  * Avatar button with the account menu: the moderator's inboxes, then the kitchen tools (meal
  * plan, collections, printable cookbook), then the account (profile, settings, sign out).
  */
+import { TipDirective } from '../shared/tip/tip.directive';
 @Component({
   selector: 'app-account-menu',
-  imports: [CdkMenuTrigger, CdkMenu, CdkMenuItem, TranslatePipe, ChefHat],
+  imports: [TipDirective, CdkMenuTrigger, CdkMenu, CdkMenuItem, TranslatePipe, ChefHat],
   template: `
     @if (auth.avatarUrl(); as avatar) {
       <button
@@ -51,7 +52,8 @@ import { ThemeDialog } from './dialogs/theme-dialog';
         type="button"
         class="guide-hat"
         [attr.aria-label]="'guide.open' | t"
-        [title]="'guide.open' | t"
+        appTipMode="hover"
+        [appTip]="'guide.open' | t"
         (click)="openGuide()"
       >
         <app-chef-hat />

@@ -13,9 +13,10 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
  * Collection, category, diet and sort pickers above the recipe grid, the recipe count, and
  * "More filters" (ingredients to include or leave out, time limit).
  */
+import { TipDirective } from '../../shared/tip/tip.directive';
 @Component({
   selector: 'app-recipe-toolbar',
-  imports: [TranslatePipe],
+  imports: [TipDirective, TranslatePipe],
   template: `
     @if (store.view() === 'favorites') {
       <div class="owner-chips" role="group" [attr.aria-label]="'favorites.of' | t">
@@ -74,7 +75,8 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
             name="diet"
             [class.on]="!!store.diet()"
             [attr.aria-label]="'diets.label' | t"
-            [title]="'diets.legend' | t"
+            appTipMode="hover"
+            [appTip]="'diets.legend' | t"
             (change)="setDiet($event)"
           >
             <option value="" [selected]="!store.diet()">{{ 'diets.all' | t }}</option>
