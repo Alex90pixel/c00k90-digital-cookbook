@@ -72,7 +72,7 @@
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   margin-left: auto;
 }
 
@@ -84,39 +84,41 @@
 }
 
 .nav-btn {
-  padding: 8px 16px;
-  border: 1.5px solid var(--border);
-  border-radius: 50px;
+  // Quiet tabs: plain text, a green line under the page you are on.
+  padding: 8px 10px 6px;
+  border: none;
+  border-bottom: 2px solid transparent;
   background: transparent;
-  color: var(--text-mid);
+  color: var(--text-light);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
 
   &:hover:not(.active) {
-    border-color: var(--teal-light);
     color: var(--text-dark);
   }
 
   &.active {
-    border-color: var(--teal);
-    background: var(--teal-pale);
-    color: var(--teal-deep);
+    border-bottom-color: var(--teal);
+    color: var(--text-dark);
     font-weight: 700;
   }
 
   &:focus-visible {
+    border-radius: 6px;
     outline: 2px solid var(--teal);
     outline-offset: 2px;
   }
 }
 
+// Phones and tablets: no hover, so a tapped tab doesn't stay highlighted.
 @media (hover: none) {
   .nav-btn:hover:not(.active) {
-    border-color: var(--border);
-    color: var(--text-mid);
+    color: var(--text-light);
   }
 }
 
@@ -163,7 +165,7 @@
   }
   .header-nav {
     flex-wrap: nowrap;
-    gap: 6px;
+    gap: 2px;
     width: 100%;
     margin-left: 0;
     overflow-x: auto;
@@ -175,7 +177,7 @@
   }
   .nav-btn {
     flex-shrink: 0;
-    padding: 6px 12px;
+    padding: 8px 8px 6px;
     font-size: 12px;
   }
   // Its buttons float (menu at the top right, "+" at the bottom right), so it takes no room.
