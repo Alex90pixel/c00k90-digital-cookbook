@@ -21,7 +21,11 @@
           [class.active]="item.active"
           [attr.aria-current]="item.active ? 'page' : null"
           [routerLink]="item.link"
-          >{{ item.labelKey | t }}
+        >
+          <!-- The label's emoji, big on top, and its words, small underneath. -->
+          @let label = item.labelKey | t;
+          <span class="nav-icon" aria-hidden="true">{{ iconOf(label) }}</span>
+          <span class="nav-label">{{ textOf(label) }}</span>
           @if (item.path === '/chefs' && news.count() && !item.active) {
             <span
               class="nav-badge"
@@ -36,16 +40,19 @@
     <!-- Outside the nav: on phones the nav scrolls sideways, and iPhone hides anything floating
          that sits inside a scrolling box. -->
     <div class="header-actions">
-      @if (onMyRecipes()) {
-        <button
-          type="button"
-          class="btn-new"
-          [attr.aria-label]="'header.newRecipe' | t"
-          (click)="dialogs.openForm()"
-        >
-          <span class="plus-icon" aria-hidden="true">🍳</span> {{ 'header.newRecipe' | t }}
-        </button>
-      }
+      <!-- Only on My Recipes. On the other pages it is invisible but keeps its place, so the tabs
+           don't jump sideways when you switch pages. -->
+      <button
+        type="button"
+        class="btn-new"
+        [class.away]="!onMyRecipes()"
+        [attr.aria-hidden]="onMyRecipes() ? null : 'true'"
+        [attr.tabindex]="onMyRecipes() ? null : -1"
+        [attr.aria-label]="'header.newRecipe' | t"
+        (click)="dialogs.openForm()"
+      >
+        <span class="plus-icon" aria-hidden="true">🍳</span> {{ 'header.newRecipe' | t }}
+      </button>
       <app-account-menu class="account-menu" />
     </div>
   </div>

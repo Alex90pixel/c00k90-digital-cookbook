@@ -51,6 +51,16 @@ export class Header {
     }),
   );
 
+  /** "❤️ Favorites" → "❤️" (shown big above the words). */
+  protected iconOf(label: string): string {
+    return label.split(' ')[0];
+  }
+
+  /** "❤️ Favorites" → "Favorites". */
+  protected textOf(label: string): string {
+    return label.split(' ').slice(1).join(' ');
+  }
+
   /** "New Recipe" belongs to My Recipes, where the cook adds and manages their own recipes. */
   protected readonly onMyRecipes = computed(() => this.path() === '/');
 

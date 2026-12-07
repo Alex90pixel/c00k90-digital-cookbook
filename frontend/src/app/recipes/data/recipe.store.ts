@@ -75,6 +75,8 @@ export class RecipeStore {
   readonly category = signal<Category | 'all'>('all');
   readonly diet = signal<DietId | null>(null);
   readonly sort = signal<RecipeSort>('recent');
+  /** On Favorites: all of them, only the user's own, or only other cooks'. */
+  readonly favoritesOf = signal<'all' | 'mine' | 'others'>('all');
   /** Set by the guide to open "More filters" above the recipes. */
   readonly openMoreFilters = signal(false);
   /** Changing it gives a new random order (for a "random" sort saved before "Surprise me" opened a recipe). */
@@ -108,10 +110,13 @@ export class RecipeStore {
       ).length + this.freeFrom().length,
   );
 
-  /** Favorites and Get Inspired show shared recipes; My Recipes shows the user's own. */
-  readonly loading = computed(() =>
-    this.view() === 'all' ? this.loadingMine() : this.loadingShared(),
-  );
+  /** My Recipes shows the user's own, Get Inspired shared ones, Favorites both. */
+  readonly loading = computed(() => {
+    const view = this.view();
+    if (view === 'all') return this.loadingMine();
+    if (view === 'favorites') return this.loadingMine() || this.loadingShared();
+    return this.loadingShared();
+  });
 
   /** The recipes of the current view, after search, filters and sort. */
   readonly visible = computed(() => {
@@ -121,7 +126,14 @@ export class RecipeStore {
     const diet = this.diet();
 
     let recipes = view === 'all' ? this.mine() : this.shared();
-    if (view === 'favorites') recipes = recipes.filter((r) => this.favorites.isFavorite(r.id));
+    if (view === 'favorites') {
+      // Own favorites plus other cooks' ones; an own shared recipe is in both lists, keep it once.
+      const own = new Set(this.mine().map((r) => r.id));
+      const of = this.favoritesOf();
+      const mine = of === 'others' ? [] : this.mine();
+      const others = of === 'mine' ? [] : this.shared().filter((r) => !own.has(r.id));
+      recipes = [...mine, ...others].filter((r) => this.favorites.isFavorite(r.id));
+    }
     if (category !== 'all') recipes = recipes.filter((r) => r.category === category);
     if (diet) recipes = recipes.filter((r) => this.dietLabelsOf(r).includes(diet));
     const collection = this.collection() ? this.collections.find(this.collection()!) : null;
@@ -174,6 +186,7 @@ export class RecipeStore {
     this.view.set(view);
     this.search.set('');
     this.category.set('all');
+    this.favoritesOf.set('all');
     // "Most popular" exists only on Get Inspired.
     if (view !== 'inspired' && this.sort() === 'popular') this.sort.set('recent');
     if (view === 'inspired') void this.loadShared();
@@ -215,9 +228,8 @@ export class RecipeStore {
     );
   }
 
-  /** Saves or removes another cook's recipe from the user's favorites (own recipes can't be). */
+  /** Saves or removes a recipe (own or another cook's) from the user's favorites. */
   async toggleFavorite(recipe: Recipe): Promise<void> {
-    if (this.isOwner(recipe)) return;
     const favorite = !this.isFavorite(recipe);
     try {
       if (favorite) await this.favorites.add(recipe.id);

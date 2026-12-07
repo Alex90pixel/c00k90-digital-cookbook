@@ -51,7 +51,7 @@ import { SocialIcons } from '../components/social-icons';
             @for (recipe of recipes(); track recipe.id) {
               <app-recipe-card
                 [recipe]="recipe"
-                [showFavorite]="!store.isOwner(recipe)"
+                [showFavorite]="true"
                 [favorite]="store.isFavorite(recipe)"
                 (open)="recipeDialogs.openDetail(recipe.id)"
                 (toggleFavorite)="store.toggleFavorite(recipe)"

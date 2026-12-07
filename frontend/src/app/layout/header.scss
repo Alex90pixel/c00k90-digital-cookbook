@@ -72,7 +72,7 @@
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   margin-left: auto;
 }
 
@@ -84,24 +84,31 @@
 }
 
 .nav-btn {
-  padding: 8px 16px;
-  border: 1.5px solid var(--border);
-  border-radius: 50px;
+  // Like a phone app's tab bar: a big emoji on top, the name small underneath.
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 10px;
+  border-radius: 12px;
   background: transparent;
-  color: var(--text-mid);
-  font-size: 13px;
+  color: var(--text-light);
+  font-size: 11px;
   font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 
   &:hover:not(.active) {
-    border-color: var(--teal-light);
+    background: var(--card-soft);
     color: var(--text-dark);
   }
 
   &.active {
-    border-color: var(--teal);
     background: var(--teal-pale);
     color: var(--teal-deep);
     font-weight: 700;
@@ -113,10 +120,16 @@
   }
 }
 
+.nav-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+// Phones and tablets: no hover, so a tapped tab doesn't stay highlighted.
 @media (hover: none) {
   .nav-btn:hover:not(.active) {
-    border-color: var(--border);
-    color: var(--text-mid);
+    background: transparent;
+    color: var(--text-light);
   }
 }
 
@@ -163,7 +176,7 @@
   }
   .header-nav {
     flex-wrap: nowrap;
-    gap: 6px;
+    gap: 2px;
     width: 100%;
     margin-left: 0;
     overflow-x: auto;
@@ -175,8 +188,8 @@
   }
   .nav-btn {
     flex-shrink: 0;
-    padding: 6px 12px;
-    font-size: 12px;
+    padding: 4px 8px;
+    font-size: 11px;
   }
   // Its buttons float (menu at the top right, "+" at the bottom right), so it takes no room.
   .header-actions {
@@ -233,9 +246,12 @@
 
 // New recipes from the chefs I follow, on the "Followed Chefs" tab.
 .nav-badge {
+  // On the emoji's top right corner.
+  position: absolute;
+  top: 0;
+  right: 4px;
   display: inline-block;
   min-width: 18px;
-  margin-left: 4px;
   padding: 0 5px;
   border-radius: 9px;
   background: var(--magenta);
@@ -245,4 +261,10 @@
   line-height: 18px;
   text-align: center;
   vertical-align: 1px;
+}
+
+// "New recipe" on the other pages: hidden, but still taking its room on desktop.
+.btn-new.away {
+  visibility: hidden;
+  pointer-events: none;
 }

@@ -41,7 +41,7 @@ interface EmptyState {
           @for (recipe of store.visible(); track recipe.id) {
             <app-recipe-card
               [recipe]="recipe"
-              [showFavorite]="!store.isOwner(recipe)"
+              [showFavorite]="true"
               [favorite]="store.isFavorite(recipe)"
               [showChef]="view() !== 'all'"
               [showSaves]="view() === 'inspired'"
