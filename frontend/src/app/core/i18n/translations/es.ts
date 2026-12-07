@@ -239,6 +239,12 @@ export const es: Translations = {
     saved: '📝 Nota guardada en Mis notas',
     failed: '⚠️ No se pudo guardar la nota',
   },
+  favorites: {
+    of: 'Mostrar favoritos',
+    all: 'Todas',
+    mine: 'Mías',
+    others: 'De otros',
+  },
   sort: {
     label: 'Ordenar',
     recent: '🕒 Más recientes',

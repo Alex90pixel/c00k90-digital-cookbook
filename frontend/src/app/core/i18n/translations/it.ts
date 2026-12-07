@@ -238,6 +238,12 @@ export const it: Translations = {
     saved: '📝 Nota salvata nelle Mie note',
     failed: '⚠️ Impossibile salvare la nota',
   },
+  favorites: {
+    of: 'Mostra preferiti',
+    all: 'Tutte',
+    mine: 'Mie',
+    others: 'Da altri',
+  },
   sort: {
     label: 'Ordina',
     recent: '🕒 Le più recenti',
@@ -277,7 +283,8 @@ export const it: Translations = {
     searchEmptyTitle: 'Nessuna ricetta trovata.',
     searchEmptyText: 'Prova un altro ingrediente o nome di ricetta.',
     favoritesEmptyTitle: 'Ancora nessun preferito.',
-    favoritesEmptyText: 'Tocca ♡ su qualsiasi ricetta, tua o da Lasciati ispirare, per trovarla qui.',
+    favoritesEmptyText:
+      'Tocca ♡ su qualsiasi ricetta, tua o da Lasciati ispirare, per trovarla qui.',
     inspiredEmptyTitle: 'Ancora niente di condiviso.',
     inspiredEmptyText: 'Condividi una delle tue ricette per ispirare altri cuochi!',
     mineEmptyTitle: 'Il tuo ricettario è vuoto!',

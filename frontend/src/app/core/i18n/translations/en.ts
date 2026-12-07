@@ -236,6 +236,12 @@ export const en = {
     saved: '📝 Note saved to My Notes',
     failed: '⚠️ Could not save the note',
   },
+  favorites: {
+    of: 'Show favorites',
+    all: 'All',
+    mine: 'Mine',
+    others: 'From others',
+  },
   sort: {
     label: 'Sort',
     recent: '🕒 Newest first',

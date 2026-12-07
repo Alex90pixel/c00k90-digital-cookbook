@@ -246,6 +246,12 @@ export const ro: Translations = {
     saved: '📝 Notița a fost salvată în Notițele mele',
     failed: '⚠️ Nu am putut salva notița',
   },
+  favorites: {
+    of: 'Arată favoritele',
+    all: 'Toate',
+    mine: 'Ale mele',
+    others: 'De la alții',
+  },
   sort: {
     label: 'Sortare',
     recent: '🕒 Cele mai noi',

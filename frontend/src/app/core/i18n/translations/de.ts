@@ -240,6 +240,12 @@ export const de: Translations = {
     saved: '📝 Notiz in Meinen Notizen gespeichert',
     failed: '⚠️ Notiz konnte nicht gespeichert werden',
   },
+  favorites: {
+    of: 'Favoriten anzeigen',
+    all: 'Alle',
+    mine: 'Meine',
+    others: 'Von anderen',
+  },
   sort: {
     label: 'Sortieren',
     recent: '🕒 Neueste zuerst',

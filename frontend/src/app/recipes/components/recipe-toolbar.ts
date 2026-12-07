@@ -17,6 +17,21 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
   selector: 'app-recipe-toolbar',
   imports: [TranslatePipe],
   template: `
+    @if (store.view() === 'favorites') {
+      <div class="owner-chips" role="group" [attr.aria-label]="'favorites.of' | t">
+        @for (of of favoritesOf; track of.id) {
+          <button
+            type="button"
+            class="owner-chip"
+            [class.active]="store.favoritesOf() === of.id"
+            [attr.aria-pressed]="store.favoritesOf() === of.id"
+            (click)="store.favoritesOf.set(of.id)"
+          >
+            {{ of.labelKey | t }}
+          </button>
+        }
+      </div>
+    }
     <div class="sort-row">
       <div class="filter-selects">
         @if (collections.lists().length) {
@@ -160,6 +175,33 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
     }
   `,
   styles: `
+    /* Favorites: All / Mine / From others. */
+    .owner-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .owner-chip {
+      padding: 6px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 50px;
+      background: var(--card);
+      color: var(--text-mid);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+
+      &.active {
+        border-color: var(--teal);
+        background: var(--teal);
+        color: #fff;
+      }
+      &:focus-visible {
+        border-color: var(--teal);
+      }
+    }
     .sort-row {
       display: flex;
       flex-wrap: wrap;
@@ -375,6 +417,11 @@ export class RecipeToolbar {
   protected readonly categories = CATEGORIES;
   protected readonly diets = DIETS;
   protected readonly sortOptions = SORT_OPTIONS;
+  protected readonly favoritesOf = [
+    { id: 'all', labelKey: 'favorites.all' },
+    { id: 'mine', labelKey: 'favorites.mine' },
+    { id: 'others', labelKey: 'favorites.others' },
+  ] as const;
   protected readonly timeLimits = TIME_LIMITS;
   protected readonly allergenIds = ALLERGEN_IDS;
   protected readonly myAllergies = inject(MyAllergiesService);

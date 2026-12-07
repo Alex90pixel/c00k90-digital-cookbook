@@ -240,6 +240,12 @@ export const fr: Translations = {
     saved: '📝 Note ajoutée à Mes notes',
     failed: "⚠️ Impossible d'enregistrer la note",
   },
+  favorites: {
+    of: 'Afficher les favoris',
+    all: 'Toutes',
+    mine: 'Les miennes',
+    others: 'Des autres',
+  },
   sort: {
     label: 'Trier',
     recent: '🕒 Les plus récentes',
