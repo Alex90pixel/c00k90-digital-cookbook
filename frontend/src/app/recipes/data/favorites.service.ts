@@ -12,8 +12,8 @@ interface FavoritesDocument {
 }
 
 /**
- * Other cooks' shared recipes that the signed-in user saved as favorites (`favorites/{userId}`,
- * private to that user). The user's own recipes can't be favorites.
+ * Recipes the signed-in user saved as favorites, their own or other cooks' shared ones
+ * (`favorites/{userId}`, private to that user).
  *
  * Note: recipe documents from the first version of the app may still have a `favorite` flag on
  * the user's own recipes; it's no longer used.

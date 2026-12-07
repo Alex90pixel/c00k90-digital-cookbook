@@ -285,7 +285,7 @@ export const ro: Translations = {
     searchEmptyTitle: 'Nu am găsit nicio rețetă.',
     searchEmptyText: 'Încearcă alt ingredient sau alt nume de rețetă.',
     favoritesEmptyTitle: 'Încă nu ai favorite.',
-    favoritesEmptyText: 'Apasă ♡ pe rețeta altui bucătar (din Inspirație) ca s-o salvezi aici.',
+    favoritesEmptyText: 'Apasă ♡ pe orice rețetă, a ta sau din Inspirație, ca s-o găsești aici.',
     inspiredEmptyTitle: 'Nimic distribuit încă.',
     inspiredEmptyText: 'Distribuie una dintre rețetele tale ca să-i inspiri pe alții!',
     mineEmptyTitle: 'Cartea ta de bucate e goală!',

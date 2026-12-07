@@ -68,7 +68,7 @@ describe('RecipeCard', () => {
     expect(element.querySelector('.card-image-placeholder')?.textContent).toContain('🍲');
   });
 
-  it('has no heart by default (your own recipes cannot be favorites)', () => {
+  it('has no heart unless showFavorite is set', () => {
     const { element } = render({ recipe });
     expect(element.querySelector('.heart-btn')).toBeNull();
   });

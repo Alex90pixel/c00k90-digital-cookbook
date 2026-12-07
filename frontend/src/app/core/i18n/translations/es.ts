@@ -278,8 +278,7 @@ export const es: Translations = {
     searchEmptyTitle: 'No se encontraron recetas.',
     searchEmptyText: 'Prueba con otro ingrediente o nombre de receta.',
     favoritesEmptyTitle: 'Aún no tienes favoritos.',
-    favoritesEmptyText:
-      'Toca el ♡ en una receta de otro cocinero (en Inspírate) para guardarla aquí.',
+    favoritesEmptyText: 'Toca ♡ en cualquier receta, tuya o de Inspírate, para encontrarla aquí.',
     inspiredEmptyTitle: 'Todavía no hay nada compartido.',
     inspiredEmptyText: '¡Comparte una de tus recetas para inspirar a otros cocineros!',
     mineEmptyTitle: '¡Tu recetario está vacío!',

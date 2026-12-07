@@ -275,8 +275,7 @@ export const en = {
     searchEmptyTitle: 'No recipes found.',
     searchEmptyText: 'Try another ingredient or recipe name.',
     favoritesEmptyTitle: 'No favorites yet.',
-    favoritesEmptyText:
-      'Tap the ♡ on a recipe from another cook (in Get Inspired) to save it here.',
+    favoritesEmptyText: 'Tap ♡ on any recipe, yours or one from Get Inspired, to find it here.',
     inspiredEmptyTitle: 'Nothing shared yet.',
     inspiredEmptyText: 'Share one of your recipes to inspire other cooks!',
     mineEmptyTitle: 'Your cookbook is empty!',

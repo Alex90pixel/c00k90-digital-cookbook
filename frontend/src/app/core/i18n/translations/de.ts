@@ -280,7 +280,7 @@ export const de: Translations = {
     searchEmptyText: 'Versuche eine andere Zutat oder einen anderen Rezeptnamen.',
     favoritesEmptyTitle: 'Noch keine Favoriten.',
     favoritesEmptyText:
-      'Tippe bei einem Rezept einer anderen Person (in Inspiration) auf das ♡, um es hier zu speichern.',
+      'Tippe auf ♡ bei einem beliebigen Rezept, deinem oder einem aus Inspiration, um es hier zu finden.',
     inspiredEmptyTitle: 'Noch nichts geteilt.',
     inspiredEmptyText: 'Teile eines deiner Rezepte und inspiriere andere!',
     mineEmptyTitle: 'Dein Kochbuch ist leer!',

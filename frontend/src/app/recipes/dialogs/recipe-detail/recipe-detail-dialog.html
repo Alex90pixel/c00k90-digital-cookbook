@@ -92,6 +92,15 @@
                 {{ (r.shared ? 'detail.shared' : 'detail.share') | t }}
               </button>
             }
+            <!-- Your own recipes can be favorites too. -->
+            <button
+              type="button"
+              class="btn-action"
+              [attr.aria-pressed]="isFavorite()"
+              (click)="toggleFavorite(r)"
+            >
+              {{ (isFavorite() ? 'detail.favorited' : 'detail.favorite') | t }}
+            </button>
           } @else {
             <button
               type="button"
