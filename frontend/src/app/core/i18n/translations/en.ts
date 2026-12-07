@@ -417,6 +417,7 @@ export const en = {
     photoHint: "Take a photo of your fridge or pantry and we'll list what's in it.",
     readingPhoto: 'Looking at your photo…',
     photoFound: "Found these in your photo. Remove anything that's wrong, then tap “{button}”.",
+    photoMaybe: 'Maybe you also have:',
     photoNothing: 'No food found in this photo. Try a closer, brighter photo.',
     photoFailed: '⚠️ Could not read the photo. Please try again.',
     more: '🔄 More ideas',

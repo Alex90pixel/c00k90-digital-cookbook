@@ -436,6 +436,7 @@ export const ro: Translations = {
     photoHint: 'Fă o poză la frigider sau la cămară și îți scriem noi ce e acolo.',
     readingPhoto: 'Mă uit la poza ta…',
     photoFound: 'Am găsit astea în poză. Șterge ce nu e corect, apoi apasă „{button}”.',
+    photoMaybe: 'Poate ai și:',
     photoNothing: 'N-am găsit mâncare în poză. Încearcă o poză mai de aproape și mai luminoasă.',
     photoFailed: '⚠️ Nu am putut citi poza. Încearcă din nou.',
     more: '🔄 Alte idei',

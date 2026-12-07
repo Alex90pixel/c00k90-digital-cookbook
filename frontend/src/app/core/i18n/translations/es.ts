@@ -422,6 +422,7 @@ export const es: Translations = {
     readingPhoto: 'Mirando tu foto…',
     photoFound:
       'Esto es lo que vimos en tu foto. Quita lo que no sea correcto y luego toca «{button}».',
+    photoMaybe: 'Quizá también tienes:',
     photoNothing: 'No encontramos comida en la foto. Prueba con una foto más cercana y luminosa.',
     photoFailed: '⚠️ No se pudo leer la foto. Inténtalo de nuevo.',
     more: '🔄 Más ideas',

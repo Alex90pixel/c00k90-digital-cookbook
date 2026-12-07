@@ -425,6 +425,7 @@ export const fr: Translations = {
     readingPhoto: 'Je regarde votre photo…',
     photoFound:
       'Voici ce que nous avons vu sur votre photo. Retirez ce qui est faux, puis touchez « {button} ».',
+    photoMaybe: 'Vous avez peut-être aussi :',
     photoNothing:
       "Pas d'aliments sur cette photo. Essayez une photo plus proche et plus lumineuse.",
     photoFailed: '⚠️ Impossible de lire la photo. Veuillez réessayer.',

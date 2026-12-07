@@ -125,7 +125,10 @@ tip (one practical cook's tip). If the input is not food ingredients, return an 
    * Reads a photo of a fridge, a pantry shelf or a table and lists the food it shows, in the
    * user's language ("eggs, spinach, cheese"). Only the photo is sent, made smaller first.
    */
-  async ingredientsInPhoto(photo: Blob, language: string): Promise<string[]> {
+  async ingredientsInPhoto(
+    photo: Blob,
+    language: string,
+  ): Promise<{ sure: string[]; maybe: string[] }> {
     const { getAI, getGenerativeModel, GoogleAIBackend, Schema, ThinkingLevel } = await lazyImport(
       () => import('firebase/ai'),
     );
@@ -156,10 +159,12 @@ tip (one practical cook's tip). If the input is not food ingredients, return an 
     const result = await model.generateContent([
       `List the food ingredients you can clearly see in this photo (a fridge, a pantry or a table),
 in ${LANGUAGE_NAMES[language] ?? 'English'}, short and in lower case (e.g. "eggs", "spinach", "cheddar").
-Be strict: list only what you can actually recognize. Do not guess from a color or a shape alone (a white
-jar is not necessarily yogurt, something yellow is not necessarily a lemon). Skip closed or opaque
-containers and packages whose label you cannot read. Fewer correct items are better than many guesses.
-For each item set "sure" to true only when you are certain what it is.
+List every food you can see, and for each one say whether you are sure:
+- sure = true: you can clearly recognize it, or its package has a readable label that names it
+  ("LAPTE" on a carton is milk, "IAURT" on a cup is yogurt). Read the labels.
+- sure = false: it looks like that food but you can't be certain (partly hidden, no readable label).
+Do not guess from a color or a shape alone (a white jar is not necessarily yogurt, something yellow is
+not necessarily a lemon); skip closed opaque containers you can't identify at all.
 Leave out drinks, sauces you cannot identify, packaging and anything that is not food.
 If there is no food, return an empty list.`,
       {
@@ -170,8 +175,19 @@ If there is no food, return an empty list.`,
     const parsed = JSON.parse(result.response.text()) as {
       ingredients?: { name?: string; sure?: boolean }[];
     };
-    // Only what the AI is sure of: a wrong guess (yogurt that isn't there) is worse than a gap.
-    const sure = (parsed.ingredients ?? []).filter((i) => i.sure).map((i) => (i.name ?? '').trim());
-    return [...new Set(sure.filter(Boolean))].slice(0, 25);
+    // Sure ones go straight into the list; the others are only offered, for the cook to tap.
+    const names = (sure: boolean) => [
+      ...new Set(
+        (parsed.ingredients ?? [])
+          .filter((i) => !!i.sure === sure)
+          .map((i) => (i.name ?? '').trim())
+          .filter(Boolean),
+      ),
+    ];
+    const sure = names(true).slice(0, 25);
+    const maybe = names(false)
+      .filter((name) => !sure.includes(name))
+      .slice(0, 10);
+    return { sure, maybe };
   }
 }

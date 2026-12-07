@@ -90,6 +90,16 @@ import { TipDirective } from '../../shared/tip/tip.directive';
         <p class="photo-status" role="status">
           {{ 'ideas.photoFound' | t: { button: ('ideas.get' | t) } }}
         </p>
+        @if (maybe().length) {
+          <div class="maybe">
+            <span class="maybe-label">{{ 'ideas.photoMaybe' | t }}</span>
+            @for (item of maybe(); track item) {
+              <button type="button" class="maybe-chip" (click)="addMaybe(item)">
+                + {{ item }}
+              </button>
+            }
+          </div>
+        }
       }
 
       @if (error()) {
@@ -312,6 +322,35 @@ import { TipDirective } from '../../shared/tip/tip.directive';
       font-size: 12px;
       font-weight: 700;
     }
+    /* "Maybe you also have": tap to add. */
+    .maybe {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 0 8px;
+    }
+    .maybe-label {
+      color: var(--text-light);
+      font-size: 12px;
+    }
+    .maybe-chip {
+      padding: 4px 11px;
+      border: 1.5px dashed var(--border);
+      border-radius: 50px;
+      background: transparent;
+      color: var(--text-mid);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+
+      &:hover,
+      &:focus-visible {
+        border-color: var(--teal);
+        color: var(--teal-deep);
+      }
+    }
     .chip {
       padding: 3px 10px;
       border-radius: 50px;
@@ -394,6 +433,17 @@ export class RecipeIdeasDialog {
   protected readonly readingPhoto = signal(false);
   /** The photo was read: ask the cook to check the list before searching. */
   protected readonly photoFound = signal(false);
+  /** What the AI thinks it saw but isn't sure of: offered as chips, added only when tapped. */
+  protected readonly maybe = signal<string[]>([]);
+
+  protected addMaybe(item: string): void {
+    const typed = this.have()
+      .split(',')
+      .map((i) => i.trim())
+      .filter(Boolean);
+    this.have.set([...new Set([...typed, item])].join(', '));
+    this.maybe.update((list) => list.filter((i) => i !== item));
+  }
 
   protected async pickFridge(input: HTMLInputElement): Promise<void> {
     if (await this.photoConsent.ask()) input.click();
@@ -405,11 +455,16 @@ export class RecipeIdeasDialog {
     if (!file?.type.startsWith('image/')) return;
     this.readingPhoto.set(true);
     this.photoFound.set(false);
+    this.maybe.set([]);
     this.error.set(null);
     this.errorCode.set('');
     try {
-      const found = await this.ideasService.ingredientsInPhoto(file, this.i18n.language());
-      if (!found.length) {
+      const { sure: found, maybe } = await this.ideasService.ingredientsInPhoto(
+        file,
+        this.i18n.language(),
+      );
+      this.maybe.set(maybe);
+      if (!found.length && !maybe.length) {
         this.error.set('ideas.photoNothing');
         return;
       }
