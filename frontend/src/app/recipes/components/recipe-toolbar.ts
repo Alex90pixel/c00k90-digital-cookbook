@@ -37,6 +37,7 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
         @if (collections.lists().length) {
           <select
             name="collection"
+            [class.on]="!!store.collection()"
             [attr.aria-label]="'collections.label' | t"
             (change)="setCollection($event)"
           >
@@ -50,6 +51,7 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
         }
         <select
           name="category"
+          [class.on]="store.category() !== 'all'"
           [attr.aria-label]="'categories.label' | t"
           (change)="setCategory($event)"
         >
@@ -65,6 +67,7 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
         <!-- The tooltip explains how the automatic diet labels are estimated. -->
         <select
           name="diet"
+          [class.on]="!!store.diet()"
           [attr.aria-label]="'diets.label' | t"
           [title]="'diets.legend' | t"
           (change)="setDiet($event)"
@@ -189,11 +192,11 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
       padding: 6px 14px;
       border: 1.5px solid var(--border);
       border-radius: 50px;
-      background: var(--card);
+      background: var(--card-soft);
       color: var(--text-mid);
       font: inherit;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
 
       &.active {
@@ -228,9 +231,13 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
       border: 1.5px solid var(--border);
       border-radius: 50px;
       outline: none;
-      background: var(--card)
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238fa39b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
-        no-repeat right 11px center;
+      /* Same background as the search box above; a small ▾ drawn in the theme's colors. */
+      background:
+        linear-gradient(45deg, transparent 50%, var(--text-light) 50%) no-repeat calc(100% - 15px)
+          55% / 5px 5px,
+        linear-gradient(135deg, var(--text-light) 50%, transparent 50%) no-repeat calc(100% - 10px)
+          55% / 5px 5px,
+        var(--card-soft);
       color: var(--text-mid);
       font: inherit;
       font-size: 13px;
@@ -239,6 +246,11 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
 
       &:focus-visible {
         border-color: var(--teal);
+      }
+      /* A filter that is on: green, so you see at once that the list is filtered. */
+      &.on {
+        border-color: var(--teal);
+        color: var(--teal-deep);
       }
     }
     /* Looks like the selects next to it: same border, shape and size, with a ▾. */
@@ -249,7 +261,7 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
       padding: 6px 12px;
       border: 1.5px solid var(--border);
       border-radius: 50px;
-      background: var(--card);
+      background: var(--card-soft);
       color: var(--text-mid);
       font: inherit;
       font-size: 13px;
@@ -262,7 +274,7 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
       }
       &.on {
         border-color: var(--teal);
-        color: var(--teal);
+        color: var(--teal-deep);
       }
     }
     /* Drawn like the arrow of the selects next to it. */

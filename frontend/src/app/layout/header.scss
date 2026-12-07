@@ -93,7 +93,7 @@
   padding: 5px 10px;
   border-radius: 12px;
   background: transparent;
-  color: var(--text-light);
+  color: var(--teal-deep);
   font-size: 11px;
   font-weight: 600;
   line-height: 1.2;
@@ -105,12 +105,11 @@
 
   &:hover:not(.active) {
     background: var(--card-soft);
-    color: var(--text-dark);
   }
 
+  // All the tabs are the same green; the page you are on gets the background.
   &.active {
     background: var(--teal-pale);
-    color: var(--teal-deep);
     font-weight: 700;
   }
 
@@ -126,11 +125,10 @@
   line-height: 1;
 }
 
-// "New recipe": an action, not a page, so it gets the green text.
+// "New recipe" is a button among links: same look.
 .nav-new {
   border: none;
   font-family: inherit;
-  color: var(--teal-deep);
   cursor: pointer;
 }
 
@@ -155,7 +153,6 @@
 @media (hover: none) {
   .nav-btn:hover:not(.active) {
     background: transparent;
-    color: var(--text-light);
   }
 }
 
@@ -291,11 +288,4 @@
   line-height: 18px;
   text-align: center;
   vertical-align: 1px;
-}
-
-// "New recipe" on the other pages: hidden, but still taking its room on desktop.
-.btn-new.away,
-.nav-new.away {
-  visibility: hidden;
-  pointer-events: none;
 }

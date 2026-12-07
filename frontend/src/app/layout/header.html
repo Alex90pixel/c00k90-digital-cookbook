@@ -15,16 +15,8 @@
     </label>
 
     <nav class="header-nav" [attr.aria-label]="'header.nav' | t">
-      <!-- Desktop: "New recipe" is the first tab. Only on My Recipes; elsewhere it keeps its place
-           (invisible), so the tabs don't jump sideways. Phones use the round "+" below instead. -->
-      <button
-        type="button"
-        class="nav-btn nav-new"
-        [class.away]="!onMyRecipes()"
-        [attr.aria-hidden]="onMyRecipes() ? null : 'true'"
-        [attr.tabindex]="onMyRecipes() ? null : -1"
-        (click)="dialogs.openForm()"
-      >
+      <!-- Desktop: "New recipe" is the first tab, on every page. Phones use the round "+" below. -->
+      <button type="button" class="nav-btn nav-new" (click)="dialogs.openForm()">
         <span class="nav-icon" aria-hidden="true">🍳</span>
         <span class="nav-label">{{ 'header.newRecipe' | t }}</span>
       </button>
@@ -59,13 +51,10 @@
     <!-- Outside the nav: on phones the nav scrolls sideways, and iPhone hides anything floating
          that sits inside a scrolling box. -->
     <div class="header-actions">
-      <!-- Phones: the round floating "+", only on My Recipes. -->
+      <!-- Phones: the round floating "+", on every page. -->
       <button
         type="button"
         class="btn-new"
-        [class.away]="!onMyRecipes()"
-        [attr.aria-hidden]="onMyRecipes() ? null : 'true'"
-        [attr.tabindex]="onMyRecipes() ? null : -1"
         [attr.aria-label]="'header.newRecipe' | t"
         (click)="dialogs.openForm()"
       >
