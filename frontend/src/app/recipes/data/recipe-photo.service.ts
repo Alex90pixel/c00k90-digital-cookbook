@@ -7,8 +7,9 @@ import { RecipeImage } from '../models/recipe.model';
 
 const PHOTO_MAX_SIZE = 1200;
 const PHOTO_QUALITY = 0.82;
-const THUMB_MAX_SIZE = 480;
-const THUMB_QUALITY = 0.78;
+/** Big enough to stay sharp on the cards on high-resolution phone screens. */
+const THUMB_MAX_SIZE = 960;
+const THUMB_QUALITY = 0.82;
 /** Photo file names never change, so browsers may cache them for a year. */
 const UPLOAD_METADATA = { contentType: 'image/jpeg', cacheControl: 'public,max-age=31536000' };
 
@@ -27,7 +28,7 @@ export class RecipePhotoService {
     return cropRegion(file, region, PHOTO_MAX_SIZE, PHOTO_QUALITY);
   }
 
-  /** Uploads a prepared photo plus a 480 px thumbnail for the recipe cards. */
+  /** Uploads a prepared photo plus a 960 px copy for the recipe cards. */
   async upload(userId: string, photo: Blob): Promise<RecipeImage> {
     const id = `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
     const path = `recipes/${userId}/${id}.jpg`;

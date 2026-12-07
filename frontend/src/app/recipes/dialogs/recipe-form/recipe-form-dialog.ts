@@ -327,6 +327,11 @@ export class RecipeFormDialog {
   // ----- Photos -----
 
   protected async pickPhotos(input: HTMLInputElement): Promise<void> {
+    // Full: say so, instead of a button that seems to do nothing.
+    if (this.photos().length >= MAX_PHOTOS_PER_RECIPE) {
+      this.toast.show(this.i18n.t('form.photosFull', { max: MAX_PHOTOS_PER_RECIPE }));
+      return;
+    }
     if (await this.photoConsent.ask()) input.click();
   }
 
@@ -340,15 +345,23 @@ export class RecipeFormDialog {
       }
       try {
         const prepared = await this.photoService.prepare(file);
+        // A new photo becomes the cover: usually that's why it was added.
         this.photos.update((list) => [
-          ...list,
           { file: prepared, previewUrl: URL.createObjectURL(prepared) },
+          ...list,
         ]);
         this.photosChanged.set(true);
       } catch {
         this.toast.show(this.i18n.t('form.badImage'));
       }
     }
+  }
+
+  /** "★ Cover": moves a photo to the front, where the cover is. */
+  protected makeCover(index: number): void {
+    this.photos.update((list) => [list[index], ...list.filter((_, i) => i !== index)]);
+    this.photosChanged.set(true);
+    this.recipeForm().markAsDirty();
   }
 
   protected removePhoto(index: number): void {

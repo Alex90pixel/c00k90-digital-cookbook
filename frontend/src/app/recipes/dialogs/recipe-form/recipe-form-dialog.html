@@ -22,7 +22,6 @@
           type="button"
           class="photo-tile"
           [class.has-photo]="photos().length"
-          [disabled]="photos().length >= maxPhotos"
           [attr.aria-label]="'form.addPhotos' | t: { max: maxPhotos }"
           (click)="pickPhotos(fileInput)"
         >
@@ -79,6 +78,10 @@
             <img [src]="photo.previewUrl" alt="" />
             @if (i === 0) {
               <span class="cover-badge">{{ 'form.cover' | t }}</span>
+            } @else {
+              <button type="button" class="make-cover" (click)="makeCover(i)">
+                ★ {{ 'form.cover' | t }}
+              </button>
             }
             <button
               type="button"

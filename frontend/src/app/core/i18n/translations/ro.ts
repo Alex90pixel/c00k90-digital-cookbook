@@ -460,6 +460,7 @@ export const ro: Translations = {
     sendFooter: 'Din cartea mea de rețete C00K90 💛 cookbook.antdevlabs.com',
     extras: '✨ Merge bine cu',
     showMetric: '📏 Arată în sistem metric',
+    photoFull: 'Vezi poza pe tot ecranul',
     changeUnits: '📏 Schimbă unitățile',
     cookStepByStep: 'Gătește pas cu pas',
     showUs: '📏 Arată în unități americane (căni, uncii, °F)',
@@ -520,6 +521,7 @@ export const ro: Translations = {
     hideFailed: '⚠️ Nu am putut ascunde: {error}',
   },
   form: {
+    photosFull: 'Ai deja {max} poze: șterge una cu ✕ ca să adaugi alta.',
     ingredientsTip:
       'Nu-ți face griji 😉 Scrie tot cum îți vine, pe rânduri sau cu virgule, și noi facem restul.',
     stepsTip:

@@ -453,6 +453,7 @@ export const fr: Translations = {
     sendFooter: 'De mon livre de recettes C00K90 💛 cookbook.antdevlabs.com',
     extras: '✨ Se marie bien avec',
     showMetric: '📏 Afficher en métrique',
+    photoFull: 'Voir la photo en plein écran',
     changeUnits: '📏 Changer les unités',
     cookStepByStep: 'Cuisiner pas à pas',
     showUs: '📏 Afficher en unités US (tasses, oz, °F)',
@@ -514,6 +515,7 @@ export const fr: Translations = {
     hideFailed: '⚠️ Impossible de masquer : {error}',
   },
   form: {
+    photosFull: 'Vous avez déjà {max} photos : supprimez-en une avec ✕ pour en ajouter une autre.',
     ingredientsTip:
       "Pas de souci 😉 Écrivez tout comme ça vient, sur des lignes ou avec des virgules, on s'occupe du reste.",
     stepsTip:

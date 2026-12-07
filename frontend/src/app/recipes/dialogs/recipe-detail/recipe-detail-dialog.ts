@@ -139,6 +139,8 @@ export class RecipeDetailDialog {
     recipeImages(this.recipe() ?? { images: [] }).filter((image) => safeImageUrl(image.url)),
   );
   protected readonly activeImage = signal(0);
+  /** The photo shown full screen. */
+  protected readonly photoOpen = signal(false);
   protected readonly activeImageUrl = computed(
     () => this.images()[this.activeImage()]?.url ?? null,
   );

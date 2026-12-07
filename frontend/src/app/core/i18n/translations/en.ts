@@ -446,6 +446,7 @@ export const en = {
     sendFooter: 'From my C00K90 cookbook 💛 cookbook.antdevlabs.com',
     extras: '✨ Goes well with',
     showMetric: '📏 Show in metric',
+    photoFull: 'See the photo full screen',
     changeUnits: '📏 Change units',
     cookStepByStep: 'Cook step by step',
     showUs: '📏 Show in US units (cups, oz, °F)',
@@ -506,6 +507,7 @@ export const en = {
     hideFailed: '⚠️ Could not hide: {error}',
   },
   form: {
+    photosFull: 'You already have {max} photos: remove one with ✕ to add another.',
     ingredientsTip:
       "Don't worry 😉 Just write everything, on separate lines or with commas, and we'll do the rest.",
     stepsTip:

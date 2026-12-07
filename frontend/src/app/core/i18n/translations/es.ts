@@ -450,6 +450,7 @@ export const es: Translations = {
     sendFooter: 'De mi recetario C00K90 💛 cookbook.antdevlabs.com',
     extras: '✨ Combina bien con',
     showMetric: '📏 Ver en sistema métrico',
+    photoFull: 'Ver la foto a pantalla completa',
     changeUnits: '📏 Cambiar unidades',
     cookStepByStep: 'Cocinar paso a paso',
     showUs: '📏 Mostrar en unidades de EE. UU. (tazas, oz, °F)',
@@ -511,6 +512,7 @@ export const es: Translations = {
     hideFailed: '⚠️ No se pudo ocultar: {error}',
   },
   form: {
+    photosFull: 'Ya tienes {max} fotos: quita una con ✕ para añadir otra.',
     ingredientsTip:
       'No te preocupes 😉 Escríbelo todo como quieras, en líneas o con comas, y nosotros hacemos el resto.',
     stepsTip:

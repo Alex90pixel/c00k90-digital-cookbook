@@ -153,13 +153,41 @@
       </div>
 
       <div class="detail-gallery">
-        <div class="detail-image-wrap">
-          @if (activeImageUrl(); as url) {
-            <img [src]="url" [alt]="r.name" />
-          } @else {
-            <span aria-hidden="true">{{ r.imageEmoji || '🍽️' }}</span>
+        @if (activeImageUrl(); as url) {
+          <!-- The whole photo (nothing cut off), over a blurred copy; tap to see it full screen. -->
+          <button
+            type="button"
+            class="detail-image-wrap has-photo"
+            [attr.aria-label]="'detail.photoFull' | t"
+            (click)="photoOpen.set(true)"
+          >
+            <img class="photo-backdrop" [src]="url" alt="" aria-hidden="true" />
+            <img class="photo-whole" [src]="url" [alt]="r.name" />
+          </button>
+          @if (photoOpen()) {
+            <div
+              class="photo-viewer"
+              role="dialog"
+              [attr.aria-label]="r.name"
+              tabindex="-1"
+              (click)="photoOpen.set(false)"
+              (keydown.escape)="photoOpen.set(false); $event.stopPropagation()"
+            >
+              <img [src]="url" [alt]="r.name" />
+              <button
+                type="button"
+                class="detail-close viewer-close"
+                [attr.aria-label]="'common.close' | t"
+              >
+                ✕
+              </button>
+            </div>
           }
-        </div>
+        } @else {
+          <div class="detail-image-wrap">
+            <span aria-hidden="true">{{ r.imageEmoji || '🍽️' }}</span>
+          </div>
+        }
         @if (images().length > 1) {
           <div class="detail-thumbs">
             @for (image of images(); track image.url; let i = $index) {
