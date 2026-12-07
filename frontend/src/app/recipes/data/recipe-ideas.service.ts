@@ -1,3 +1,4 @@
+import { classicDishesForPrompt } from '../domain/classic-dishes';
 import { LANGUAGE_NAMES, WRITE_CORRECTLY } from '../../core/i18n/language-names';
 import { AiUsageService } from '../../core/ai/ai-usage.service';
 import { lazyImport } from '../../core/app-update/stale-chunk';
@@ -76,10 +77,15 @@ export class RecipeIdeasService {
     });
 
     const prompt = `I have these ingredients at home: ${ingredients.slice(0, 500)}.
-Suggest 3 different, tasty home-cooking recipes built around these ingredients, like a creative friend who cooks
-well: one quick and easy, one a bit more elaborate, and one with a different cuisine or twist. Each may add common
-pantry items (salt, pepper, oil, butter, spices, herbs, flour, eggs, onion, garlic, stock) and a few easy-to-find
-fresh vegetables that go well with them.
+Suggest 3 different, tasty home-cooking recipes that use these ingredients: one quick and easy, one a bit more
+elaborate, and one from a different cuisine. Each must be a real, well-known dish that a cook would recognize by
+its name. Pick them from this list of classic dishes whenever one fits the ingredients:
+${classicDishesForPrompt()}
+If nothing in the list fits, suggest another real, well-known dish; never invent a new mix or a "fusion" dish.
+Keep the dish's usual name (translated where that is usual) and its usual ingredients.
+You don't have to use all the ingredients: leave out any that don't belong in the dish rather than forcing them in.
+Each may add common pantry items (salt, pepper, oil, butter, spices, herbs, flour, eggs, onion, garlic, stock)
+and a few easy-to-find fresh vegetables that the dish normally has.
 Write everything in ${LANGUAGE_NAMES[language] ?? 'English'}. ${WRITE_CORRECTLY}
 For each recipe return: name; description (2 short sentences: what it is and why it is good, e.g. taste and texture);
 category (one of ${categories.join(', ')}); difficulty (Easy, Medium or Hard); servings; prepMinutes; cookMinutes;
