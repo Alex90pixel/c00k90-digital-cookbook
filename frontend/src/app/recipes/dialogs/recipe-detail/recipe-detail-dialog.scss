@@ -594,3 +594,15 @@
   top: 16px;
   right: 16px;
 }
+
+.visibility-hint {
+  margin: 10px 0 0;
+  color: var(--text-light);
+  font-size: 12px;
+}
+.ai-label {
+  margin: -6px 0 14px;
+  color: var(--text-light);
+  font-size: 11px;
+  font-style: italic;
+}

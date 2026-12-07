@@ -120,6 +120,12 @@
             ⋯ {{ 'detail.more' | t }}
           </button>
         </div>
+        <!-- Who can see the recipe, said plainly (the cook only). -->
+        @if (isOwner() && !r.hiddenByModerator) {
+          <p class="visibility-hint">
+            {{ (r.shared ? 'detail.publicHint' : 'detail.privateHint') | t }}
+          </p>
+        }
 
         <!-- The less frequent actions, in a menu so the recipe stays calm to look at. -->
         <ng-template #moreMenu>
@@ -217,6 +223,10 @@
     <div class="detail-body">
       @if (r.description) {
         <p class="intro">{{ r.description }}</p>
+        <!-- Still the AI's text (the cook didn't change it): say so. -->
+        @if (r.aiDescription && r.aiDescription === r.description) {
+          <p class="ai-label">{{ 'detail.writtenByAi' | t }}</p>
+        }
       }
       @if (myAllergensHere().length) {
         <p class="allergy-warning" role="alert">

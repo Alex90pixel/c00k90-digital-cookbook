@@ -261,6 +261,7 @@ export class RecipeFormDialog {
       this.model.update((v) => ({
         ...v,
         description: v.description.trim() || result.description,
+        aiDescription: v.description.trim() ? v.aiDescription : result.description,
         extras: v.extras.trim() || result.extras.join('\n'),
         tip: v.tip.trim() || result.tip,
       }));

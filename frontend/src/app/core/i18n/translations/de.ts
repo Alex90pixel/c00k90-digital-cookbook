@@ -453,6 +453,9 @@ export const de: Translations = {
     failed: '⚠️ Gerade konnten keine Ideen geladen werden. Bitte versuche es noch einmal.',
   },
   detail: {
+    privateHint: '🔒 Privat: Nur du kannst es sehen.',
+    publicHint: '🌍 Öffentlich: Es ist in Inspiration, alle können es sehen.',
+    writtenByAi: '✨ Von KI geschrieben',
     more: 'Mehr',
     send: '📤 Rezept senden',
     sendCopied: '📋 Rezept kopiert: Füge es in WhatsApp, eine Nachricht oder eine E-Mail ein.',

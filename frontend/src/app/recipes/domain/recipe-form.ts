@@ -26,6 +26,7 @@ export function emptyRecipeForm(): RecipeFormValue {
     source: '',
     pairing: '',
     description: '',
+    aiDescription: '',
     extras: '',
     tip: '',
     videoUrl: '',
@@ -59,6 +60,7 @@ export function recipeToForm(recipe: Recipe): RecipeFormValue {
     source: recipe.source ?? '',
     pairing: recipe.pairing ?? '',
     description: recipe.description ?? '',
+    aiDescription: recipe.aiDescription ?? '',
     extras: (recipe.extras ?? []).join('\n'),
     tip: recipe.tip ?? '',
     videoUrl: recipe.videoUrl ?? '',
@@ -83,6 +85,11 @@ export function formToRecipeData(
   return {
     name: value.name.trim(),
     description: value.description.trim(),
+    // Kept only while the cook hasn't changed the AI's text.
+    aiDescription:
+      value.aiDescription.trim() && value.aiDescription.trim() === value.description.trim()
+        ? value.aiDescription.trim()
+        : '',
     extras: value.extras
       .split('\n')
       .map((line) => line.trim())

@@ -451,6 +451,9 @@ export const es: Translations = {
     failed: '⚠️ Ahora no se pudieron obtener ideas. Inténtalo de nuevo.',
   },
   detail: {
+    privateHint: '🔒 Privada: solo tú puedes verla.',
+    publicHint: '🌍 Pública: está en Inspírate y todos pueden verla.',
+    writtenByAi: '✨ Escrito por IA',
     more: 'Más',
     send: '📤 Enviar receta',
     sendCopied: '📋 Receta copiada: pégala en WhatsApp, un mensaje o un correo.',

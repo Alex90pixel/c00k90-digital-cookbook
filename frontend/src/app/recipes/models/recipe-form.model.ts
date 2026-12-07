@@ -23,6 +23,8 @@ export interface RecipeFormValue {
   pairing: string;
   /** A short intro shown at the top of the recipe and on its card. */
   description: string;
+  /** The AI's text for the description, when the AI filled it in (not shown in the form). */
+  aiDescription: string;
   /** "Goes well with", one per line. */
   extras: string;
   tip: string;

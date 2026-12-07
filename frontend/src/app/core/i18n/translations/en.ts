@@ -447,6 +447,9 @@ export const en = {
     failed: '⚠️ Could not get ideas right now. Please try again.',
   },
   detail: {
+    privateHint: '🔒 Private: only you can see it.',
+    publicHint: "🌍 Public: it's in Get Inspired, everyone can see it.",
+    writtenByAi: '✨ Written by AI',
     more: 'More',
     send: '📤 Send recipe',
     sendCopied: '📋 Recipe copied: paste it in WhatsApp, a message or an email.',

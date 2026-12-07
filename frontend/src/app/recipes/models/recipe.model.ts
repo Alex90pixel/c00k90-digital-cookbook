@@ -54,6 +54,8 @@ export interface RecipeData {
   /** Milliseconds since epoch. */
   createdAt: number;
   description?: string;
+  /** The description as the AI wrote it; while it equals `description`, it's labelled "written by AI". */
+  aiDescription?: string;
   difficulty?: Difficulty;
   prepTime?: number;
   cookTime?: number;

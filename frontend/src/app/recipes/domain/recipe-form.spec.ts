@@ -80,3 +80,19 @@ describe('formToRecipeData', () => {
     expect(data.images).toEqual([]);
   });
 });
+
+describe('AI description label', () => {
+  it('keeps the AI text while the description is unchanged', () => {
+    const value = {
+      ...emptyRecipeForm(),
+      description: 'Creamy soup.',
+      aiDescription: 'Creamy soup.',
+    };
+    expect(formToRecipeData(value, 'u1', [], null).aiDescription).toBe('Creamy soup.');
+  });
+
+  it('drops it once the cook edits the description', () => {
+    const value = { ...emptyRecipeForm(), description: 'My soup.', aiDescription: 'Creamy soup.' };
+    expect(formToRecipeData(value, 'u1', [], null).aiDescription).toBe('');
+  });
+});
