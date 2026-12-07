@@ -453,8 +453,8 @@ export const de: Translations = {
     failed: '⚠️ Gerade konnten keine Ideen geladen werden. Bitte versuche es noch einmal.',
   },
   detail: {
-    privateHint: '🔒 Privat: Nur du kannst es sehen.',
-    publicHint: '🌍 Öffentlich: Es ist in Inspiration, alle können es sehen.',
+    privateHint: '🔒 Privat: Nur du siehst es',
+    publicHint: '🌍 Öffentlich: Es ist in Inspiration',
     writtenByAi: '✨ Von KI geschrieben',
     more: 'Mehr',
     send: '📤 Rezept senden',

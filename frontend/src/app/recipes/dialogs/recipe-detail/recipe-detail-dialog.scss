@@ -595,10 +595,10 @@
   right: 16px;
 }
 
-.visibility-hint {
-  margin: 10px 0 0;
-  color: var(--text-light);
-  font-size: 12px;
+.visibility-pill {
+  border: none;
+  font: inherit;
+  cursor: help;
 }
 .ai-label {
   margin: -6px 0 14px;

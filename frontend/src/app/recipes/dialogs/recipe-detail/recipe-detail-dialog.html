@@ -29,6 +29,20 @@
           <span class="detail-meta-item"
             >{{ difficultyIcon() }} {{ i18n.label('difficulty', difficulty()) }}</span
           >
+          <!-- Who can see it (own recipes only): just 🔒 or 🌍; the words on hover, or in a toast
+               when tapped on a phone. -->
+          @if (isOwner() && !r.hiddenByModerator) {
+            @let visibility = (r.shared ? 'detail.publicHint' : 'detail.privateHint') | t;
+            <button
+              type="button"
+              class="detail-meta-item visibility-pill"
+              [title]="visibility"
+              [attr.aria-label]="visibility"
+              (click)="explain(visibility)"
+            >
+              {{ r.shared ? '🌍' : '🔒' }}
+            </button>
+          }
           @for (diet of dietPills(); track diet.id) {
             <span class="detail-meta-item">
               {{ i18n.label('diets', diet.id) }}
@@ -120,12 +134,6 @@
             ⋯ {{ 'detail.more' | t }}
           </button>
         </div>
-        <!-- Who can see the recipe, said plainly (the cook only). -->
-        @if (isOwner() && !r.hiddenByModerator) {
-          <p class="visibility-hint">
-            {{ (r.shared ? 'detail.publicHint' : 'detail.privateHint') | t }}
-          </p>
-        }
 
         <!-- The less frequent actions, in a menu so the recipe stays calm to look at. -->
         <ng-template #moreMenu>

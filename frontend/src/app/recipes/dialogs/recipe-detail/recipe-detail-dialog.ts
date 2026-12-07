@@ -61,6 +61,11 @@ export class RecipeDetailDialog {
   private readonly toast = inject(ToastService);
   private readonly nutritionService = inject(NutritionService);
   private readonly pairingService = inject(PairingService);
+  /** Tapping 🔒/🌍 says what it means (phones have no hover). */
+  protected explain(text: string): void {
+    this.toast.show(text);
+  }
+
   protected readonly i18n = inject(I18nService);
 
   /** Read from the store, so favorite/share changes show up immediately. */

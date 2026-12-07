@@ -466,8 +466,8 @@ export const ro: Translations = {
     failed: '⚠️ Nu am putut găsi idei acum. Încearcă din nou.',
   },
   detail: {
-    privateHint: '🔒 Privată: o vezi doar tu.',
-    publicHint: '🌍 Publică: apare în Inspirație și o pot vedea toți.',
+    privateHint: '🔒 Privată: doar tu o vezi',
+    publicHint: '🌍 Publică: apare în Inspirație',
     writtenByAi: '✨ Scris de AI',
     more: 'Mai mult',
     send: '📤 Trimite rețeta',

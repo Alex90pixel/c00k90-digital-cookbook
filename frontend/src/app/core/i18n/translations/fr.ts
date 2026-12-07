@@ -455,8 +455,8 @@ export const fr: Translations = {
     failed: "⚠️ Impossible d'obtenir des idées pour le moment. Veuillez réessayer.",
   },
   detail: {
-    privateHint: '🔒 Privée : vous seul pouvez la voir.',
-    publicHint: '🌍 Publique : elle est dans Inspiration, tout le monde peut la voir.',
+    privateHint: '🔒 Privée : vous seul la voyez',
+    publicHint: '🌍 Publique : elle est dans Inspiration',
     writtenByAi: "✨ Écrit par l'IA",
     more: 'Plus',
     send: '📤 Envoyer la recette',
