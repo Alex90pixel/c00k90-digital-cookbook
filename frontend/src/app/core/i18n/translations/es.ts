@@ -241,9 +241,9 @@ export const es: Translations = {
   },
   favorites: {
     of: 'Mostrar favoritos',
-    all: 'Todas',
-    mine: 'Mías',
-    others: 'De otros',
+    all: '🍽️ Todas',
+    mine: '📖 Mías',
+    others: '👥 De otros',
   },
   sort: {
     label: 'Ordenar',

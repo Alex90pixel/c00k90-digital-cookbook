@@ -242,9 +242,9 @@ export const fr: Translations = {
   },
   favorites: {
     of: 'Afficher les favoris',
-    all: 'Toutes',
-    mine: 'Les miennes',
-    others: 'Des autres',
+    all: '🍽️ Toutes',
+    mine: '📖 Les miennes',
+    others: '👥 Des autres',
   },
   sort: {
     label: 'Trier',

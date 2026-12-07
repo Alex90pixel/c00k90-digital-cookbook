@@ -248,9 +248,9 @@ export const ro: Translations = {
   },
   favorites: {
     of: 'Arată favoritele',
-    all: 'Toate',
-    mine: 'Ale mele',
-    others: 'De la alții',
+    all: '🍽️ Toate',
+    mine: '📖 Ale mele',
+    others: '👥 De la alții',
   },
   sort: {
     label: 'Sortare',

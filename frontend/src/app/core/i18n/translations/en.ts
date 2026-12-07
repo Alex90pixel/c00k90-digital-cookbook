@@ -238,9 +238,9 @@ export const en = {
   },
   favorites: {
     of: 'Show favorites',
-    all: 'All',
-    mine: 'Mine',
-    others: 'From others',
+    all: '🍽️ All',
+    mine: '📖 Mine',
+    others: '👥 From others',
   },
   sort: {
     label: 'Sort',

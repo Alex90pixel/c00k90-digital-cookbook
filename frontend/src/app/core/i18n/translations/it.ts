@@ -240,9 +240,9 @@ export const it: Translations = {
   },
   favorites: {
     of: 'Mostra preferiti',
-    all: 'Tutte',
-    mine: 'Mie',
-    others: 'Da altri',
+    all: '🍽️ Tutte',
+    mine: '📖 Mie',
+    others: '👥 Da altri',
   },
   sort: {
     label: 'Ordina',

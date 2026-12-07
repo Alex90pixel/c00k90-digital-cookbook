@@ -35,50 +35,56 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
     <div class="sort-row">
       <div class="filter-selects">
         @if (collections.lists().length) {
-          <select
-            name="collection"
-            [class.on]="!!store.collection()"
-            [attr.aria-label]="'collections.label' | t"
-            (change)="setCollection($event)"
+          <span class="pick"
+            ><select
+              name="collection"
+              [class.on]="!!store.collection()"
+              [attr.aria-label]="'collections.label' | t"
+              (change)="setCollection($event)"
+            >
+              <option value="" [selected]="!store.collection()">{{ 'collections.all' | t }}</option>
+              @for (list of collections.lists(); track list.id) {
+                <option [value]="list.id" [selected]="store.collection() === list.id">
+                  📁 {{ list.name }}
+                </option>
+              }
+            </select></span
           >
-            <option value="" [selected]="!store.collection()">{{ 'collections.all' | t }}</option>
-            @for (list of collections.lists(); track list.id) {
-              <option [value]="list.id" [selected]="store.collection() === list.id">
-                📁 {{ list.name }}
+        }
+        <span class="pick"
+          ><select
+            name="category"
+            [class.on]="store.category() !== 'all'"
+            [attr.aria-label]="'categories.label' | t"
+            (change)="setCategory($event)"
+          >
+            <option value="all" [selected]="store.category() === 'all'">
+              {{ 'categories.all' | t }}
+            </option>
+            @for (c of categories; track c.id) {
+              <option [value]="c.id" [selected]="store.category() === c.id">
+                {{ c.emoji }} {{ i18n.label('categories', c.id) }}
               </option>
             }
-          </select>
-        }
-        <select
-          name="category"
-          [class.on]="store.category() !== 'all'"
-          [attr.aria-label]="'categories.label' | t"
-          (change)="setCategory($event)"
+          </select></span
         >
-          <option value="all" [selected]="store.category() === 'all'">
-            {{ 'categories.all' | t }}
-          </option>
-          @for (c of categories; track c.id) {
-            <option [value]="c.id" [selected]="store.category() === c.id">
-              {{ c.emoji }} {{ i18n.label('categories', c.id) }}
-            </option>
-          }
-        </select>
         <!-- The tooltip explains how the automatic diet labels are estimated. -->
-        <select
-          name="diet"
-          [class.on]="!!store.diet()"
-          [attr.aria-label]="'diets.label' | t"
-          [title]="'diets.legend' | t"
-          (change)="setDiet($event)"
+        <span class="pick"
+          ><select
+            name="diet"
+            [class.on]="!!store.diet()"
+            [attr.aria-label]="'diets.label' | t"
+            [title]="'diets.legend' | t"
+            (change)="setDiet($event)"
+          >
+            <option value="" [selected]="!store.diet()">{{ 'diets.all' | t }}</option>
+            @for (d of diets; track d.id) {
+              <option [value]="d.id" [selected]="store.diet() === d.id">
+                {{ i18n.label('diets', d.id) }}
+              </option>
+            }
+          </select></span
         >
-          <option value="" [selected]="!store.diet()">{{ 'diets.all' | t }}</option>
-          @for (d of diets; track d.id) {
-            <option [value]="d.id" [selected]="store.diet() === d.id">
-              {{ i18n.label('diets', d.id) }}
-            </option>
-          }
-        </select>
 
         <button
           type="button"
@@ -105,13 +111,15 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
           }}</span>
         }
         <label class="sort">
-          <select name="sort" [attr.aria-label]="'sort.label' | t" (change)="setSort($event)">
-            @for (s of sortOptions(); track s.id) {
-              <option [value]="s.id" [selected]="store.sort() === s.id">
-                {{ s.labelKey | t }}
-              </option>
-            }
-          </select>
+          <span class="pick"
+            ><select name="sort" [attr.aria-label]="'sort.label' | t" (change)="setSort($event)">
+              @for (s of sortOptions(); track s.id) {
+                <option [value]="s.id" [selected]="store.sort() === s.id">
+                  {{ s.labelKey | t }}
+                </option>
+              }
+            </select></span
+          >
         </label>
       </div>
     </div>
@@ -139,14 +147,16 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
         </label>
         <label>
           <span>{{ 'filters.time' | t }}</span>
-          <select name="time-limit" (change)="setTimeLimit($event)">
-            <option value="" [selected]="!store.timeLimit()">{{ 'filters.anyTime' | t }}</option>
-            @for (limit of timeLimits; track limit) {
-              <option [value]="limit" [selected]="store.timeLimit() === limit">
-                {{ 'filters.upTo' | t: { count: limit } }}
-              </option>
-            }
-          </select>
+          <span class="pick"
+            ><select name="time-limit" (change)="setTimeLimit($event)">
+              <option value="" [selected]="!store.timeLimit()">{{ 'filters.anyTime' | t }}</option>
+              @for (limit of timeLimits; track limit) {
+                <option [value]="limit" [selected]="store.timeLimit() === limit">
+                  {{ 'filters.upTo' | t: { count: limit } }}
+                </option>
+              }
+            </select></span
+          >
         </label>
         <fieldset class="free-from">
           <legend>{{ 'filters.freeFrom' | t }}</legend>
@@ -182,30 +192,57 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
   `,
   styles: `
     /* Favorites: All / Mine / From others. */
+    /* One switch with three positions, so it doesn't look like the filters below. */
     .owner-chips {
-      display: flex;
+      display: inline-flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 2px;
       margin-top: 14px;
+      padding: 3px;
+      border: 1.5px solid var(--border);
+      border-radius: 50px;
+      background: var(--card);
     }
     .owner-chip {
       padding: 6px 14px;
-      border: 1.5px solid var(--border);
+      border: none;
       border-radius: 50px;
-      background: var(--card-soft);
+      background: transparent;
       color: var(--text-mid);
       font: inherit;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
 
+      &:hover:not(.active) {
+        color: var(--text-dark);
+      }
       &.active {
-        border-color: var(--teal);
         background: var(--teal);
         color: #fff;
       }
       &:focus-visible {
-        border-color: var(--teal);
+        outline: 2px solid var(--teal);
+        outline-offset: 1px;
+      }
+    }
+    /* Wraps each select to draw its ▾: a thin "v" in the theme's colors, like on "More filters". */
+    .pick {
+      position: relative;
+      display: inline-flex;
+      align-self: flex-start;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        right: 13px;
+        width: 6px;
+        height: 6px;
+        border-right: 2px solid var(--text-light);
+        border-bottom: 2px solid var(--text-light);
+        transform: translateY(-70%) rotate(45deg);
+        pointer-events: none;
       }
     }
     .sort-row {
@@ -231,13 +268,8 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
       border: 1.5px solid var(--border);
       border-radius: 50px;
       outline: none;
-      /* Same background as the search box above; a small ▾ drawn in the theme's colors. */
-      background:
-        linear-gradient(45deg, transparent 50%, var(--text-light) 50%) no-repeat calc(100% - 15px)
-          55% / 5px 5px,
-        linear-gradient(135deg, var(--text-light) 50%, transparent 50%) no-repeat calc(100% - 10px)
-          55% / 5px 5px,
-        var(--card-soft);
+      /* Same background as the search box above; the ▾ is drawn by .pick, in the theme's colors. */
+      background: var(--card-soft);
       color: var(--text-mid);
       font: inherit;
       font-size: 13px;
