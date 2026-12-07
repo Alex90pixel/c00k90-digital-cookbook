@@ -26,10 +26,13 @@ initializeApp();
 const OWNER_EMAIL = "soraalexandraiulia@gmail.com";
 const APP_URL = "https://cookbook.antdevlabs.com";
 
+const ownerHtml = readEmail("owner-notification.html");
+
+// Etichetele din aplicație (ro.ts), cu emoji și culoarea temei „sunny".
 const FEEDBACK_TYPES = {
-  bug: "Ceva nu merge",
-  idea: "Idee",
-  other: "Altceva",
+  bug: {emoji: "🐞", label: "Ceva nu merge", accent: "#e55d7e"},
+  idea: {emoji: "💡", label: "Idee", accent: "#6e7a2f"},
+  other: {emoji: "💬", label: "Altceva", accent: "#526038"},
 };
 const REPORT_REASONS = {
   "inappropriate-photo": "Fotografie nepotrivită",
@@ -37,6 +40,7 @@ const REPORT_REASONS = {
   "spam": "Spam sau reclamă",
   "other": "Altceva",
 };
+const REPORT_ACCENT = "#c0392b";
 
 // Funcția asta primește un URL (YouTube sau TikTok) și întoarce
 // titlul, autorul și un thumbnail — fără să copieze conținutul video.
@@ -140,19 +144,25 @@ exports.emailFeedback = onDocumentCreated(
       const data = event.data && event.data.data();
       if (!data) return;
 
-      const type = FEEDBACK_TYPES[data.type] || data.type || "—";
+      const type = FEEDBACK_TYPES[data.type] ||
+        {emoji: "💬", label: data.type || "Feedback", accent: "#526038"};
       const user = await describeUser(data.userId);
 
       await sendOwnerEmail({
-        subject: `C00K90 feedback: ${type}`,
-        replyTo: user.email,
         tag: "feedback",
+        subject: `${type.emoji} Feedback C00K90: ${type.label}`,
+        accent: type.accent,
+        badge: `${type.emoji} Feedback nou`,
+        title: type.label,
+        subtitle:
+          `${user.name || "Cineva"} ți-a trimis un mesaj din aplicație.`,
+        message: data.text,
+        user,
         rows: [
-          ["Tip", type],
-          ["De la", user.label],
-          ["Trimis", formatDate(data.createdAt)],
+          {label: "De la", user},
+          {label: "Tip", value: `${type.emoji} ${type.label}`},
+          {label: "Trimis", value: formatDate(data.createdAt)},
         ],
-        text: data.text || "",
       });
     });
 
@@ -174,61 +184,162 @@ exports.emailReport = onDocumentCreated(
         describeUser(data.ownerId),
       ]);
 
+      const recipe = data.recipeName || "Rețetă fără nume";
+
       await sendOwnerEmail({
-        subject: `C00K90 raportare: ${reason} – ${data.recipeName || "rețetă"}`,
-        replyTo: reporter.email,
         tag: "report",
+        subject: `🚩 Raportare C00K90: ${reason} – ${recipe}`,
+        accent: REPORT_ACCENT,
+        badge: "🚩 Raportare nouă",
+        title: recipe,
+        subtitle: `Rețetă raportată pentru: ${reason}.`,
+        message: data.text,
+        user: reporter,
         rows: [
-          ["Motiv", reason],
-          ["Rețeta", `${data.recipeName || "—"} (id: ${data.recipeId || "—"})`],
-          ["Autorul rețetei", owner.label],
-          ["Raportat de", reporter.label],
-          ["Trimis", formatDate(data.createdAt)],
+          {label: "Motiv", value: reason},
+          {label: "Rețeta", value: recipe, note: `id: ${data.recipeId || "—"}`},
+          {label: "Autorul rețetei", user: owner},
+          {label: "Raportat de", user: reporter},
+          {label: "Trimis", value: formatDate(data.createdAt)},
         ],
-        text: data.text || "",
       });
     });
 
 /**
  * Numele și emailul unui utilizator, pentru emailurile către owner.
  * @param {string} uid
- * @return {Promise<{label: string, email: (string|undefined)}>}
+ * @return {Promise<{uid: string, name: string, email: string}>}
  */
 async function describeUser(uid) {
-  if (!uid) return {label: "—", email: undefined};
+  if (!uid) return {uid: "", name: "", email: ""};
   try {
     const user = await getAuth().getUser(uid);
-    const name = user.displayName || "";
-    const email = user.email || undefined;
-    const label = [name, email && `<${email}>`].filter(Boolean).join(" ");
-    return {label: `${label || "fără nume"} (uid: ${uid})`, email};
+    return {uid, name: user.displayName || "", email: user.email || ""};
   } catch (err) {
-    return {label: `uid: ${uid}`, email: undefined};
+    return {uid, name: "", email: ""};
   }
 }
 
 /**
- * Trimite un email simplu către OWNER_EMAIL prin Brevo.
- * @param {{subject: string, replyTo: (string|undefined), tag: string,
- *   rows: Array<Array<string>>, text: string}} message
+ * Un utilizator pe un rând, pentru varianta text a emailului.
+ * @param {{uid: string, name: string, email: string}} user
+ * @return {string}
+ */
+function userText(user) {
+  if (!user.uid) return "—";
+  const email = user.email ? ` <${user.email}>` : "";
+  return `${user.name || "Fără nume"}${email} (uid: ${user.uid})`;
+}
+
+const FONT = "'DM Sans', Arial, Helvetica, sans-serif";
+
+/**
+ * Un rând din tabelul cu detalii (HTML).
+ * @param {{label: string, value: (string|undefined), note: (string|undefined),
+ *   user: (Object|undefined)}} row
+ * @param {boolean} first
+ * @return {string}
+ */
+function detailRowHtml(row, first) {
+  let value;
+  let note = row.note || "";
+  if (row.user) {
+    const u = row.user;
+    value = escapeHtml(u.name || (u.uid ? "Fără nume" : "—"));
+    if (u.email) {
+      value += `<br><a href="mailto:${escapeHtml(u.email)}" ` +
+        `style="color:#6e7a2f; font-weight:400;">` +
+        `${escapeHtml(u.email)}</a>`;
+    }
+    if (u.uid) note = `uid: ${u.uid}`;
+  } else {
+    value = escapeHtml(row.value || "—");
+  }
+  const border = first ? "" : "border-top:1px solid #efe6c3;";
+  const noteHtml = note ?
+    `<br><span style="font-size:11px; color:#8a8f6e; font-weight:400;">` +
+    `${escapeHtml(note)}</span>` : "";
+  return `<tr>` +
+    `<td valign="top" style="${border} padding:10px 16px 10px 0; ` +
+    `width:120px; font-size:13px; color:#8a8f6e;">` +
+    `${escapeHtml(row.label)}</td>` +
+    `<td valign="top" style="${border} padding:10px 0; font-size:14px; ` +
+    `line-height:1.45; color:#2c3320; font-weight:600;">` +
+    `${value}${noteHtml}</td></tr>`;
+}
+
+/**
+ * Un buton „pastilă" (HTML), compatibil cu Gmail și Outlook.
+ * @param {string} href
+ * @param {string} label
+ * @param {boolean} primary
+ * @param {string} accent
+ * @return {string}
+ */
+function buttonHtml(href, label, primary, accent) {
+  const style = primary ?
+    `background-color:${accent}; color:#ffffff; border:2px solid ${accent};` :
+    `background-color:#fffcef; color:#526038; border:2px solid #e8ddb0;`;
+  return `<a href="${escapeHtml(href)}" style="display:inline-block; ` +
+    `${style} border-radius:999px; padding:11px 22px; margin:0 8px 8px 0; ` +
+    `font-family:${FONT}; font-size:14px; font-weight:700; ` +
+    `text-decoration:none;">${escapeHtml(label)}</a>`;
+}
+
+/**
+ * Trimite către OWNER_EMAIL, prin Brevo, un email cu feedback sau raportare.
+ * @param {{tag: string, subject: string, accent: string, badge: string,
+ *   title: string, subtitle: string, message: string,
+ *   user: {uid: string, name: string, email: string},
+ *   rows: Array<Object>}} email
  * @return {Promise<void>}
  */
-async function sendOwnerEmail({subject, replyTo, tag, rows, text}) {
-  const htmlRows = rows
-      .map(([key, value]) =>
-        `<tr><td style="padding:4px 12px 4px 0;color:#666">` +
-        `${escapeHtml(key)}</td><td style="padding:4px 0">` +
-        `${escapeHtml(String(value))}</td></tr>`)
-      .join("");
+async function sendOwnerEmail(email) {
+  const {tag, subject, accent, user, rows} = email;
+  const message = (email.message || "").trim();
+  const firstName = (user.name || "").trim().split(/\s+/)[0];
+
+  const actions = [
+    user.email && buttonHtml(
+        `mailto:${user.email}?subject=${encodeURIComponent("Re: " + subject)}`,
+        `↩ Răspunde${firstName ? " lui " + firstName : ""}`,
+        true, accent),
+    buttonHtml(APP_URL, "Deschide C00K90", !user.email, accent),
+  ].filter(Boolean).join("");
+
+  const values = {
+    preheader: escapeHtml(message.slice(0, 120) || email.subtitle),
+    accent,
+    accentSoft: `${accent}1f`,
+    badge: escapeHtml(email.badge),
+    title: escapeHtml(email.title),
+    subtitle: escapeHtml(email.subtitle),
+    message: message ?
+      escapeHtml(message) :
+      `<span style="color:#8a8f6e; font-style:italic;">Fără text.</span>`,
+    rows: rows.map((row, i) => detailRowHtml(row, i === 0)).join(""),
+    actions,
+    footer: formatDate(Date.now()),
+  };
+  // Un singur pas de înlocuire: textul utilizatorului nu e interpretat.
   const htmlContent =
-    `<div style="font-family:sans-serif;font-size:14px">` +
-    `<table>${htmlRows}</table>` +
-    `<p style="white-space:pre-wrap;border-left:3px solid #ccc;` +
-    `padding-left:12px">${escapeHtml(text || "(fără text)")}</p>` +
-    `<p><a href="${APP_URL}">Deschide C00K90</a></p></div>`;
-  const textContent =
-    rows.map(([key, value]) => `${key}: ${value}`).join("\n") +
-    `\n\n${text || "(fără text)"}\n\n${APP_URL}`;
+    ownerHtml.replace(/{{(\w+)}}/g, (all, key) =>
+      key in values ? values[key] : all);
+
+  const textContent = [
+    email.badge,
+    email.title,
+    "",
+    message || "(fără text)",
+    "",
+    ...rows.map((row) => `${row.label}: ` +
+      (row.user ? userText(row.user) :
+        `${row.value || "—"}${row.note ? ` (${row.note})` : ""}`)),
+    "",
+    APP_URL,
+  ].join("\n");
+  const replyTo = user.email ?
+    {email: user.email, name: user.name || undefined} : undefined;
 
   const response = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
@@ -240,7 +351,7 @@ async function sendOwnerEmail({subject, replyTo, tag, rows, text}) {
     body: JSON.stringify({
       sender: WELCOME_SENDER,
       to: [{email: OWNER_EMAIL}],
-      replyTo: replyTo ? {email: replyTo} : undefined,
+      replyTo,
       subject,
       htmlContent,
       textContent,
