@@ -452,3 +452,10 @@ fieldset {
     background: var(--teal);
   }
 }
+
+// Grows with its text (the tip): one line when short, more when long.
+textarea.grow {
+  field-sizing: content;
+  min-height: 0;
+  resize: none;
+}

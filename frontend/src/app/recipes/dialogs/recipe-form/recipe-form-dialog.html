@@ -426,12 +426,14 @@
             [formField]="recipeForm.extras"
           ></textarea>
           <label for="recipe-tip" class="sub-label">{{ 'form.tip' | t }}</label>
-          <input
+          <!-- Grows with the text, so a long tip is seen whole (two lines where the browser can't grow it). -->
+          <textarea
             id="recipe-tip"
-            type="text"
+            class="grow"
+            rows="2"
             [placeholder]="'form.tipPlaceholder' | t"
             [formField]="recipeForm.tip"
-          />
+          ></textarea>
           <button type="button" class="btn-add-row" [disabled]="enriching()" (click)="enrich()">
             {{ 'form.enrich' | t }}
           </button>
