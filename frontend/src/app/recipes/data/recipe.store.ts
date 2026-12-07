@@ -118,13 +118,12 @@ export class RecipeStore {
     return this.loadingShared();
   });
 
-  /** The recipes of the current view, after search, filters and sort. */
-  readonly visible = computed(() => {
-    const view = this.view();
-    const query = this.search().toLowerCase().trim();
-    const category = this.category();
-    const diet = this.diet();
+  /** How many recipes are in the user's cookbook. */
+  readonly myCount = computed(() => this.mine().length);
 
+  /** The recipes of the current view, before search and filters. */
+  readonly inView = computed(() => {
+    const view = this.view();
     let recipes = view === 'all' ? this.mine() : this.shared();
     if (view === 'favorites') {
       // Own favorites plus other cooks' ones; an own shared recipe is in both lists, keep it once.
@@ -134,6 +133,16 @@ export class RecipeStore {
       const others = of === 'mine' ? [] : this.shared().filter((r) => !own.has(r.id));
       recipes = [...mine, ...others].filter((r) => this.favorites.isFavorite(r.id));
     }
+    return recipes;
+  });
+
+  /** The recipes of the current view, after search, filters and sort. */
+  readonly visible = computed(() => {
+    const query = this.search().toLowerCase().trim();
+    const category = this.category();
+    const diet = this.diet();
+
+    let recipes = this.inView();
     if (category !== 'all') recipes = recipes.filter((r) => r.category === category);
     if (diet) recipes = recipes.filter((r) => this.dietLabelsOf(r).includes(diet));
     const collection = this.collection() ? this.collections.find(this.collection()!) : null;

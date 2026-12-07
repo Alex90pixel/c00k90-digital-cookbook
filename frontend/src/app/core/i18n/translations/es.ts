@@ -279,6 +279,7 @@ export const es: Translations = {
   list: {
     exampleSource: 'Ejemplo de C00K90',
     label: 'Recetas',
+    countOf: '{count} de {total}',
     count: { one: '{count} receta', other: '{count} recetas' },
     loadingMine: 'Cargando tus recetas…',
     loadingInspired: 'Cargando inspiración…',

@@ -276,6 +276,7 @@ export const en = {
   list: {
     exampleSource: 'C00K90 example',
     label: 'Recipes',
+    countOf: '{count} of {total}',
     count: { one: '{count} recipe', other: '{count} recipes' },
     loadingMine: 'Loading your recipes…',
     loadingInspired: 'Loading inspiration…',

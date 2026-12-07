@@ -15,6 +15,19 @@
     </label>
 
     <nav class="header-nav" [attr.aria-label]="'header.nav' | t">
+      <!-- Desktop: "New recipe" is the first tab. Only on My Recipes; elsewhere it keeps its place
+           (invisible), so the tabs don't jump sideways. Phones use the round "+" below instead. -->
+      <button
+        type="button"
+        class="nav-btn nav-new"
+        [class.away]="!onMyRecipes()"
+        [attr.aria-hidden]="onMyRecipes() ? null : 'true'"
+        [attr.tabindex]="onMyRecipes() ? null : -1"
+        (click)="dialogs.openForm()"
+      >
+        <span class="nav-icon" aria-hidden="true">🍳</span>
+        <span class="nav-label">{{ 'header.newRecipe' | t }}</span>
+      </button>
       @for (item of navItems(); track item.path) {
         <a
           class="nav-btn"
@@ -24,7 +37,13 @@
         >
           <!-- The label's emoji, big on top, and its words, small underneath. -->
           @let label = item.labelKey | t;
-          <span class="nav-icon" aria-hidden="true">{{ iconOf(label) }}</span>
+          <span class="nav-icon" aria-hidden="true"
+            >{{ iconOf(label) }}
+            @if (item.path === '/' && store.myCount()) {
+              <!-- How many recipes are in the cookbook, in a little speech bubble. -->
+              <span class="count-bubble">{{ store.myCount() }}</span>
+            }
+          </span>
           <span class="nav-label">{{ textOf(label) }}</span>
           @if (item.path === '/chefs' && news.count() && !item.active) {
             <span
@@ -40,8 +59,7 @@
     <!-- Outside the nav: on phones the nav scrolls sideways, and iPhone hides anything floating
          that sits inside a scrolling box. -->
     <div class="header-actions">
-      <!-- Only on My Recipes. On the other pages it is invisible but keeps its place, so the tabs
-           don't jump sideways when you switch pages. -->
+      <!-- Phones: the round floating "+", only on My Recipes. -->
       <button
         type="button"
         class="btn-new"

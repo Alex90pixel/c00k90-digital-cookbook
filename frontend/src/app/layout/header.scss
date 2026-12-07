@@ -121,8 +121,34 @@
 }
 
 .nav-icon {
+  position: relative;
   font-size: 20px;
   line-height: 1;
+}
+
+// "New recipe": an action, not a page, so it gets the green text.
+.nav-new {
+  border: none;
+  font-family: inherit;
+  color: var(--teal-deep);
+  cursor: pointer;
+}
+
+// The number of recipes, in a speech bubble on the book's top corner.
+.count-bubble {
+  position: absolute;
+  bottom: 70%;
+  left: 62%;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 10px 10px 10px 3px;
+  background: var(--teal-pale);
+  box-shadow: 0 0 0 1.5px var(--card);
+  color: var(--teal-deep);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
 }
 
 // Phones and tablets: no hover, so a tapped tab doesn't stay highlighted.
@@ -133,9 +159,9 @@
   }
 }
 
-// Desktop: a calm outlined button. Phone: a round floating "+" button (below).
+// Phones only: a round floating "+" button (below). On desktop "New recipe" is the first tab.
 .btn-new {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 4px;
   padding: 8px 16px;
@@ -201,7 +227,11 @@
     top: 8px;
     right: 0;
   }
+  .nav-new {
+    display: none;
+  }
   .btn-new {
+    display: inline-flex;
     position: fixed;
     right: 18px;
     bottom: 22px;
@@ -264,7 +294,8 @@
 }
 
 // "New recipe" on the other pages: hidden, but still taking its room on desktop.
-.btn-new.away {
+.btn-new.away,
+.nav-new.away {
   visibility: hidden;
   pointer-events: none;
 }

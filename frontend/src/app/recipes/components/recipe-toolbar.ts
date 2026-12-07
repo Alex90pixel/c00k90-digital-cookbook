@@ -95,9 +95,12 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
         </button>
       </div>
       <div class="sort-side">
-        <span class="recipe-count" aria-live="polite">{{
-          'list.count' | t: { count: count() }
-        }}</span>
+        <!-- Only while searching or filtering: how many of them match. -->
+        @if (count() !== total()) {
+          <span class="recipe-count" aria-live="polite">{{
+            'list.countOf' | t: { count: count(), total: total() }
+          }}</span>
+        }
         <label class="sort">
           <select name="sort" [attr.aria-label]="'sort.label' | t" (change)="setSort($event)">
             @for (s of sortOptions(); track s.id) {
@@ -443,6 +446,7 @@ export class RecipeToolbar {
     });
   }
   protected readonly count = computed(() => this.store.visible().length);
+  protected readonly total = computed(() => this.store.inView().length);
 
   protected setCategory(event: Event): void {
     this.store.category.set(selectValue(event) as Category | 'all');

@@ -286,6 +286,7 @@ export const ro: Translations = {
   list: {
     exampleSource: 'Exemplu C00K90',
     label: 'Rețete',
+    countOf: '{count} din {total}',
     count: { one: '{count} rețetă', few: '{count} rețete', other: '{count} de rețete' },
     loadingMine: 'Se încarcă rețetele tale…',
     loadingInspired: 'Se încarcă inspirația…',

@@ -280,6 +280,7 @@ export const fr: Translations = {
   list: {
     exampleSource: 'Exemple C00K90',
     label: 'Recettes',
+    countOf: '{count} sur {total}',
     count: { one: '{count} recette', other: '{count} recettes' },
     loadingMine: 'Chargement de vos recettes…',
     loadingInspired: "Chargement de l'inspiration…",
