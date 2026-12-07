@@ -660,6 +660,7 @@ export const en = {
     },
   },
   feedback: {
+    tooLong: 'The message is too long, please shorten it a bit.',
     title: '💬 Send feedback',
     intro: 'Thank you for helping make C00K90 better!',
     type: 'Type of feedback',

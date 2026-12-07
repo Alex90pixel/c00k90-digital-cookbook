@@ -676,6 +676,7 @@ export const ro: Translations = {
     },
   },
   feedback: {
+    tooLong: 'Mesajul e prea lung, scurtează-l puțin.',
     title: '💬 Trimite feedback',
     intro: 'Mulțumim că ne ajuți să facem C00K90 mai bun!',
     type: 'Tipul de feedback',

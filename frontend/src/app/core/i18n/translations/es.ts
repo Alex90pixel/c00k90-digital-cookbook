@@ -667,6 +667,7 @@ export const es: Translations = {
     },
   },
   feedback: {
+    tooLong: 'El mensaje es demasiado largo, acórtalo un poco.',
     title: '💬 Enviar opinión',
     intro: '¡Gracias por ayudar a mejorar C00K90!',
     type: 'Tipo de opinión',
