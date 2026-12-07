@@ -20,7 +20,7 @@ const welcomeText = readEmail("welcome.txt");
 // Funcția asta primește un URL (YouTube sau TikTok) și întoarce
 // titlul, autorul și un thumbnail — fără să copieze conținutul video.
 exports.getRecipeMetadata = functions.https.onRequest(
-    {maxInstances: 3},
+    {maxInstances: 3, region: "europe-west1"},
     (req, res) => {
       cors(req, res, async () => {
         const url = req.query.url || (req.body && req.body.url);
@@ -68,6 +68,7 @@ exports.getRecipeMetadata = functions.https.onRequest(
 // Trimite un email de bun venit (prin Brevo) când se creează un cont nou.
 // Conturile se creează la prima autentificare cu Google.
 exports.sendWelcomeEmail = functionsV1
+    .region("europe-west1")
     .runWith({secrets: [brevoApiKey], maxInstances: 3})
     .auth.user()
     .onCreate(async (user) => {
