@@ -362,9 +362,15 @@
                 <li>{{ extra }}</li>
               }
             </ul>
+            @if (r.aiExtras && r.aiExtras === r.extras!.join('\n')) {
+              <p class="ai-label">{{ 'detail.writtenByAi' | t }}</p>
+            }
           }
           @if (r.tip) {
             <p class="tip">💡 {{ r.tip }}</p>
+            @if (r.aiTip && r.aiTip === r.tip) {
+              <p class="ai-label">{{ 'detail.writtenByAi' | t }}</p>
+            }
           }
         </section>
       }

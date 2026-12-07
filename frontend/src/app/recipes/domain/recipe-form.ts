@@ -27,6 +27,8 @@ export function emptyRecipeForm(): RecipeFormValue {
     pairing: '',
     description: '',
     aiDescription: '',
+    aiExtras: '',
+    aiTip: '',
     extras: '',
     tip: '',
     videoUrl: '',
@@ -61,6 +63,8 @@ export function recipeToForm(recipe: Recipe): RecipeFormValue {
     pairing: recipe.pairing ?? '',
     description: recipe.description ?? '',
     aiDescription: recipe.aiDescription ?? '',
+    aiExtras: recipe.aiExtras ?? '',
+    aiTip: recipe.aiTip ?? '',
     extras: (recipe.extras ?? []).join('\n'),
     tip: recipe.tip ?? '',
     videoUrl: recipe.videoUrl ?? '',
@@ -85,16 +89,15 @@ export function formToRecipeData(
   return {
     name: value.name.trim(),
     description: value.description.trim(),
-    // Kept only while the cook hasn't changed the AI's text.
-    aiDescription:
-      value.aiDescription.trim() && value.aiDescription.trim() === value.description.trim()
-        ? value.aiDescription.trim()
-        : '',
-    extras: value.extras
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(Boolean),
+    // The AI's texts are kept only while the cook hasn't changed them.
+    aiDescription: aiTextIfUnchanged(value.aiDescription, value.description),
+    extras: linesOf(value.extras),
+    aiExtras: aiTextIfUnchanged(
+      linesOf(value.aiExtras).join('\n'),
+      linesOf(value.extras).join('\n'),
+    ),
     tip: value.tip.trim(),
+    aiTip: aiTextIfUnchanged(value.aiTip, value.tip),
     category: value.category,
     difficulty: value.difficulty,
     prepTime: Math.trunc(value.prepTime ?? 0) || 0,
@@ -121,6 +124,18 @@ export function formToRecipeData(
     createdAt: existing?.createdAt ?? Date.now(),
     favorite: existing?.favorite ?? false,
   };
+}
+
+function linesOf(text: string): string[] {
+  return text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+/** The AI's text, or '' once the cook has changed it. */
+function aiTextIfUnchanged(ai: string, now: string): string {
+  return ai.trim() && ai.trim() === now.trim() ? ai.trim() : '';
 }
 
 /** A standard YouTube watch link, or empty when there's no (valid) video. */

@@ -606,3 +606,7 @@
   font-size: 11px;
   font-style: italic;
 }
+// Right under the tip it labels.
+.tip + .ai-label {
+  margin-top: -16px;
+}

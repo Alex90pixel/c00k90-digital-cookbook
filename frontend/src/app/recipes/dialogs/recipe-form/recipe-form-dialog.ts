@@ -263,7 +263,9 @@ export class RecipeFormDialog {
         description: v.description.trim() || result.description,
         aiDescription: v.description.trim() ? v.aiDescription : result.description,
         extras: v.extras.trim() || result.extras.join('\n'),
+        aiExtras: v.extras.trim() ? v.aiExtras : result.extras.join('\n'),
         tip: v.tip.trim() || result.tip,
+        aiTip: v.tip.trim() ? v.aiTip : result.tip,
       }));
       this.recipeForm().markAsDirty();
       this.enrichStatus.set('form.enriched');

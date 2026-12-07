@@ -25,6 +25,9 @@ export interface RecipeFormValue {
   description: string;
   /** The AI's text for the description, when the AI filled it in (not shown in the form). */
   aiDescription: string;
+  /** The AI's "goes well with" lines and tip, when the AI filled them in (not shown in the form). */
+  aiExtras: string;
+  aiTip: string;
   /** "Goes well with", one per line. */
   extras: string;
   tip: string;

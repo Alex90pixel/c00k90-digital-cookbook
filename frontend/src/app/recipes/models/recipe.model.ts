@@ -72,12 +72,16 @@ export interface RecipeData {
   pairing?: string;
   /** Things that go well with the recipe, e.g. "corn, for sweetness". */
   extras?: string[];
+  /** The "goes well with" lines as the AI wrote them (one per line); labelled while unchanged. */
+  aiExtras?: string;
   /** The example recipe a new cookbook starts with (shows an "Example" label). */
   example?: boolean;
   /** Which version of the example recipe it is (2 = the photo with blueberries). */
   exampleVersion?: number;
   /** One cook's tip. */
   tip?: string;
+  /** The tip as the AI wrote it; labelled "written by AI" while it equals `tip`. */
+  aiTip?: string;
   /** The author's YouTube video of the recipe, as `https://www.youtube.com/watch?v=…`. */
   videoUrl?: string;
   images?: RecipeImage[];

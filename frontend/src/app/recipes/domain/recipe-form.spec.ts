@@ -96,3 +96,18 @@ describe('AI description label', () => {
     expect(formToRecipeData(value, 'u1', [], null).aiDescription).toBe('');
   });
 });
+
+describe('AI labels for "goes well with" and the tip', () => {
+  it('keeps them while unchanged and drops each one once edited', () => {
+    const value = {
+      ...emptyRecipeForm(),
+      extras: 'Jam\n Chocolate ',
+      aiExtras: 'Jam\nChocolate',
+      tip: 'Add the milk slowly.',
+      aiTip: 'Add the milk little by little.',
+    };
+    const data = formToRecipeData(value, 'u1', [], null);
+    expect(data.aiExtras).toBe('Jam\nChocolate');
+    expect(data.aiTip).toBe('');
+  });
+});
