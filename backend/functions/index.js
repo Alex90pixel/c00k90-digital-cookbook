@@ -1,6 +1,9 @@
 const functions = require("firebase-functions");
 const functionsV1 = require("firebase-functions/v1");
+const {onDocumentCreated} = require("firebase-functions/v2/firestore");
 const {defineSecret} = require("firebase-functions/params");
+const {initializeApp} = require("firebase-admin/app");
+const {getAuth} = require("firebase-admin/auth");
 const cors = require("cors")({origin: true});
 const fs = require("fs");
 const path = require("path");
@@ -16,6 +19,24 @@ const readEmail = (file) =>
   fs.readFileSync(path.join(__dirname, "emails", file), "utf8");
 const welcomeHtml = readEmail("welcome.html");
 const welcomeText = readEmail("welcome.txt");
+
+initializeApp();
+
+// Unde ajung feedback-ul și raportările trimise din aplicație.
+const OWNER_EMAIL = "soraalexandraiulia@gmail.com";
+const APP_URL = "https://cookbook.antdevlabs.com";
+
+const FEEDBACK_TYPES = {
+  bug: "Ceva nu merge",
+  idea: "Idee",
+  other: "Altceva",
+};
+const REPORT_REASONS = {
+  "inappropriate-photo": "Fotografie nepotrivită",
+  "offensive-text": "Text ofensator",
+  "spam": "Spam sau reclamă",
+  "other": "Altceva",
+};
 
 // Funcția asta primește un URL (YouTube sau TikTok) și întoarce
 // titlul, autorul și un thumbnail — fără să copieze conținutul video.
@@ -105,6 +126,148 @@ exports.sendWelcomeEmail = functionsV1
         );
       }
     });
+
+// Trimite pe email (la OWNER_EMAIL) fiecare feedback nou din aplicație.
+// Firestore e în eur3, deci funcția poate rula în europe-west1.
+exports.emailFeedback = onDocumentCreated(
+    {
+      document: "feedback/{feedbackId}",
+      region: "europe-west1",
+      secrets: [brevoApiKey],
+      maxInstances: 3,
+    },
+    async (event) => {
+      const data = event.data && event.data.data();
+      if (!data) return;
+
+      const type = FEEDBACK_TYPES[data.type] || data.type || "—";
+      const user = await describeUser(data.userId);
+
+      await sendOwnerEmail({
+        subject: `C00K90 feedback: ${type}`,
+        replyTo: user.email,
+        tag: "feedback",
+        rows: [
+          ["Tip", type],
+          ["De la", user.label],
+          ["Trimis", formatDate(data.createdAt)],
+        ],
+        text: data.text || "",
+      });
+    });
+
+// Trimite pe email (la OWNER_EMAIL) fiecare raportare nouă a unei rețete.
+exports.emailReport = onDocumentCreated(
+    {
+      document: "reports/{reportId}",
+      region: "europe-west1",
+      secrets: [brevoApiKey],
+      maxInstances: 3,
+    },
+    async (event) => {
+      const data = event.data && event.data.data();
+      if (!data) return;
+
+      const reason = REPORT_REASONS[data.reason] || data.reason || "—";
+      const [reporter, owner] = await Promise.all([
+        describeUser(data.reporterId),
+        describeUser(data.ownerId),
+      ]);
+
+      await sendOwnerEmail({
+        subject: `C00K90 raportare: ${reason} – ${data.recipeName || "rețetă"}`,
+        replyTo: reporter.email,
+        tag: "report",
+        rows: [
+          ["Motiv", reason],
+          ["Rețeta", `${data.recipeName || "—"} (id: ${data.recipeId || "—"})`],
+          ["Autorul rețetei", owner.label],
+          ["Raportat de", reporter.label],
+          ["Trimis", formatDate(data.createdAt)],
+        ],
+        text: data.text || "",
+      });
+    });
+
+/**
+ * Numele și emailul unui utilizator, pentru emailurile către owner.
+ * @param {string} uid
+ * @return {Promise<{label: string, email: (string|undefined)}>}
+ */
+async function describeUser(uid) {
+  if (!uid) return {label: "—", email: undefined};
+  try {
+    const user = await getAuth().getUser(uid);
+    const name = user.displayName || "";
+    const email = user.email || undefined;
+    const label = [name, email && `<${email}>`].filter(Boolean).join(" ");
+    return {label: `${label || "fără nume"} (uid: ${uid})`, email};
+  } catch (err) {
+    return {label: `uid: ${uid}`, email: undefined};
+  }
+}
+
+/**
+ * Trimite un email simplu către OWNER_EMAIL prin Brevo.
+ * @param {{subject: string, replyTo: (string|undefined), tag: string,
+ *   rows: Array<Array<string>>, text: string}} message
+ * @return {Promise<void>}
+ */
+async function sendOwnerEmail({subject, replyTo, tag, rows, text}) {
+  const htmlRows = rows
+      .map(([key, value]) =>
+        `<tr><td style="padding:4px 12px 4px 0;color:#666">` +
+        `${escapeHtml(key)}</td><td style="padding:4px 0">` +
+        `${escapeHtml(String(value))}</td></tr>`)
+      .join("");
+  const htmlContent =
+    `<div style="font-family:sans-serif;font-size:14px">` +
+    `<table>${htmlRows}</table>` +
+    `<p style="white-space:pre-wrap;border-left:3px solid #ccc;` +
+    `padding-left:12px">${escapeHtml(text || "(fără text)")}</p>` +
+    `<p><a href="${APP_URL}">Deschide C00K90</a></p></div>`;
+  const textContent =
+    rows.map(([key, value]) => `${key}: ${value}`).join("\n") +
+    `\n\n${text || "(fără text)"}\n\n${APP_URL}`;
+
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: {
+      "api-key": brevoApiKey.value(),
+      "content-type": "application/json",
+      "accept": "application/json",
+    },
+    body: JSON.stringify({
+      sender: WELCOME_SENDER,
+      to: [{email: OWNER_EMAIL}],
+      replyTo: replyTo ? {email: replyTo} : undefined,
+      subject,
+      htmlContent,
+      textContent,
+      tags: [tag],
+    }),
+  });
+
+  if (!response.ok) {
+    console.error(
+        `Brevo nu a trimis emailul (${tag}):`,
+        response.status,
+        await response.text(),
+    );
+  }
+}
+
+/**
+ * Data trimiterii, în ora României.
+ * @param {number} millis
+ * @return {string}
+ */
+function formatDate(millis) {
+  if (typeof millis !== "number") return "—";
+  return new Date(millis).toLocaleString("ro-RO", {
+    timeZone: "Europe/Bucharest",
+  });
+}
 
 /**
  * Escapează un text ca să poată fi pus în HTML.
