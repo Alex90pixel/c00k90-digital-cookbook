@@ -23,7 +23,7 @@ const welcomeText = readEmail("welcome.txt");
 initializeApp();
 
 // Unde ajung feedback-ul și raportările trimise din aplicație.
-const OWNER_EMAIL = "c00k90.contact@gmail.com";
+const OWNER_EMAIL = "soraalexandraiulia@gmail.com";
 const APP_URL = "https://cookbook.antdevlabs.com";
 
 const FEEDBACK_TYPES = {
