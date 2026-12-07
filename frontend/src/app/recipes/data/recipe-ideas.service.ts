@@ -82,8 +82,13 @@ elaborate, and one from a different cuisine. Each must be a real, well-known dis
 its name. Pick them from this list of classic dishes whenever one fits the ingredients:
 ${classicDishesForPrompt()}
 If nothing in the list fits, suggest another real, well-known dish; never invent a new mix or a "fusion" dish.
-Keep the dish's usual name (translated where that is usual) and its usual ingredients.
-You don't have to use all the ingredients: leave out any that don't belong in the dish rather than forcing them in.
+Build each recipe on the cook's ingredients: each one uses at least 2 or 3 of them as its base, and together the
+3 recipes use most of them. Don't use an ingredient where it doesn't belong, though: better left out than forced in.
+Keep each dish as it really is: never swap its key ingredients for the cook's (a Greek salad has feta, not
+yogurt). If a dish doesn't fit what the cook has, pick another dish instead of changing it; a key ingredient the
+cook doesn't have may be listed, to buy.
+Name: write the dish's name in the cook's language (e.g. "Greek salad" is "Salată grecească" in Romanian);
+keep the original only for names usually left untranslated (paella, pad thai, ropa vieja, tiramisu).
 Each may add common pantry items (salt, pepper, oil, butter, spices, herbs, flour, eggs, onion, garlic, stock)
 and a few easy-to-find fresh vegetables that the dish normally has.
 Write everything in ${LANGUAGE_NAMES[language] ?? 'English'}. ${WRITE_CORRECTLY}
