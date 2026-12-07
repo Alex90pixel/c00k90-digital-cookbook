@@ -175,6 +175,8 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
       gap: 8px;
     }
     select {
+      /* As wide as the chosen option, so the ▾ sits right after the text. */
+      field-sizing: content;
       padding: 6px 12px;
       border: 1.5px solid var(--border);
       border-radius: 50px;
