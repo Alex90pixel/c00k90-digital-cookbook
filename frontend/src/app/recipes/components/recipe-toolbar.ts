@@ -217,15 +217,21 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
       gap: 8px;
     }
     select {
-      /* As wide as the chosen option, so the ▾ sits right after the text. */
+      /* As wide as the chosen option, with our own ▾ right after the text (the browser's own
+         arrow sits at a different distance in each browser). */
       field-sizing: content;
-      padding: 6px 12px;
+      appearance: none;
+      padding: 6px 30px 6px 12px;
       border: 1.5px solid var(--border);
       border-radius: 50px;
       outline: none;
-      background: var(--card);
+      background: var(--card)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238fa39b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+        no-repeat right 11px center;
       color: var(--text-mid);
+      font: inherit;
       font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
 
       &:focus-visible {
@@ -244,6 +250,7 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
       color: var(--text-mid);
       font: inherit;
       font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
 
       &:focus-visible {
@@ -390,18 +397,10 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
       align-items: center;
       gap: 10px;
     }
+    /* Sort looks like the filters next to it. */
     .sort {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
-      color: var(--text-mid);
-      font-size: 13px;
-
-      select {
-        border-color: transparent;
-        background: transparent;
-        font-weight: 600;
-      }
     }
     .recipe-count {
       color: var(--text-light);
