@@ -50,27 +50,11 @@
               }
             </span>
           }
-          @if (r.servings) {
-            <span class="detail-meta-item servings">
-              🍽
-              <button
-                type="button"
-                [attr.aria-label]="'detail.fewerServings' | t"
-                (click)="changeServings(-1)"
-              >
-                −
-              </button>
-              <span aria-live="polite">{{ servings() }}</span>
-              {{ 'detail.servingsUnit' | t: { count: servings() } }}
-              <button
-                type="button"
-                [attr.aria-label]="'detail.moreServings' | t"
-                (click)="changeServings(1)"
-              >
-                +
-              </button>
-            </span>
-          }
+          <!-- Just the number here; it's changed next to the ingredients, where it matters. -->
+          <span class="detail-meta-item"
+            >🍽 {{ approx() ? '~' : '' }}{{ servings() }}
+            {{ 'detail.servingsUnit' | t: { count: servings() } }}</span
+          >
         </div>
 
         @if (!isOwner()) {
@@ -249,6 +233,26 @@
           {{ 'detail.ingredients' | t }}
           <!-- Tools with words on them, so nobody has to guess what an icon does. -->
           <span class="section-tools">
+            <!-- Servings, always here: + / − rescale every quantity. "~" when the app guessed. -->
+            <span class="tool-pill servings">
+              🍽
+              <button
+                type="button"
+                [attr.aria-label]="'detail.fewerServings' | t"
+                (click)="changeServings(-1)"
+              >
+                −
+              </button>
+              <span aria-live="polite">{{ approx() ? '~' : '' }}{{ servings() }}</span>
+              {{ 'detail.servingsUnit' | t: { count: servings() } }}
+              <button
+                type="button"
+                [attr.aria-label]="'detail.moreServings' | t"
+                (click)="changeServings(1)"
+              >
+                +
+              </button>
+            </span>
             @if (ingredients().length) {
               <button type="button" class="tool-pill" (click)="openShoppingList(r)">
                 🛒 {{ 'shopping.open' | t }}

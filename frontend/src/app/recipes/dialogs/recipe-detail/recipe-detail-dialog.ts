@@ -38,6 +38,7 @@ import { AddToCollectionDialog } from '../add-to-collection-dialog';
 import { AddToPlanDialog } from '../add-to-plan-dialog';
 
 import { TipDirective } from '../../../shared/tip/tip.directive';
+import { estimateTimeAndServings } from '../../domain/time-estimate';
 @Component({
   selector: 'app-recipe-detail-dialog',
   imports: [
@@ -101,8 +102,27 @@ export class RecipeDetailDialog {
   });
 
   // Servings: the ingredient list scales with the stepper.
-  private readonly baseServings = computed(() => Math.trunc(this.recipe()?.servings ?? 0) || 1);
+  /** No servings written in the recipe: the app guesses them (shown with "~"). */
+  protected readonly servingsGuessed = computed(
+    () => !(Math.trunc(this.recipe()?.servings ?? 0) > 0),
+  );
+  private readonly baseServings = computed(() => {
+    const recipe = this.recipe();
+    const written = Math.trunc(recipe?.servings ?? 0);
+    if (written > 0 || !recipe) return written || 1;
+    const guess = estimateTimeAndServings(
+      recipe.steps ?? [],
+      recipe.ingredients ?? [],
+      recipe.category,
+      this.nutritionService.estimate(recipe.ingredients ?? [], 1),
+    );
+    return guess?.servings || 2;
+  });
   protected readonly servings = linkedSignal(() => this.baseServings());
+  /** "~" before the number while it's still the app's guess (not once the cook picks a number). */
+  protected readonly approx = computed(
+    () => this.servingsGuessed() && this.servings() === this.baseServings(),
+  );
   /**
    * 📏 converts the units: a recipe in cups, ounces and °F to grams, millilitres and °C, and a
    * recipe in grams and millilitres to US measures. `metric` is true while converted.
