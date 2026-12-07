@@ -249,6 +249,7 @@ export const en = {
     protein: '💪 Most protein',
     cookedRecent: '🍳 Cooked recently',
     cookedMost: '🔁 Cooked most often',
+    popular: '❤️ Most popular',
     random: '🎲 Surprise me',
     shuffle: 'Shuffle again',
   },
@@ -288,6 +289,7 @@ export const en = {
     removeFavorite: 'Remove from favorites',
     minutes: '⏱ {count} min',
     video: '🎬 Video',
+    saves: { one: '❤️ Saved once', other: '❤️ Saved {count} times' },
   },
   shopping: {
     open: 'Shopping list',

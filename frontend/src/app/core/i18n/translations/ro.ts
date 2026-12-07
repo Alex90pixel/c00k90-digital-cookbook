@@ -259,6 +259,7 @@ export const ro: Translations = {
     protein: '💪 Cele mai multe proteine',
     cookedRecent: '🍳 Gătite recent',
     cookedMost: '🔁 Gătite cel mai des',
+    popular: '❤️ Cele mai populare',
     random: '🎲 Surprinde-mă',
     shuffle: 'Amestecă din nou',
   },
@@ -297,6 +298,11 @@ export const ro: Translations = {
     removeFavorite: 'Scoate de la favorite',
     minutes: '⏱ {count} min',
     video: '🎬 Video',
+    saves: {
+      one: '❤️ Salvată o dată',
+      few: '❤️ Salvată de {count} ori',
+      other: '❤️ Salvată de {count} de ori',
+    },
   },
   shopping: {
     open: 'Listă de cumpărături',

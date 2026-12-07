@@ -66,6 +66,9 @@ import { Recipe } from '../models/recipe.model';
           @if (hasVideo()) {
             <span class="meta-pill">{{ 'card.video' | t }}</span>
           }
+          @if (saves()) {
+            <span class="meta-pill saves">{{ 'card.saves' | t: { count: saves() } }}</span>
+          }
         </div>
         @if (showChef()) {
           <div class="card-chef">
@@ -87,6 +90,8 @@ export class RecipeCard {
   readonly showChef = input(false);
   /** Shows a "New" label (Followed Chefs, recipes shared since my last visit). */
   readonly isNew = input(false);
+  /** Shows how many cooks saved the recipe to Favorites (Get Inspired), when anyone did. */
+  readonly showSaves = input(false);
   readonly open = output();
   readonly toggleFavorite = output();
 
@@ -96,6 +101,9 @@ export class RecipeCard {
   );
   protected readonly imageUrl = computed(() => cardImageUrl(this.recipe()));
   protected readonly minutes = computed(() => totalMinutes(this.recipe()));
+  protected readonly saves = computed(() =>
+    this.showSaves() ? (this.recipe().saveCount ?? 0) : 0,
+  );
   protected readonly hasVideo = computed(() => !!youtubeVideoId(this.recipe().videoUrl));
   protected readonly difficulty = computed(() => this.recipe().difficulty ?? 'Easy');
   protected readonly difficultyIcon = computed(() => difficultyIcon(this.difficulty()));

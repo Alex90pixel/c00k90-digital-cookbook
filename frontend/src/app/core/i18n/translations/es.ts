@@ -252,6 +252,7 @@ export const es: Translations = {
     protein: '💪 Más proteínas',
     cookedRecent: '🍳 Cocinadas recientemente',
     cookedMost: '🔁 Las que más cocinas',
+    popular: '❤️ Las más populares',
     random: '🎲 Sorpréndeme',
     shuffle: 'Mezclar otra vez',
   },
@@ -291,6 +292,7 @@ export const es: Translations = {
     removeFavorite: 'Quitar de favoritos',
     minutes: '⏱ {count} min',
     video: '🎬 Vídeo',
+    saves: { one: '❤️ Guardada 1 vez', other: '❤️ Guardada {count} veces' },
   },
   shopping: {
     open: 'Lista de la compra',

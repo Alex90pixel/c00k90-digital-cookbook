@@ -86,8 +86,14 @@ export function difficultyIcon(difficulty: string | undefined): string {
   return DIFFICULTIES.find((d) => d.id === difficulty)?.icon ?? '🔴';
 }
 
-export const SORT_OPTIONS: readonly { id: RecipeSort; labelKey: TranslationKey }[] = [
+/** `inspiredOnly`: offered only on Get Inspired (the save counts are about shared recipes). */
+export const SORT_OPTIONS: readonly {
+  id: RecipeSort;
+  labelKey: TranslationKey;
+  inspiredOnly?: boolean;
+}[] = [
   { id: 'recent', labelKey: 'sort.recent' },
+  { id: 'popular', labelKey: 'sort.popular', inspiredOnly: true },
   { id: 'alpha', labelKey: 'sort.alpha' },
   { id: 'alpha-desc', labelKey: 'sort.alphaDesc' },
   { id: 'time', labelKey: 'sort.time' },

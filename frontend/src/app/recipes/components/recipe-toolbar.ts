@@ -85,7 +85,7 @@ import { Category, DietId, RecipeSort } from '../models/recipe.model';
         }}</span>
         <label class="sort">
           <select name="sort" [attr.aria-label]="'sort.label' | t" (change)="setSort($event)">
-            @for (s of sortOptions; track s.id) {
+            @for (s of sortOptions(); track s.id) {
               <option [value]="s.id" [selected]="store.sort() === s.id">
                 {{ s.labelKey | t }}
               </option>
@@ -374,7 +374,9 @@ export class RecipeToolbar {
   protected readonly i18n = inject(I18nService);
   protected readonly categories = CATEGORIES;
   protected readonly diets = DIETS;
-  protected readonly sortOptions = SORT_OPTIONS;
+  protected readonly sortOptions = computed(() =>
+    SORT_OPTIONS.filter((s) => !s.inspiredOnly || this.store.view() === 'inspired'),
+  );
   protected readonly timeLimits = TIME_LIMITS;
   protected readonly allergenIds = ALLERGEN_IDS;
   protected readonly myAllergies = inject(MyAllergiesService);

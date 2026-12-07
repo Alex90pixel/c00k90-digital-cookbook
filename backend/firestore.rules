@@ -17,10 +17,12 @@ service cloud.firestore {
     // Only an admin can hide a shared recipe (hiddenByModerator), and owners can't undo it.
     match /recipes/{recipeId} {
       allow read: if request.auth != null && (request.auth.uid == resource.data.userId || resource.data.shared == true);
-      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+      // saveCount (how many cooks saved it to Favorites) is written only by the countSaves function.
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId
+        && !('saveCount' in request.resource.data);
       allow delete: if request.auth != null && request.auth.uid == resource.data.userId;
       allow update: if request.auth != null && request.auth.uid == resource.data.userId
-        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['hiddenByModerator'])
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['hiddenByModerator', 'saveCount'])
         && (request.resource.data.get('hiddenByModerator', false) == false || request.resource.data.get('shared', false) == false);
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['shared', 'hiddenByModerator']);

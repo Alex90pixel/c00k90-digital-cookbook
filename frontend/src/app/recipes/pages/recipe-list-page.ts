@@ -44,6 +44,7 @@ interface EmptyState {
               [showFavorite]="!store.isOwner(recipe)"
               [favorite]="store.isFavorite(recipe)"
               [showChef]="view() !== 'all'"
+              [showSaves]="view() === 'inspired'"
               (open)="dialogs.openDetail(recipe.id)"
               (toggleFavorite)="store.toggleFavorite(recipe)"
             />

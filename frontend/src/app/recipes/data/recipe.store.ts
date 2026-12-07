@@ -174,6 +174,8 @@ export class RecipeStore {
     this.view.set(view);
     this.search.set('');
     this.category.set('all');
+    // "Most popular" exists only on Get Inspired.
+    if (view !== 'inspired' && this.sort() === 'popular') this.sort.set('recent');
     if (view === 'inspired') void this.loadShared();
     if (view === 'favorites') this.ensureSharedLoaded();
   }
@@ -220,6 +222,13 @@ export class RecipeStore {
     try {
       if (favorite) await this.favorites.add(recipe.id);
       else await this.favorites.remove(recipe.id);
+      // The real count is recounted by a Cloud Function; show the change right away meanwhile.
+      const change = favorite ? 1 : -1;
+      this.shared.update((list) =>
+        list.map((r) =>
+          r.id === recipe.id ? { ...r, saveCount: Math.max(0, (r.saveCount ?? 0) + change) } : r,
+        ),
+      );
       this.toast.show(this.i18n.t(favorite ? 'recipes.favoriteAdded' : 'recipes.favoriteRemoved'));
     } catch {
       this.toast.show(this.i18n.t('recipes.favoriteFailed'));

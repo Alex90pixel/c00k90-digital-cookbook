@@ -1,9 +1,13 @@
 const functions = require("firebase-functions");
 const functionsV1 = require("firebase-functions/v1");
-const {onDocumentCreated} = require("firebase-functions/v2/firestore");
+const {
+  onDocumentCreated,
+  onDocumentWritten,
+} = require("firebase-functions/v2/firestore");
 const {defineSecret} = require("firebase-functions/params");
 const {initializeApp} = require("firebase-admin/app");
 const {getAuth} = require("firebase-admin/auth");
+const {getFirestore} = require("firebase-admin/firestore");
 const cors = require("cors")({origin: true});
 const fs = require("fs");
 const path = require("path");
@@ -204,6 +208,51 @@ exports.emailReport = onDocumentCreated(
         ],
       });
     });
+
+// „Salvată de 8 ori": când cineva pune sau scoate o rețetă de la Favorite
+// (documentul lui favorites/{userId}), renumărăm rețetele schimbate și
+// scriem rezultatul în recipes/{id}.saveCount. Numărăm câți utilizatori au
+// rețeta la Favorite (nu adunăm +1/-1), așa că numărul se corectează singur
+// și un cont poate adăuga cel mult 1.
+exports.countSaves = onDocumentWritten(
+    {
+      document: "favorites/{userId}",
+      region: "europe-west1",
+      maxInstances: 3,
+    },
+    async (event) => {
+      const idsOf = (snapshot) => {
+        const ids = snapshot && snapshot.exists ?
+          snapshot.data().recipeIds : [];
+        return new Set(Array.isArray(ids) ? ids : []);
+      };
+      const before = idsOf(event.data && event.data.before);
+      const after = idsOf(event.data && event.data.after);
+      const changed = [...before, ...after].filter(
+          (id) => typeof id === "string" && before.has(id) !== after.has(id),
+      );
+      await Promise.all([...new Set(changed)].map(recountSaves));
+    });
+
+/**
+ * Renumără câți utilizatori au o rețetă la Favorite și salvează numărul.
+ * @param {string} recipeId
+ * @return {Promise<void>}
+ */
+async function recountSaves(recipeId) {
+  const db = getFirestore();
+  const snapshot = await db.collection("favorites")
+      .where("recipeIds", "array-contains", recipeId)
+      .count()
+      .get();
+  try {
+    await db.collection("recipes").doc(recipeId)
+        .update({saveCount: snapshot.data().count});
+  } catch (err) {
+    // Rețeta a fost ștearsă între timp: nu avem ce număra.
+    if (err.code !== 5) throw err; // 5 = NOT_FOUND
+  }
+}
 
 /**
  * Numele și emailul unui utilizator, pentru emailurile către owner.

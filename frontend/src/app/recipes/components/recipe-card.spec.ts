@@ -20,9 +20,15 @@ const recipe: Recipe = {
   ],
 };
 
-function render(inputs: { recipe: Recipe; showFavorite?: boolean; favorite?: boolean }) {
+function render(inputs: {
+  recipe: Recipe;
+  showFavorite?: boolean;
+  favorite?: boolean;
+  showSaves?: boolean;
+}) {
   const fixture = TestBed.createComponent(RecipeCard);
   fixture.componentRef.setInput('recipe', inputs.recipe);
+  if (inputs.showSaves !== undefined) fixture.componentRef.setInput('showSaves', inputs.showSaves);
   if (inputs.showFavorite !== undefined) {
     fixture.componentRef.setInput('showFavorite', inputs.showFavorite);
   }
@@ -66,6 +72,16 @@ describe('RecipeCard', () => {
     const { element } = render({ recipe });
     expect(element.querySelector('img')).toBeNull();
     expect(element.querySelector('.card-image-placeholder')?.textContent).toContain('🍲');
+  });
+
+  it('shows how many times the recipe was saved, only when asked and saved at least once', () => {
+    const saved = { ...recipe, saveCount: 8 };
+    expect(render({ recipe: saved, showSaves: true }).element.textContent).toContain(
+      '❤️ Saved 8 times',
+    );
+    expect(render({ recipe: saved }).element.querySelector('.meta-pill.saves')).toBeNull();
+    const unsaved = render({ recipe, showSaves: true });
+    expect(unsaved.element.querySelector('.meta-pill.saves')).toBeNull();
   });
 
   it('has no heart by default (your own recipes cannot be favorites)', () => {

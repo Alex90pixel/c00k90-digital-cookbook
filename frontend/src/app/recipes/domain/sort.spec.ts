@@ -83,4 +83,19 @@ describe('sortRecipes', () => {
     expect(names(sortRecipes(many, 'random', undefined, {}, 2))).not.toEqual(once);
     expect([...once].sort()).toEqual(names(many).sort());
   });
+
+  it('puts the most saved first, then newest first for equal or no saves', () => {
+    const shared = [
+      recipe('Old unsaved', 5, { createdAt: 1 }),
+      recipe('Saved twice', 5, { saveCount: 2 }),
+      recipe('New unsaved', 5, { createdAt: 9 }),
+      recipe('Saved 8 times', 5, { saveCount: 8 }),
+    ];
+    expect(names(sortRecipes(shared, 'popular'))).toEqual([
+      'Saved 8 times',
+      'Saved twice',
+      'New unsaved',
+      'Old unsaved',
+    ]);
+  });
 });

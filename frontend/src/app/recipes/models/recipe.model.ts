@@ -88,6 +88,11 @@ export interface RecipeData {
   favorite?: boolean;
   shared?: boolean;
   hiddenByModerator?: boolean;
+  /**
+   * How many cooks saved this recipe to their Favorites. Kept up to date by the `countSaves`
+   * Cloud Function; the app never writes it (the security rules refuse it).
+   */
+  saveCount?: number;
 }
 
 export interface Recipe extends RecipeData {
@@ -107,4 +112,5 @@ export type RecipeSort =
   | 'protein'
   | 'cooked-recent'
   | 'cooked-most'
+  | 'popular'
   | 'random';

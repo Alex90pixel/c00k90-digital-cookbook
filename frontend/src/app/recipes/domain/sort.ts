@@ -28,6 +28,9 @@ export function sortRecipes(
       return byNumber(list, (r) => cooked[r.id]?.last || null, -1);
     case 'cooked-most':
       return byNumber(list, (r) => cooked[r.id]?.count || null, -1);
+    case 'popular':
+      // Most saved to Favorites first; equal counts (and never saved) newest first.
+      return list.sort((a, b) => (b.saveCount ?? 0) - (a.saveCount ?? 0) || newest(a, b));
     case 'ingredients':
       // Recipes without ingredients go last.
       return byNumber(list, (r) => r.ingredients?.length || null, 1);
