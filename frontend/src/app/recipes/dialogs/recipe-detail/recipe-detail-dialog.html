@@ -159,30 +159,28 @@
             type="button"
             class="detail-image-wrap has-photo"
             [attr.aria-label]="'detail.photoFull' | t"
-            (click)="photoOpen.set(true)"
+            (click)="viewer.showModal()"
           >
             <img class="photo-backdrop" [src]="url" alt="" aria-hidden="true" />
             <img class="photo-whole" [src]="url" [alt]="r.name" />
           </button>
-          @if (photoOpen()) {
-            <div
-              class="photo-viewer"
-              role="dialog"
-              [attr.aria-label]="r.name"
-              tabindex="-1"
-              (click)="photoOpen.set(false)"
-              (keydown.escape)="photoOpen.set(false); $event.stopPropagation()"
+          <!-- Native <dialog>: opens in the top layer, above every window, so it covers the whole screen. -->
+          <dialog
+            #viewer
+            class="photo-viewer"
+            [attr.aria-label]="r.name"
+            (click)="viewer.close()"
+            (keydown.escape)="$event.stopPropagation()"
+          >
+            <img [src]="url" [alt]="r.name" />
+            <button
+              type="button"
+              class="detail-close viewer-close"
+              [attr.aria-label]="'common.close' | t"
             >
-              <img [src]="url" [alt]="r.name" />
-              <button
-                type="button"
-                class="detail-close viewer-close"
-                [attr.aria-label]="'common.close' | t"
-              >
-                ✕
-              </button>
-            </div>
-          }
+              ✕
+            </button>
+          </dialog>
         } @else {
           <div class="detail-image-wrap">
             <span aria-hidden="true">{{ r.imageEmoji || '🍽️' }}</span>
