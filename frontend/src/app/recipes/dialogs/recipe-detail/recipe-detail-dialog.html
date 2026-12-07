@@ -29,19 +29,6 @@
           <span class="detail-meta-item"
             >{{ difficultyIcon() }} {{ i18n.label('difficulty', difficulty()) }}</span
           >
-          <!-- Who can see it (own recipes only): just 🔒 or 🌍; the words in a bubble above it, on
-               hover or tap. -->
-          @if (isOwner() && !r.hiddenByModerator) {
-            @let visibility = (r.shared ? 'detail.publicHint' : 'detail.privateHint') | t;
-            <button
-              type="button"
-              class="detail-meta-item visibility-pill"
-              [appTip]="visibility"
-              [attr.aria-label]="visibility"
-            >
-              {{ r.shared ? '🌍' : '🔒' }}
-            </button>
-          }
           @for (diet of dietPills(); track diet.id) {
             <span class="detail-meta-item">
               {{ i18n.label('diets', diet.id) }}
@@ -55,6 +42,19 @@
             >🍽 {{ approx() ? '~' : '' }}{{ servings() }}
             {{ 'detail.servingsUnit' | t: { count: servings() } }}</span
           >
+          <!-- Last: who can see it (own recipes only): just 🔒 or 🌍; the words in a bubble above it, on
+               hover or tap. -->
+          @if (isOwner() && !r.hiddenByModerator) {
+            @let visibility = (r.shared ? 'detail.publicHint' : 'detail.privateHint') | t;
+            <button
+              type="button"
+              class="detail-meta-item visibility-pill"
+              [appTip]="visibility"
+              [attr.aria-label]="visibility"
+            >
+              {{ r.shared ? '🌍' : '🔒' }}
+            </button>
+          }
         </div>
 
         @if (!isOwner()) {
