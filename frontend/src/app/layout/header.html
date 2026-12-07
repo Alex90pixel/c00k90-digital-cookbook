@@ -21,7 +21,11 @@
           [class.active]="item.active"
           [attr.aria-current]="item.active ? 'page' : null"
           [routerLink]="item.link"
-          >{{ item.labelKey | t }}
+        >
+          <!-- The label's emoji, big on top, and its words, small underneath. -->
+          @let label = item.labelKey | t;
+          <span class="nav-icon" aria-hidden="true">{{ iconOf(label) }}</span>
+          <span class="nav-label">{{ textOf(label) }}</span>
           @if (item.path === '/chefs' && news.count() && !item.active) {
             <span
               class="nav-badge"

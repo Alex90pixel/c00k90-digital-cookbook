@@ -84,40 +84,51 @@
 }
 
 .nav-btn {
-  // Quiet tabs: plain text, a green line under the page you are on.
-  padding: 8px 10px 6px;
-  border: none;
-  border-bottom: 2px solid transparent;
+  // Like a phone app's tab bar: a big emoji on top, the name small underneath.
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 10px;
+  border-radius: 12px;
   background: transparent;
   color: var(--text-light);
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
   transition:
-    color 0.2s,
-    border-color 0.2s;
+    background 0.2s,
+    color 0.2s;
 
   &:hover:not(.active) {
+    background: var(--card-soft);
     color: var(--text-dark);
   }
 
   &.active {
-    border-bottom-color: var(--teal);
-    color: var(--text-dark);
+    background: var(--teal-pale);
+    color: var(--teal-deep);
     font-weight: 700;
   }
 
   &:focus-visible {
-    border-radius: 6px;
     outline: 2px solid var(--teal);
     outline-offset: 2px;
   }
 }
 
+.nav-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
 // Phones and tablets: no hover, so a tapped tab doesn't stay highlighted.
 @media (hover: none) {
   .nav-btn:hover:not(.active) {
+    background: transparent;
     color: var(--text-light);
   }
 }
@@ -177,8 +188,8 @@
   }
   .nav-btn {
     flex-shrink: 0;
-    padding: 8px 8px 6px;
-    font-size: 12px;
+    padding: 4px 8px;
+    font-size: 11px;
   }
   // Its buttons float (menu at the top right, "+" at the bottom right), so it takes no room.
   .header-actions {
@@ -235,9 +246,12 @@
 
 // New recipes from the chefs I follow, on the "Followed Chefs" tab.
 .nav-badge {
+  // On the emoji's top right corner.
+  position: absolute;
+  top: 0;
+  right: 4px;
   display: inline-block;
   min-width: 18px;
-  margin-left: 4px;
   padding: 0 5px;
   border-radius: 9px;
   background: var(--magenta);
