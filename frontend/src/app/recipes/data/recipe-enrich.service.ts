@@ -3,7 +3,7 @@ import { lazyImport } from '../../core/app-update/stale-chunk';
 import { Injectable, inject } from '@angular/core';
 import { FirebaseApp } from 'firebase/app';
 import { connectAiApp } from './notebook-transcribe.service';
-import { LANGUAGE_NAMES } from '../../core/i18n/language-names';
+import { LANGUAGE_NAMES, WRITE_CORRECTLY } from '../../core/i18n/language-names';
 
 /** What the AI adds to a recipe: a short intro, things that go well with it and a cook's tip. */
 export interface RecipeEnrichment {
@@ -81,7 +81,8 @@ write in ${LANGUAGE_NAMES[language] ?? 'English'}, the cook's language, and read
 - extras: 2-3 optional additions or sides that go well with it, each with a short reason
   (e.g. "corn, for sweetness and crunch").
 - tip: one practical cook's tip for this recipe.
-Do not change or repeat the recipe itself.`;
+Do not change or repeat the recipe itself.
+${WRITE_CORRECTLY}`;
 
     this.usage.take();
     const result = await model.generateContent(prompt);

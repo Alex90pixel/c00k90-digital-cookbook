@@ -1,4 +1,4 @@
-import { LANGUAGE_NAMES } from '../../core/i18n/language-names';
+import { LANGUAGE_NAMES, WRITE_CORRECTLY } from '../../core/i18n/language-names';
 import { AiUsageService } from '../../core/ai/ai-usage.service';
 import { lazyImport } from '../../core/app-update/stale-chunk';
 import { Injectable, inject } from '@angular/core';
@@ -80,7 +80,7 @@ Suggest 3 different, tasty home-cooking recipes built around these ingredients, 
 well: one quick and easy, one a bit more elaborate, and one with a different cuisine or twist. Each may add common
 pantry items (salt, pepper, oil, butter, spices, herbs, flour, eggs, onion, garlic, stock) and a few easy-to-find
 fresh vegetables that go well with them.
-Write everything in ${LANGUAGE_NAMES[language] ?? 'English'}.
+Write everything in ${LANGUAGE_NAMES[language] ?? 'English'}. ${WRITE_CORRECTLY}
 For each recipe return: name; description (2 short sentences: what it is and why it is good, e.g. taste and texture);
 category (one of ${categories.join(', ')}); difficulty (Easy, Medium or Hard); servings; prepMinutes; cookMinutes;
 ingredients (one per item, with metric quantity and unit, e.g. "200 g rice");
