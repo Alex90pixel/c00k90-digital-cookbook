@@ -86,6 +86,10 @@ import { TipDirective } from '../../shared/tip/tip.directive';
 
       @if (readingPhoto()) {
         <p class="photo-status" role="status">{{ 'ideas.readingPhoto' | t }}</p>
+      } @else if (photoFound()) {
+        <p class="photo-status" role="status">
+          {{ 'ideas.photoFound' | t: { button: ('ideas.get' | t) } }}
+        </p>
       }
 
       @if (error()) {
@@ -388,6 +392,8 @@ export class RecipeIdeasDialog {
   // "📸": a photo of the fridge fills in the ingredients.
   private readonly photoConsent = inject(PhotoConsent);
   protected readonly readingPhoto = signal(false);
+  /** The photo was read: ask the cook to check the list before searching. */
+  protected readonly photoFound = signal(false);
 
   protected async pickFridge(input: HTMLInputElement): Promise<void> {
     if (await this.photoConsent.ask()) input.click();
@@ -398,6 +404,7 @@ export class RecipeIdeasDialog {
     input.value = '';
     if (!file?.type.startsWith('image/')) return;
     this.readingPhoto.set(true);
+    this.photoFound.set(false);
     this.error.set(null);
     this.errorCode.set('');
     try {
@@ -412,7 +419,8 @@ export class RecipeIdeasDialog {
         .map((i) => i.trim())
         .filter(Boolean);
       this.have.set([...new Set([...typed, ...found])].join(', '));
-      await this.suggest();
+      // No search yet: the cook checks the list first (the AI can still misread a photo).
+      this.photoFound.set(true);
     } catch (error) {
       // Over the AI limit: a friendly message is already on screen.
       if (error instanceof AiLimitError) return;
@@ -432,6 +440,7 @@ export class RecipeIdeasDialog {
 
   /** `more` keeps asking about the same ingredients, for ideas not shown yet. */
   protected async suggest(more = false): Promise<void> {
+    this.photoFound.set(false);
     if (!this.have().trim() || this.loading()) return;
     if (!more) this.shownNames = [];
     this.loading.set(true);

@@ -423,6 +423,8 @@ export const fr: Translations = {
     photo: 'Photo de mon frigo',
     photoHint: "Prenez votre frigo ou vos placards en photo et on liste ce qu'il y a.",
     readingPhoto: 'Je regarde votre photo…',
+    photoFound:
+      'Voici ce que nous avons vu sur votre photo. Retirez ce qui est faux, puis touchez « {button} ».',
     photoNothing:
       "Pas d'aliments sur cette photo. Essayez une photo plus proche et plus lumineuse.",
     photoFailed: '⚠️ Impossible de lire la photo. Veuillez réessayer.',

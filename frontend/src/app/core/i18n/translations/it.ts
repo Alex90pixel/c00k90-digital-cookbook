@@ -420,6 +420,8 @@ export const it: Translations = {
     photo: 'Foto del frigo',
     photoHint: "Fotografa il frigo o la dispensa e ti diciamo cosa c'è.",
     readingPhoto: 'Guardo la tua foto…',
+    photoFound:
+      'Ecco cosa abbiamo visto nella foto. Togli quello che non è giusto, poi tocca «{button}».',
     photoNothing: 'Nessun alimento trovato nella foto. Prova con una foto più vicina e luminosa.',
     photoFailed: '⚠️ Impossibile leggere la foto. Riprova.',
     more: '🔄 Altre idee',

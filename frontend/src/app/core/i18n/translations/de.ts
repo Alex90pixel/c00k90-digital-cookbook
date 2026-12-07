@@ -421,6 +421,8 @@ export const de: Translations = {
     photo: 'Foto vom Kühlschrank',
     photoHint: 'Fotografiere deinen Kühlschrank oder Vorrat und wir schreiben auf, was drin ist.',
     readingPhoto: 'Ich schaue mir dein Foto an…',
+    photoFound:
+      'Das haben wir auf deinem Foto gefunden. Entferne, was nicht stimmt, und tippe dann auf „{button}“.',
     photoNothing:
       'Auf dem Foto wurden keine Lebensmittel gefunden. Versuche ein näheres, helleres Foto.',
     photoFailed: '⚠️ Das Foto konnte nicht gelesen werden. Bitte versuche es noch einmal.',

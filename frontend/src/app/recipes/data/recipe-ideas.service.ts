@@ -134,17 +134,32 @@ tip (one practical cook's tip). If the input is not food ingredients, return an 
       model: 'gemini-3.5-flash-lite',
       generationConfig: {
         responseMimeType: 'application/json',
-        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        // A bit more thinking: looking twice beats guessing.
+        thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
         responseSchema: Schema.object({
-          properties: { ingredients: Schema.array({ items: Schema.string() }) },
+          properties: {
+            ingredients: Schema.array({
+              items: Schema.object({
+                properties: {
+                  name: Schema.string(),
+                  sure: Schema.boolean(),
+                },
+              }),
+            }),
+          },
         }),
       },
     });
-    const small = await resizeImage(photo, 1280, 0.8);
+    // Big enough to read labels and tell foods apart.
+    const small = await resizeImage(photo, 1600, 0.85);
     this.usage.take();
     const result = await model.generateContent([
       `List the food ingredients you can clearly see in this photo (a fridge, a pantry or a table),
 in ${LANGUAGE_NAMES[language] ?? 'English'}, short and in lower case (e.g. "eggs", "spinach", "cheddar").
+Be strict: list only what you can actually recognize. Do not guess from a color or a shape alone (a white
+jar is not necessarily yogurt, something yellow is not necessarily a lemon). Skip closed or opaque
+containers and packages whose label you cannot read. Fewer correct items are better than many guesses.
+For each item set "sure" to true only when you are certain what it is.
 Leave out drinks, sauces you cannot identify, packaging and anything that is not food.
 If there is no food, return an empty list.`,
       {
@@ -152,10 +167,11 @@ If there is no food, return an empty list.`,
         inlineData: { mimeType: small.type || 'image/jpeg', data: await toBase64(small) },
       },
     ]);
-    const parsed = JSON.parse(result.response.text()) as { ingredients?: string[] };
-    return [...new Set((parsed.ingredients ?? []).map((i) => i.trim()).filter(Boolean))].slice(
-      0,
-      25,
-    );
+    const parsed = JSON.parse(result.response.text()) as {
+      ingredients?: { name?: string; sure?: boolean }[];
+    };
+    // Only what the AI is sure of: a wrong guess (yogurt that isn't there) is worse than a gap.
+    const sure = (parsed.ingredients ?? []).filter((i) => i.sure).map((i) => (i.name ?? '').trim());
+    return [...new Set(sure.filter(Boolean))].slice(0, 25);
   }
 }
