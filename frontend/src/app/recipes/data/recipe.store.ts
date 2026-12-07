@@ -235,12 +235,15 @@ export class RecipeStore {
       if (favorite) await this.favorites.add(recipe.id);
       else await this.favorites.remove(recipe.id);
       // The real count is recounted by a Cloud Function; show the change right away meanwhile.
-      const change = favorite ? 1 : -1;
-      this.shared.update((list) =>
-        list.map((r) =>
-          r.id === recipe.id ? { ...r, saveCount: Math.max(0, (r.saveCount ?? 0) + change) } : r,
-        ),
-      );
+      // Saving your own recipe doesn't count ("saved by N cooks" means other cooks).
+      if (!this.isOwner(recipe)) {
+        const change = favorite ? 1 : -1;
+        this.shared.update((list) =>
+          list.map((r) =>
+            r.id === recipe.id ? { ...r, saveCount: Math.max(0, (r.saveCount ?? 0) + change) } : r,
+          ),
+        );
+      }
       this.toast.show(this.i18n.t(favorite ? 'recipes.favoriteAdded' : 'recipes.favoriteRemoved'));
     } catch {
       this.toast.show(this.i18n.t('recipes.favoriteFailed'));

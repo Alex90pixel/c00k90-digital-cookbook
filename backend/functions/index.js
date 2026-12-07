@@ -213,7 +213,8 @@ exports.emailReport = onDocumentCreated(
 // (documentul lui favorites/{userId}), renumărăm rețetele schimbate și
 // scriem rezultatul în recipes/{id}.saveCount. Numărăm câți utilizatori au
 // rețeta la Favorite (nu adunăm +1/-1), așa că numărul se corectează singur
-// și un cont poate adăuga cel mult 1.
+// și un cont poate adăuga cel mult 1. Autorul își poate pune propria rețetă
+// la Favorite, dar asta nu se numără („salvată de alți bucătari").
 exports.countSaves = onDocumentWritten(
     {
       document: "favorites/{userId}",
@@ -235,22 +236,36 @@ exports.countSaves = onDocumentWritten(
     });
 
 /**
- * Renumără câți utilizatori au o rețetă la Favorite și salvează numărul.
+ * Renumără câți utilizatori (în afară de autor) au o rețetă la Favorite
+ * și salvează numărul.
  * @param {string} recipeId
  * @return {Promise<void>}
  */
 async function recountSaves(recipeId) {
   const db = getFirestore();
-  const snapshot = await db.collection("favorites")
-      .where("recipeIds", "array-contains", recipeId)
-      .count()
-      .get();
+  const recipeRef = db.collection("recipes").doc(recipeId);
+  const recipe = await recipeRef.get();
+  // Rețeta a fost ștearsă între timp: nu avem ce număra.
+  if (!recipe.exists) return;
+
+  const [all, author] = await Promise.all([
+    db.collection("favorites")
+        .where("recipeIds", "array-contains", recipeId)
+        .count()
+        .get(),
+    recipe.get("userId") ?
+      db.collection("favorites").doc(recipe.get("userId")).get() :
+      null,
+  ]);
+  const authorIds = author && author.exists ? author.get("recipeIds") : null;
+  const savedByAuthor =
+    Array.isArray(authorIds) && authorIds.includes(recipeId);
+  const saveCount = Math.max(0, all.data().count - (savedByAuthor ? 1 : 0));
+
   try {
-    await db.collection("recipes").doc(recipeId)
-        .update({saveCount: snapshot.data().count});
+    await recipeRef.update({saveCount});
   } catch (err) {
-    // Rețeta a fost ștearsă între timp: nu avem ce număra.
-    if (err.code !== 5) throw err; // 5 = NOT_FOUND
+    if (err.code !== 5) throw err; // 5 = NOT_FOUND: ștearsă chiar acum
   }
 }
 

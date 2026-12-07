@@ -89,7 +89,8 @@ export interface RecipeData {
   shared?: boolean;
   hiddenByModerator?: boolean;
   /**
-   * How many cooks saved this recipe to their Favorites. Kept up to date by the `countSaves`
+   * How many other cooks saved this recipe to their Favorites (the author's own save doesn't
+   * count). Kept up to date by the `countSaves`
    * Cloud Function; the app never writes it (the security rules refuse it).
    */
   saveCount?: number;
