@@ -232,7 +232,7 @@ export class AccountMenu {
         this.dialog.open(LanguageDialog, { width: 'small' });
         break;
       case 'feedback':
-        this.dialog.open(FeedbackDialog, { width: 'medium' });
+        this.dialog.open(FeedbackDialog, { width: 'legal' });
         break;
       case 'cookbook':
         this.dialog.open(CookbookExportDialog, { width: 'wide' });
