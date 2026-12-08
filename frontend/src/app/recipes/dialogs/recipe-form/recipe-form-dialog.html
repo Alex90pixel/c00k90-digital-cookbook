@@ -106,7 +106,7 @@
         <button
           type="button"
           class="btn-add-row quick-btn"
-          [disabled]="transcribing()"
+          [disabled]="quickFillBusy()"
           (click)="pickNotebookPhoto(notebookInput)"
         >
           📒 {{ (transcribing() ? 'form.transcribing' : 'form.fromNotebook') | t }}
@@ -121,6 +121,40 @@
         />
         @if (transcribeStatus(); as status) {
           <p class="hint" role="status">{{ status | t }}</p>
+        }
+        @if (canDictate) {
+          @if (recording()) {
+            <div class="dictation" role="group" [attr.aria-label]="'form.recording' | t">
+              <div class="dictation-head">
+                <span class="rec-dot" aria-hidden="true"></span>
+                <span class="rec-label">{{ 'form.recording' | t }}</span>
+                <span class="rec-time" aria-live="off"
+                  >{{ recordingTime() }} / {{ maxDictationLabel }}</span
+                >
+              </div>
+              <p class="hint dictation-tip">{{ 'form.dictateTip' | t }}</p>
+              <div class="dictation-actions">
+                <button type="button" class="btn-cancel" (click)="cancelDictation()">
+                  {{ 'common.cancel' | t }}
+                </button>
+                <button type="button" class="btn-save" (click)="finishDictation()">
+                  {{ 'form.dictateDone' | t }}
+                </button>
+              </div>
+            </div>
+          } @else {
+            <button
+              type="button"
+              class="btn-add-row quick-btn"
+              [disabled]="quickFillBusy()"
+              (click)="startDictation()"
+            >
+              🎤 {{ (dictating() ? 'form.dictating' : 'form.dictate') | t }}
+            </button>
+          }
+          @if (dictateStatus(); as status) {
+            <p class="hint" role="status">{{ status | t }}</p>
+          }
         }
       </section>
       <p class="or-divider">

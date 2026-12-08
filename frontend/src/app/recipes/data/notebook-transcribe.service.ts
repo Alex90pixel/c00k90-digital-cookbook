@@ -5,6 +5,7 @@ import { FirebaseApp, getApp, getApps, initializeApp } from 'firebase/app';
 import { environment } from '../../../environments/environment';
 import { ImageRegion } from '../../core/images/models/image-region.model';
 import { TranscribedRecipe, TranscriptionAnswer } from '../models/transcription.model';
+import { toSpeechWav } from '../../core/audio/wav';
 
 const PROMPT = `This is a photo of a handwritten or printed recipe, often from an old notebook.
 Transcribe it faithfully, in the same language it is written in. Do not translate and do not invent anything.
@@ -18,6 +19,20 @@ When hasDishPhoto is true, return dishPhotoBox: the bounding box of that photo a
 If the page shows where it comes from (magazine or book title, issue, website), return it as source; otherwise leave source out.
 If the page states the number of servings ("Serves 4", "4 portii"), the preparation time or the cooking time, return them as
 servings, prepMinutes and cookMinutes (whole numbers, times in minutes). Leave out any that are not written on the page.`;
+
+const VOICE_PROMPT = `This is a recording of someone saying a recipe out loud, to add it to their digital cookbook.
+Write it down as a recipe, in the language spoken. Do not translate and do not add anything that was not said.
+People speak freely: ignore filler words, repetitions and small talk, and when the speaker corrects themselves
+("2 eggs, no, 3 eggs"), keep only the correction.
+Return the recipe title (empty string if none was said), the ingredients and the preparation steps.
+Ingredients: one per item, the quantity first and written with digits, then the unit, then the ingredient
+(e.g. "500 ml milk", "2 eggs", "1/2 tsp salt", "1 cană făină"); no quantity if none was said ("salt").
+If an ingredient is only mentioned while describing the steps, list it among the ingredients too.
+Steps: one per item, in order, each a short complete sentence; split a long explanation into separate steps.
+If the speaker says the number of servings, the preparation time or the cooking time, return them as servings,
+prepMinutes and cookMinutes (whole numbers, times in minutes). Leave out any that were not said.
+If the speaker says where the recipe comes from (a person, a book, a website), return it as source; otherwise leave it out.
+If there is no recipe in the recording (silence, noise or unrelated talk), return an empty title and empty lists.`;
 
 /** Name of the second Firebase app, connected to the free `c00k90-ai` project. */
 const AI_APP_NAME = 'ai';
@@ -74,17 +89,63 @@ export class NotebookTranscribeService {
     if (isDevMode()) {
       console.info('Transcription: dish photo', parsed.hasDishPhoto, parsed.dishPhotoBox ?? 'none');
     }
-    return {
-      name: (parsed.name ?? '').trim(),
-      ingredients: (parsed.ingredients ?? []).map(normalizeIngredientLine).filter(Boolean),
-      steps: (parsed.steps ?? []).map((line) => line.trim()).filter(Boolean),
-      source: (parsed.source ?? '').trim(),
-      servings: wholeNumber(parsed.servings, 1),
-      prepTime: wholeNumber(parsed.prepMinutes, 0),
-      cookTime: wholeNumber(parsed.cookMinutes, 0),
-      dishPhoto: parsed.hasDishPhoto ? toRegion(parsed.dishPhotoBox) : undefined,
-    };
+    return toTranscribedRecipe(parsed);
   }
+
+  /**
+   * Writes down a recipe someone said out loud ("Dictate the recipe"). The recording is only sent
+   * for this; it is not stored.
+   */
+  async transcribeVoice(recording: Blob): Promise<TranscribedRecipe> {
+    const { getAI, getGenerativeModel, GoogleAIBackend, Schema, ThinkingLevel } = await lazyImport(
+      () => import('firebase/ai'),
+    );
+    const [app, audio] = await Promise.all([
+      (this.aiApp ??= connectAiApp()),
+      toSpeechWav(recording),
+    ]);
+
+    const model = getGenerativeModel(getAI(app, { backend: new GoogleAIBackend() }), {
+      model: 'gemini-3.5-flash-lite',
+      generationConfig: {
+        responseMimeType: 'application/json',
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        responseSchema: Schema.object({
+          properties: {
+            name: Schema.string(),
+            ingredients: Schema.array({ items: Schema.string() }),
+            steps: Schema.array({ items: Schema.string() }),
+            source: Schema.string(),
+            servings: Schema.integer(),
+            prepMinutes: Schema.integer(),
+            cookMinutes: Schema.integer(),
+          },
+          optionalProperties: ['source', 'servings', 'prepMinutes', 'cookMinutes'],
+        }),
+      },
+    });
+
+    this.usage.take();
+    const result = await model.generateContent([
+      VOICE_PROMPT,
+      { type: 'inlineData', inlineData: { mimeType: 'audio/wav', data: await toBase64(audio) } },
+    ]);
+    return toTranscribedRecipe(JSON.parse(result.response.text()) as TranscriptionAnswer);
+  }
+}
+
+/** Cleans up the model's answer (from a photo or a recording). */
+export function toTranscribedRecipe(parsed: TranscriptionAnswer): TranscribedRecipe {
+  return {
+    name: (parsed.name ?? '').trim(),
+    ingredients: (parsed.ingredients ?? []).map(normalizeIngredientLine).filter(Boolean),
+    steps: (parsed.steps ?? []).map((line) => line.trim()).filter(Boolean),
+    source: (parsed.source ?? '').trim(),
+    servings: wholeNumber(parsed.servings, 1),
+    prepTime: wholeNumber(parsed.prepMinutes, 0),
+    cookTime: wholeNumber(parsed.cookMinutes, 0),
+    dishPhoto: parsed.hasDishPhoto ? toRegion(parsed.dishPhotoBox) : undefined,
+  };
 }
 
 /** Starts the second Firebase app and its App Check once (also used for recipe ideas). */

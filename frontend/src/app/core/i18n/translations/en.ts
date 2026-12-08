@@ -529,7 +529,7 @@ export const en = {
     estimatedAuto: 'estimated from the steps, change it if you like',
     quickTitle: '⚡ Fill it in for me (optional)',
     quickHint:
-      "Take a photo of a written recipe and we'll fill in the ingredients and steps for you.",
+      "Take a photo of a written recipe or say it out loud, and we'll fill in the ingredients and steps for you.",
     orWriteIt: 'or write it yourself',
     linkOrSource: '🔗 Link or source',
     photoShort: 'Dish photo',
@@ -635,6 +635,20 @@ export const en = {
     transcribedWithPhoto: '✨ Done! We also added the dish photo. Check everything before saving.',
     transcribeEmpty: "Couldn't find a recipe in this photo. Try a clearer, closer photo.",
     transcribeFailed: "⚠️ Couldn't read the photo. Please try again.",
+    dictate: 'Say the recipe out loud',
+    recording: 'Listening…',
+    dictateTip:
+      'Say the name, the ingredients with their quantities, then the steps, in your own words.',
+    dictateDone: 'Done, fill it in',
+    dictating: 'Writing down your recipe…',
+    dictated: '✨ Done! Check the ingredients and steps before saving.',
+    dictateEmpty: "Couldn't hear a recipe. Try again, a bit closer to the microphone.",
+    dictateTooShort: 'That was very short. Press the button again and say the whole recipe.',
+    dictateFailed: "⚠️ Couldn't process the recording. Please try again.",
+    micDenied:
+      '🎤 The microphone is blocked. Allow it for this site in your browser settings, then try again.',
+    micFailed:
+      "⚠️ Couldn't start the microphone. Check that one is connected and not used by another app.",
   },
   recipes: {
     favoriteAdded: '❤️ Added to favorites!',
@@ -655,6 +669,12 @@ export const en = {
   photoConsent: {
     title: 'Add photos',
     message: 'C00K90 will upload only the photos you select. Continue?',
+  },
+  voiceConsent: {
+    title: 'Say the recipe out loud',
+    message:
+      "Your recording is sent to Google's Gemini AI only to write the recipe down, and we don't keep it. On the free version we use, Google may use it to improve its services, so please don't say personal information. Your browser will then ask for the microphone.",
+    confirm: 'Continue',
   },
   report: {
     title: '🚩 Report this recipe',

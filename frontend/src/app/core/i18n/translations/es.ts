@@ -535,7 +535,7 @@ export const es: Translations = {
     estimatedAuto: 'estimado a partir de los pasos, puedes cambiarlo',
     quickTitle: '⚡ Rellénala por mí (opcional)',
     quickHint:
-      'Haz una foto de una receta escrita y rellenamos por ti los ingredientes y los pasos.',
+      'Haz una foto de una receta escrita o dila en voz alta, y rellenamos por ti los ingredientes y los pasos.',
     orWriteIt: 'o escríbela tú',
     linkOrSource: '🔗 Enlace o fuente',
     photoShort: 'Foto del plato',
@@ -643,6 +643,21 @@ export const es: Translations = {
     transcribeEmpty:
       'No se encontró ninguna receta en esta foto. Prueba con una foto más clara y cercana.',
     transcribeFailed: '⚠️ No se pudo leer la foto. Inténtalo de nuevo.',
+    dictate: 'Di la receta en voz alta',
+    recording: 'Te escucho…',
+    dictateTip:
+      'Di el nombre, los ingredientes con sus cantidades y luego los pasos, con tus propias palabras.',
+    dictateDone: 'Listo, rellenar',
+    dictating: 'Escribiendo tu receta…',
+    dictated: '✨ ¡Listo! Revisa los ingredientes y los pasos antes de guardar.',
+    dictateEmpty:
+      'No hemos oído ninguna receta. Inténtalo de nuevo, un poco más cerca del micrófono.',
+    dictateTooShort: 'Ha sido muy corto. Pulsa el botón otra vez y di toda la receta.',
+    dictateFailed: '⚠️ No se pudo procesar la grabación. Inténtalo de nuevo.',
+    micDenied:
+      '🎤 El micrófono está bloqueado. Permítelo para este sitio en los ajustes del navegador y vuelve a intentarlo.',
+    micFailed:
+      '⚠️ No se pudo iniciar el micrófono. Comprueba que hay uno conectado y que no lo usa otra aplicación.',
   },
   recipes: {
     favoriteAdded: '❤️ ¡Añadida a favoritos!',
@@ -663,6 +678,12 @@ export const es: Translations = {
   photoConsent: {
     title: 'Añadir fotos',
     message: 'C00K90 subirá solo las fotos que selecciones. ¿Continuar?',
+  },
+  voiceConsent: {
+    title: 'Di la receta en voz alta',
+    message:
+      'Tu grabación se envía a la IA Gemini de Google solo para escribir la receta, y no la guardamos. En la versión gratuita que usamos, Google puede usarla para mejorar sus servicios, así que no digas información personal. Después, tu navegador te pedirá el micrófono.',
+    confirm: 'Continuar',
   },
   report: {
     title: '🚩 Denunciar esta receta',

@@ -26,7 +26,7 @@ export const LEGAL_CONTENT: Partial<Record<Language, LegalSection[]>> & { en: Le
   en: [
     {
       title: 'Privacy Policy',
-      updated: 'Last updated: November 2, 2026',
+      updated: 'Last updated: December 8, 2026',
       paragraphs: [
         {
           label: 'What we collect:',
@@ -49,7 +49,7 @@ export const LEGAL_CONTENT: Partial<Record<Language, LegalSection[]>> & { en: Le
         {
           label: "Where it's stored:",
           parts: [
-            'on Firebase (Google Cloud), which acts as our data processor under its own security measures.',
+            'on Firebase (Google Cloud), which acts as our data processor under its own security measures. The database with your account data and recipes is located in the European Union, and our server functions (the welcome email, feedback emails, importing video links and counting favorites) also run in the EU.',
           ],
         },
         {
@@ -59,9 +59,15 @@ export const LEGAL_CONTENT: Partial<Record<Language, LegalSection[]>> & { en: Le
           ],
         },
         {
-          label: 'Welcome email:',
+          label: 'Dictating recipes (AI):',
           parts: [
-            "when you create an account, your email address and first name are sent to Brevo (Sendinblue SAS, France), our email provider, only to send you one welcome email. We don't send newsletters.",
+            'when you use "Say the recipe out loud", the app uses your microphone only after you press the button and agree, and only until you press "Done, fill it in" or "Cancel" (or after 5 minutes). The recording is sent to Google\'s Gemini AI (the same way as photos above) only to write the recipe down; we don\'t store the recording, only the recipe text you choose to save. On the free tier we use, Google may use the recording to improve its services, so please don\'t say personal information while recording. If you cancel, nothing is sent. You can stop using this feature anytime, and you can block the microphone for this site in your browser settings.',
+          ],
+        },
+        {
+          label: 'Emails:',
+          parts: [
+            "when you create an account, your email address and first name are sent to Brevo (Sendinblue SAS, France), our email provider, only to send you one welcome email. When you send feedback or report a recipe, your message is saved in the app for the C00K90 team and also emailed to the team through Brevo, together with your name and email address, so we can reply to you. A report also includes the recipe's name and its author's name and email address, so we can look into it. We don't send newsletters.",
           ],
         },
         {
@@ -93,7 +99,7 @@ export const LEGAL_CONTENT: Partial<Record<Language, LegalSection[]>> & { en: Le
         {
           label: 'Shared recipes:',
           parts: [
-            'if you choose "Share to Get Inspired" on a recipe, that recipe becomes visible to all signed-in users of the app, together with your public chef profile: your displayed name, profile picture and social media links. Your first and last name are never shown. Other users can follow you to see your shared recipes. You can stop sharing anytime: the recipe will no longer be visible to others, and when you no longer share any recipe, your public chef profile is removed too.',
+            'if you choose "Share to Get Inspired" on a recipe, that recipe becomes visible to all signed-in users of the app, together with your public chef profile: your displayed name, profile picture and social media links. Your first and last name are never shown. Other users can follow you to see your shared recipes, and save them to their favorites; the app then shows how many cooks saved a shared recipe (only the number, never who). You can stop sharing anytime: the recipe will no longer be visible to others, and when you no longer share any recipe, your public chef profile is removed too.',
           ],
         },
         {
@@ -153,7 +159,7 @@ export const LEGAL_CONTENT: Partial<Record<Language, LegalSection[]>> & { en: Le
   ro: [
     {
       title: 'Politica de confidențialitate',
-      updated: 'Ultima actualizare: 2 noiembrie 2026',
+      updated: 'Ultima actualizare: 8 decembrie 2026',
       paragraphs: [
         {
           label: 'Ce date colectăm:',
@@ -176,7 +182,7 @@ export const LEGAL_CONTENT: Partial<Record<Language, LegalSection[]>> & { en: Le
         {
           label: 'Unde sunt stocate:',
           parts: [
-            'pe Firebase (Google Cloud), care acționează ca persoană împuternicită de noi, cu propriile măsuri de securitate.',
+            'pe Firebase (Google Cloud), care acționează ca persoană împuternicită de noi, cu propriile măsuri de securitate. Baza de date cu datele contului și rețetele tale se află în Uniunea Europeană, iar funcțiile noastre de pe server (e-mailul de bun venit, e-mailurile cu feedback, importul linkurilor video și numărarea favoritelor) rulează tot în UE.',
           ],
         },
         {
@@ -186,9 +192,15 @@ export const LEGAL_CONTENT: Partial<Record<Language, LegalSection[]>> & { en: Le
           ],
         },
         {
-          label: 'E-mailul de bun venit:',
+          label: 'Dictarea rețetelor (AI):',
           parts: [
-            'când îți creezi un cont, adresa de e-mail și prenumele tău sunt trimise către Brevo (Sendinblue SAS, Franța), furnizorul nostru de e-mail, doar ca să-ți trimitem un singur e-mail de bun venit. Nu trimitem newslettere.',
+            'când folosești „Spune rețeta cu voce tare”, aplicația folosește microfonul doar după ce apeși butonul și ești de acord, și doar până apeși „Gata, completează” sau „Anulează” (sau după 5 minute). Înregistrarea este trimisă către inteligența artificială Gemini de la Google (la fel ca pozele de mai sus) doar ca să scrie rețeta; nu păstrăm înregistrarea, ci doar textul rețetei, dacă alegi să o salvezi. Pe varianta gratuită pe care o folosim, Google poate folosi înregistrarea ca să-și îmbunătățească serviciile, așa că te rugăm să nu spui informații personale cât înregistrezi. Dacă anulezi, nu se trimite nimic. Poți renunța oricând la această funcție și poți bloca microfonul pentru acest site din setările browserului.',
+          ],
+        },
+        {
+          label: 'E-mailuri:',
+          parts: [
+            'când îți creezi un cont, adresa de e-mail și prenumele tău sunt trimise către Brevo (Sendinblue SAS, Franța), furnizorul nostru de e-mail, doar ca să-ți trimitem un singur e-mail de bun venit. Când trimiți feedback sau raportezi o rețetă, mesajul tău este salvat în aplicație pentru echipa C00K90 și trimis echipei și pe e-mail prin Brevo, împreună cu numele și adresa ta de e-mail, ca să-ți putem răspunde. O raportare include și numele rețetei, precum și numele și adresa de e-mail a autorului ei, ca să putem verifica. Nu trimitem newslettere.',
           ],
         },
         {
@@ -220,7 +232,7 @@ export const LEGAL_CONTENT: Partial<Record<Language, LegalSection[]>> & { en: Le
         {
           label: 'Rețete distribuite:',
           parts: [
-            'dacă alegi „Distribuie în Inspirație” pentru o rețetă, aceasta devine vizibilă pentru toți utilizatorii autentificați ai aplicației, împreună cu profilul tău public de bucătar: numele afișat, fotografia de profil și linkurile către rețelele sociale. Prenumele și numele tău nu sunt afișate niciodată. Ceilalți utilizatori te pot urmări ca să-ți vadă rețetele distribuite. Poți opri distribuirea oricând: rețeta nu va mai fi vizibilă pentru ceilalți, iar când nu mai distribui nicio rețetă, profilul tău public de bucătar este șters și el.',
+            'dacă alegi „Distribuie în Inspirație” pentru o rețetă, aceasta devine vizibilă pentru toți utilizatorii autentificați ai aplicației, împreună cu profilul tău public de bucătar: numele afișat, fotografia de profil și linkurile către rețelele sociale. Prenumele și numele tău nu sunt afișate niciodată. Ceilalți utilizatori te pot urmări ca să-ți vadă rețetele distribuite și le pot salva la favorite; aplicația arată apoi de câți bucătari a fost salvată o rețetă distribuită (doar numărul, niciodată cine). Poți opri distribuirea oricând: rețeta nu va mai fi vizibilă pentru ceilalți, iar când nu mai distribui nicio rețetă, profilul tău public de bucătar este șters și el.',
           ],
         },
         {

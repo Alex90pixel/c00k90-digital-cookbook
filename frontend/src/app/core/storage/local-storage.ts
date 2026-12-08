@@ -24,6 +24,7 @@ export const STORAGE_KEYS = {
   theme: 'c00k90-theme',
   consent: 'c00k90-consent',
   photoConsent: 'c00k90-photo-ok',
+  voiceConsent: 'c00k90-voice-ok',
   language: 'c00k90-lang',
   guideSeen: 'c00k90-guide-seen',
 } as const;

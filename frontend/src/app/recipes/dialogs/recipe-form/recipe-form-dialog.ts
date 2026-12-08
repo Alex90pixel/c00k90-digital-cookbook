@@ -4,6 +4,7 @@ import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormField, form, min, required, validate } from '@angular/forms/signals';
 import { filter, merge } from 'rxjs';
+import { VoiceRecorder, isMicPermissionError } from '../../../core/audio/voice-recorder';
 import { ImageRegion } from '../../../core/images/models/image-region.model';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslationKey, TranslationParams } from '../../../core/i18n/i18n.types';
@@ -11,6 +12,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ToastService } from '../../../core/toast/toast.service';
 import { AppDialog } from '../../../shared/dialog/app-dialog.service';
 import { PhotoConsent } from '../../../shared/dialog/photo-consent.service';
+import { VoiceConsent } from '../../../shared/dialog/voice-consent.service';
 import { AllergenDetectService } from '../../data/allergen-detect.service';
 import { NutritionService } from '../../data/nutrition.service';
 import { RecipeEnrichService } from '../../data/recipe-enrich.service';
@@ -29,6 +31,7 @@ import { recipeImages, safeImageUrl } from '../../domain/recipe-images';
 import { TimeEstimate, estimateTimeAndServings } from '../../domain/time-estimate';
 import { youtubeVideoId } from '../../domain/video';
 import { FormPhoto, RecipeFormValue } from '../../models/recipe-form.model';
+import { TranscribedRecipe } from '../../models/transcription.model';
 import {
   CATEGORIES,
   DIFFICULTIES,
@@ -61,6 +64,7 @@ export class RecipeFormDialog {
   private readonly enricher = inject(RecipeEnrichService);
   private readonly dialog = inject(AppDialog);
   private readonly photoConsent = inject(PhotoConsent);
+  private readonly voiceConsent = inject(VoiceConsent);
   private readonly toast = inject(ToastService);
   protected readonly i18n = inject(I18nService);
 
@@ -142,6 +146,21 @@ export class RecipeFormDialog {
   protected readonly transcribing = signal(false);
   protected readonly transcribeStatus = signal<TranslationKey | null>(null);
 
+  // Dictation: the cook says the recipe out loud and the AI writes it down.
+  protected readonly canDictate = VoiceRecorder.isSupported();
+  protected readonly maxDictationLabel = clock(MAX_DICTATION_SECONDS);
+  private readonly recorder = new VoiceRecorder(MAX_DICTATION_SECONDS, () => {
+    void this.finishDictation();
+  });
+  protected readonly recording = this.recorder.recording;
+  protected readonly recordingTime = computed(() => clock(this.recorder.seconds()));
+  protected readonly dictating = signal(false);
+  protected readonly dictateStatus = signal<TranslationKey | null>(null);
+  /** Only one way of filling in the form at a time (photo or voice). */
+  protected readonly quickFillBusy = computed(
+    () => this.transcribing() || this.dictating() || this.recording(),
+  );
+
   // Allergen suggestions from the ingredients.
   protected readonly detectingAllergens = signal(false);
   protected readonly allergenStatus = signal<ImportStatus | null>(null);
@@ -161,7 +180,11 @@ export class RecipeFormDialog {
     merge(this.ref.backdropClick, this.ref.keydownEvents.pipe(filter((e) => e.key === 'Escape')))
       .pipe(takeUntilDestroyed())
       .subscribe(() => void this.cancel());
-    inject(DestroyRef).onDestroy(() => this.revokePreviews(this.photos()));
+    inject(DestroyRef).onDestroy(() => {
+      this.revokePreviews(this.photos());
+      // Closing the form while recording turns the microphone off and drops the recording.
+      this.recorder.cancel();
+    });
   }
 
   // ----- Lists -----
@@ -386,31 +409,13 @@ export class RecipeFormDialog {
   protected async transcribeNotebook(input: HTMLInputElement): Promise<void> {
     const file = input.files?.[0];
     input.value = '';
-    if (!file || !file.type.startsWith('image/') || this.transcribing()) return;
+    if (!file || !file.type.startsWith('image/') || this.quickFillBusy()) return;
     this.transcribing.set(true);
     this.transcribeStatus.set('form.transcribing');
     try {
       const photo = await this.photoService.prepare(file);
       const recipe = await this.transcriber.transcribe(photo);
-      if (recipe.name && !this.model().name.trim()) {
-        this.recipeForm.name().value.set(recipe.name);
-        this.recipeForm.name().markAsDirty();
-      }
-      if (recipe.source && !this.model().source.trim()) {
-        this.recipeForm.source().value.set(recipe.source);
-        this.recipeForm.source().markAsDirty();
-      }
-      // Numbers printed on the page win over the app's own estimate (filled in below).
-      this.model.update((v) => ({
-        ...v,
-        servings: v.servings ?? recipe.servings ?? null,
-        prepTime: v.prepTime ?? recipe.prepTime ?? null,
-        cookTime: v.cookTime ?? recipe.cookTime ?? null,
-      }));
-      this.ingredientsPaste.set(recipe.ingredients.join('\n'));
-      this.stepsPaste.set(recipe.steps.join('\n'));
-      this.addPastedIngredients();
-      this.addPastedSteps();
+      this.fillFromTranscription(recipe);
       const addedPhoto = await this.addDishPhoto(file, recipe.dishPhoto);
       this.transcribeStatus.set(
         !recipe.ingredients.length && !recipe.steps.length
@@ -425,6 +430,74 @@ export class RecipeFormDialog {
     } finally {
       this.transcribing.set(false);
     }
+  }
+
+  /** Fills the form with what the AI read (from a photo) or heard (from a recording). */
+  private fillFromTranscription(recipe: TranscribedRecipe): void {
+    if (recipe.name && !this.model().name.trim()) {
+      this.recipeForm.name().value.set(recipe.name);
+      this.recipeForm.name().markAsDirty();
+    }
+    if (recipe.source && !this.model().source.trim()) {
+      this.recipeForm.source().value.set(recipe.source);
+      this.recipeForm.source().markAsDirty();
+    }
+    // Numbers on the page (or said out loud) win over the app's own estimate (filled in below).
+    this.model.update((v) => ({
+      ...v,
+      servings: v.servings ?? recipe.servings ?? null,
+      prepTime: v.prepTime ?? recipe.prepTime ?? null,
+      cookTime: v.cookTime ?? recipe.cookTime ?? null,
+    }));
+    this.ingredientsPaste.set(recipe.ingredients.join('\n'));
+    this.stepsPaste.set(recipe.steps.join('\n'));
+    this.addPastedIngredients();
+    this.addPastedSteps();
+  }
+
+  // ----- Dictation -----
+
+  protected async startDictation(): Promise<void> {
+    if (this.quickFillBusy()) return;
+    if (!(await this.voiceConsent.ask())) return;
+    this.dictateStatus.set(null);
+    try {
+      await this.recorder.start();
+    } catch (error) {
+      console.error('Could not start the microphone', error);
+      this.dictateStatus.set(isMicPermissionError(error) ? 'form.micDenied' : 'form.micFailed');
+    }
+  }
+
+  /** Stops recording and fills the form with the recipe the AI heard. */
+  protected async finishDictation(): Promise<void> {
+    if (!this.recording() || this.dictating()) return;
+    const seconds = this.recorder.seconds();
+    this.dictating.set(true);
+    this.dictateStatus.set('form.dictating');
+    try {
+      const recording = await this.recorder.stop();
+      // A second or two can't hold a recipe: don't spend an AI request on it.
+      if (seconds < MIN_DICTATION_SECONDS) {
+        this.dictateStatus.set('form.dictateTooShort');
+        return;
+      }
+      const recipe = await this.transcriber.transcribeVoice(recording);
+      this.fillFromTranscription(recipe);
+      this.dictateStatus.set(
+        !recipe.ingredients.length && !recipe.steps.length ? 'form.dictateEmpty' : 'form.dictated',
+      );
+    } catch (error) {
+      console.error('Dictation failed', error);
+      this.dictateStatus.set('form.dictateFailed');
+    } finally {
+      this.dictating.set(false);
+    }
+  }
+
+  protected cancelDictation(): void {
+    this.recorder.cancel();
+    this.dictateStatus.set(null);
   }
 
   /** Adds the dish photo found on the page (if any) to the recipe photos. */
@@ -551,4 +624,13 @@ export function hasOptionalDetails(value: RecipeFormValue): boolean {
     !!value.notes.trim() ||
     !!value.videoUrl.trim()
   );
+}
+
+/** Long enough for a recipe, short enough to stay well under Gemini's request size. */
+const MAX_DICTATION_SECONDS = 5 * 60;
+const MIN_DICTATION_SECONDS = 2;
+
+/** 75 → "1:15". */
+function clock(seconds: number): string {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }

@@ -533,7 +533,8 @@ export const it: Translations = {
     totalTime: '⏱ Tempo totale',
     estimatedAuto: 'stimato dai passaggi, puoi cambiarlo',
     quickTitle: '⚡ Compilala per me (facoltativo)',
-    quickHint: 'Fotografa una ricetta scritta e compiliamo noi ingredienti e passaggi.',
+    quickHint:
+      'Fotografa una ricetta scritta o dilla ad alta voce, e compiliamo noi ingredienti e passaggi.',
     orWriteIt: 'oppure scrivila tu',
     linkOrSource: '🔗 Link o fonte',
     photoShort: 'Foto del piatto',
@@ -641,6 +642,19 @@ export const it: Translations = {
     transcribeEmpty:
       'Nessuna ricetta trovata in questa foto. Prova con una foto più nitida e più vicina.',
     transcribeFailed: '⚠️ Impossibile leggere la foto. Riprova.',
+    dictate: 'Di’ la ricetta ad alta voce',
+    recording: 'Ti ascolto…',
+    dictateTip: 'Di’ il nome, gli ingredienti con le quantità e poi i passaggi, con parole tue.',
+    dictateDone: 'Fatto, compila',
+    dictating: 'Stiamo scrivendo la tua ricetta…',
+    dictated: '✨ Fatto! Controlla ingredienti e passaggi prima di salvare.',
+    dictateEmpty: 'Non abbiamo sentito nessuna ricetta. Riprova, un po’ più vicino al microfono.',
+    dictateTooShort: 'È stato molto breve. Premi di nuovo il pulsante e di’ tutta la ricetta.',
+    dictateFailed: '⚠️ Impossibile elaborare la registrazione. Riprova.',
+    micDenied:
+      '🎤 Il microfono è bloccato. Consentilo per questo sito nelle impostazioni del browser, poi riprova.',
+    micFailed:
+      '⚠️ Impossibile avviare il microfono. Controlla che sia collegato e non usato da un’altra app.',
   },
   recipes: {
     favoriteAdded: '❤️ Aggiunta ai preferiti!',
@@ -661,6 +675,12 @@ export const it: Translations = {
   photoConsent: {
     title: 'Aggiungi foto',
     message: 'C00K90 caricherà solo le foto che selezioni. Continuare?',
+  },
+  voiceConsent: {
+    title: 'Di’ la ricetta ad alta voce',
+    message:
+      'La tua registrazione viene inviata all’IA Gemini di Google solo per scrivere la ricetta, e non la conserviamo. Nella versione gratuita che usiamo, Google può usarla per migliorare i suoi servizi, quindi non dire informazioni personali. Poi il browser ti chiederà il microfono.',
+    confirm: 'Continua',
   },
   report: {
     title: '🚩 Segnala questa ricetta',

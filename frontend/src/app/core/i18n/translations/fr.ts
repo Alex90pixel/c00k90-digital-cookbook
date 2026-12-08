@@ -539,7 +539,7 @@ export const fr: Translations = {
     estimatedAuto: "estimé d'après les étapes, modifiable",
     quickTitle: '⚡ Remplis-la pour moi (facultatif)',
     quickHint:
-      'Prenez en photo une recette écrite et nous remplissons les ingrédients et les étapes pour vous.',
+      'Prenez en photo une recette écrite ou dites-la à voix haute, et nous remplissons les ingrédients et les étapes pour vous.',
     orWriteIt: 'ou écrivez-la vous-même',
     linkOrSource: '🔗 Lien ou source',
     photoShort: 'Photo du plat',
@@ -648,6 +648,21 @@ export const fr: Translations = {
     transcribeEmpty:
       'Aucune recette trouvée sur cette photo. Essayez une photo plus nette et plus proche.',
     transcribeFailed: '⚠️ Impossible de lire la photo. Veuillez réessayer.',
+    dictate: 'Dire la recette à voix haute',
+    recording: 'Je vous écoute…',
+    dictateTip:
+      'Dites le nom, les ingrédients avec leurs quantités, puis les étapes, avec vos propres mots.',
+    dictateDone: 'Terminé, remplir',
+    dictating: 'Nous écrivons votre recette…',
+    dictated: '✨ C’est fait ! Vérifiez les ingrédients et les étapes avant d’enregistrer.',
+    dictateEmpty: 'Nous n’avons pas entendu de recette. Réessayez, un peu plus près du micro.',
+    dictateTooShort:
+      'C’était très court. Appuyez de nouveau sur le bouton et dites toute la recette.',
+    dictateFailed: '⚠️ Impossible de traiter l’enregistrement. Veuillez réessayer.',
+    micDenied:
+      '🎤 Le micro est bloqué. Autorisez-le pour ce site dans les réglages du navigateur, puis réessayez.',
+    micFailed:
+      '⚠️ Impossible de démarrer le micro. Vérifiez qu’il est branché et qu’aucune autre application ne l’utilise.',
   },
   recipes: {
     favoriteAdded: '❤️ Ajoutée aux favoris !',
@@ -668,6 +683,12 @@ export const fr: Translations = {
   photoConsent: {
     title: 'Ajouter des photos',
     message: 'C00K90 enverra uniquement les photos que vous sélectionnez. Continuer ?',
+  },
+  voiceConsent: {
+    title: 'Dire la recette à voix haute',
+    message:
+      'Votre enregistrement est envoyé à l’IA Gemini de Google uniquement pour écrire la recette, et nous ne le conservons pas. Dans la version gratuite que nous utilisons, Google peut l’utiliser pour améliorer ses services : merci de ne pas dire d’informations personnelles. Votre navigateur vous demandera ensuite l’accès au micro.',
+    confirm: 'Continuer',
   },
   report: {
     title: '🚩 Signaler cette recette',

@@ -1,6 +1,6 @@
 import { ImageRegion } from '../../core/images/models/image-region.model';
 
-/** What the AI read from a photo of a handwritten recipe. */
+/** What the AI read from a photo of a handwritten recipe, or heard in a dictated one. */
 export interface TranscribedRecipe {
   name: string;
   /** One ingredient per line, e.g. "200 g faina". */

@@ -547,7 +547,8 @@ export const ro: Translations = {
     totalTime: '⏱ Timp total',
     estimatedAuto: 'estimat din pași, îl poți schimba',
     quickTitle: '⚡ Completează-mi rețeta (opțional)',
-    quickHint: 'Fă o poză unei rețete scrise și completăm noi ingredientele și pașii.',
+    quickHint:
+      'Fă o poză unei rețete scrise sau spune-o cu voce tare, și completăm noi ingredientele și pașii.',
     orWriteIt: 'sau scrie-o tu',
     linkOrSource: '🔗 Link sau sursă',
     photoShort: 'Poza mâncării',
@@ -656,6 +657,19 @@ export const ro: Translations = {
       '✨ Gata! Am adăugat și poza mâncării. Verifică totul înainte să salvezi.',
     transcribeEmpty: 'N-am găsit o rețetă în poză. Încearcă o poză mai clară, de mai aproape.',
     transcribeFailed: '⚠️ Nu am putut citi poza. Încearcă din nou.',
+    dictate: 'Spune rețeta cu voce tare',
+    recording: 'Te ascult…',
+    dictateTip: 'Spune numele, ingredientele cu cantitățile lor, apoi pașii, cu cuvintele tale.',
+    dictateDone: 'Gata, completează',
+    dictating: 'Scriem rețeta ta…',
+    dictated: '✨ Gata! Verifică ingredientele și pașii înainte să salvezi.',
+    dictateEmpty: 'Nu am auzit o rețetă. Încearcă din nou, puțin mai aproape de microfon.',
+    dictateTooShort: 'A fost foarte scurt. Apasă din nou butonul și spune toată rețeta.',
+    dictateFailed: '⚠️ Nu am putut procesa înregistrarea. Încearcă din nou.',
+    micDenied:
+      '🎤 Microfonul este blocat. Permite-l pentru acest site din setările browserului, apoi încearcă din nou.',
+    micFailed:
+      '⚠️ Nu am putut porni microfonul. Verifică dacă este conectat și nu e folosit de altă aplicație.',
   },
   recipes: {
     favoriteAdded: '❤️ Adăugată la favorite!',
@@ -676,6 +690,12 @@ export const ro: Translations = {
   photoConsent: {
     title: 'Adaugă fotografii',
     message: 'C00K90 va încărca doar fotografiile pe care le alegi. Continui?',
+  },
+  voiceConsent: {
+    title: 'Spune rețeta cu voce tare',
+    message:
+      'Înregistrarea ta este trimisă către inteligența artificială Gemini de la Google doar ca să scrie rețeta, iar noi nu o păstrăm. Pe varianta gratuită pe care o folosim, Google o poate folosi ca să-și îmbunătățească serviciile, așa că te rugăm să nu spui informații personale. Apoi browserul îți va cere acces la microfon.',
+    confirm: 'Continuă',
   },
   report: {
     title: '🚩 Raportează această rețetă',

@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Subject } from 'rxjs';
 import { AppDialog } from '../../../shared/dialog/app-dialog.service';
 import { PhotoConsent } from '../../../shared/dialog/photo-consent.service';
+import { VoiceConsent } from '../../../shared/dialog/voice-consent.service';
 import { NotebookTranscribeService } from '../../data/notebook-transcribe.service';
 import { NutritionService } from '../../data/nutrition.service';
 import { RecipeImportService } from '../../data/recipe-import.service';
@@ -14,7 +15,7 @@ import { formToRecipeData } from '../../domain/recipe-form';
 import { RecipeFormValue } from '../../models/recipe-form.model';
 import { RecipeFormDialog } from './recipe-form-dialog';
 
-async function setup() {
+async function setup(transcriber: object = {}) {
   const save = vi.fn().mockResolvedValue(true);
   const close = vi.fn();
   TestBed.configureTestingModule({
@@ -28,7 +29,7 @@ async function setup() {
       { provide: RecipeStore, useValue: { save } },
       { provide: RecipePhotoService, useValue: {} },
       { provide: RecipeImportService, useValue: {} },
-      { provide: NotebookTranscribeService, useValue: {} },
+      { provide: NotebookTranscribeService, useValue: transcriber },
       { provide: NutritionService, useValue: { estimate: () => null } },
       // The AI is offline in tests: the form saves without what it would have added.
       {
@@ -41,6 +42,7 @@ async function setup() {
       },
       { provide: AppDialog, useValue: { confirm: vi.fn().mockResolvedValue(true) } },
       { provide: PhotoConsent, useValue: { ask: vi.fn().mockResolvedValue(true) } },
+      { provide: VoiceConsent, useValue: { ask: vi.fn().mockResolvedValue(true) } },
     ],
   });
   const fixture = TestBed.createComponent(RecipeFormDialog);
@@ -198,5 +200,121 @@ describe('RecipeFormDialog saving', () => {
 
     expect(savedValue().ingredients.map((i) => i.name)).toEqual(['bread', 'butter']);
     expect(savedValue().steps).toEqual(['Toast the bread', 'Spread the butter']);
+  });
+});
+
+describe('RecipeFormDialog dictation', () => {
+  const stopTrack = vi.fn();
+  let getUserMedia: ReturnType<typeof vi.fn>;
+
+  /** A stand-in for the browser's recorder: hands over one small chunk when stopped. */
+  class FakeMediaRecorder {
+    state = 'inactive';
+    mimeType = 'audio/webm';
+    ondataavailable: ((event: { data: Blob }) => void) | null = null;
+    onstop: (() => void) | null = null;
+    onerror: ((event: unknown) => void) | null = null;
+    start() {
+      this.state = 'recording';
+    }
+    stop() {
+      this.state = 'inactive';
+      this.ondataavailable?.({ data: new Blob(['sound'], { type: 'audio/webm' }) });
+      this.onstop?.();
+    }
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] });
+    vi.stubGlobal('MediaRecorder', FakeMediaRecorder);
+    getUserMedia = vi.fn().mockResolvedValue({ getTracks: () => [{ stop: stopTrack }] });
+    Object.defineProperty(navigator, 'mediaDevices', {
+      value: { getUserMedia },
+      configurable: true,
+    });
+    stopTrack.mockClear();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    Reflect.deleteProperty(navigator, 'mediaDevices');
+  });
+
+  /** The microphone and the AI answer asynchronously; let them finish, then update the view. */
+  const settle = async (fixture: { detectChanges(): void; whenStable(): Promise<unknown> }) => {
+    for (let i = 0; i < 5; i++) await new Promise((resolve) => setTimeout(resolve));
+    fixture.detectChanges();
+    await fixture.whenStable();
+  };
+
+  const transcribeVoice = () =>
+    vi.fn().mockResolvedValue({
+      name: 'Clătite',
+      ingredients: ['500 ml lapte', '2 ouă'],
+      steps: ['Bate ouăle cu laptele.', 'Prăjește clătitele.'],
+      source: '',
+      servings: 4,
+    });
+
+  it('fills the form with the recipe heard in the recording, then turns the microphone off', async () => {
+    const transcriber = { transcribeVoice: transcribeVoice() };
+    const { element, fixture, choose, click, savedValue } = await setup(transcriber);
+    await click('Say the recipe out loud');
+    await settle(fixture);
+    expect(getUserMedia).toHaveBeenCalledTimes(1);
+    expect(element.querySelector('.dictation')?.textContent).toContain('Listening…');
+
+    vi.advanceTimersByTime(3000);
+    fixture.detectChanges();
+    expect(element.querySelector('.rec-time')?.textContent).toContain('0:03 / 5:00');
+
+    await click('Done, fill it in');
+    await settle(fixture);
+    expect(transcriber.transcribeVoice).toHaveBeenCalledWith(expect.any(Blob));
+    expect(stopTrack).toHaveBeenCalled();
+    expect(element.querySelector('.dictation')).toBeNull();
+    expect(element.textContent).toContain(
+      '✨ Done! Check the ingredients and steps before saving.',
+    );
+
+    choose('#recipe-category', 'Breakfast');
+    await click('Save Recipe');
+    expect(savedValue().name).toBe('Clătite');
+    expect(savedValue().ingredients).toEqual([
+      { qty: '500', unit: 'ml', name: 'lapte' },
+      { qty: '2', unit: '', name: 'ouă' },
+    ]);
+    expect(savedValue().steps).toEqual(['Bate ouăle cu laptele.', 'Prăjește clătitele.']);
+    expect(savedValue().servings).toBe(4);
+  });
+
+  it('sends nothing when the recording is cancelled or too short', async () => {
+    const transcriber = { transcribeVoice: transcribeVoice() };
+    const { element, fixture, click } = await setup(transcriber);
+
+    await click('Say the recipe out loud');
+    await settle(fixture);
+    await click('Cancel');
+    expect(stopTrack).toHaveBeenCalled();
+    expect(element.querySelector('.dictation')).toBeNull();
+
+    await click('Say the recipe out loud');
+    await settle(fixture);
+    vi.advanceTimersByTime(1000);
+    fixture.detectChanges();
+    await click('Done, fill it in');
+    await settle(fixture);
+    expect(element.textContent).toContain('That was very short.');
+    expect(transcriber.transcribeVoice).not.toHaveBeenCalled();
+  });
+
+  it('explains when the microphone is blocked', async () => {
+    getUserMedia.mockRejectedValue(Object.assign(new Error('denied'), { name: 'NotAllowedError' }));
+    const { element, fixture, click } = await setup({ transcribeVoice: transcribeVoice() });
+    await click('Say the recipe out loud');
+    await settle(fixture);
+    expect(element.textContent).toContain('The microphone is blocked.');
+    expect(element.querySelector('.dictation')).toBeNull();
   });
 });

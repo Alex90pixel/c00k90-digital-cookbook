@@ -538,7 +538,7 @@ export const de: Translations = {
     estimatedAuto: 'aus den Schritten geschätzt, du kannst sie ändern',
     quickTitle: '⚡ Für mich ausfüllen (optional)',
     quickHint:
-      'Fotografiere ein geschriebenes Rezept und wir füllen Zutaten und Schritte für dich aus.',
+      'Fotografiere ein geschriebenes Rezept oder sprich es laut aus, und wir füllen Zutaten und Schritte für dich aus.',
     orWriteIt: 'oder schreib es selbst',
     linkOrSource: '🔗 Link oder Quelle',
     photoShort: 'Foto vom Gericht',
@@ -648,6 +648,21 @@ export const de: Translations = {
     transcribeEmpty:
       'Auf diesem Foto wurde kein Rezept gefunden. Versuche ein schärferes Foto aus der Nähe.',
     transcribeFailed: '⚠️ Das Foto konnte nicht gelesen werden. Bitte versuche es noch einmal.',
+    dictate: 'Rezept laut aussprechen',
+    recording: 'Ich höre zu…',
+    dictateTip:
+      'Sag den Namen, die Zutaten mit Mengen und dann die Schritte, ganz in deinen Worten.',
+    dictateDone: 'Fertig, ausfüllen',
+    dictating: 'Dein Rezept wird aufgeschrieben…',
+    dictated: '✨ Fertig! Prüfe Zutaten und Schritte vor dem Speichern.',
+    dictateEmpty: 'Wir konnten kein Rezept hören. Versuch es noch einmal, etwas näher am Mikrofon.',
+    dictateTooShort: 'Das war sehr kurz. Drück den Knopf noch einmal und sag das ganze Rezept.',
+    dictateFailed:
+      '⚠️ Die Aufnahme konnte nicht verarbeitet werden. Bitte versuche es noch einmal.',
+    micDenied:
+      '🎤 Das Mikrofon ist blockiert. Erlaube es für diese Seite in den Browsereinstellungen und versuche es dann erneut.',
+    micFailed:
+      '⚠️ Das Mikrofon konnte nicht gestartet werden. Prüfe, ob eines angeschlossen ist und nicht von einer anderen App benutzt wird.',
   },
   recipes: {
     favoriteAdded: '❤️ Zu Favoriten hinzugefügt!',
@@ -668,6 +683,12 @@ export const de: Translations = {
   photoConsent: {
     title: 'Fotos hinzufügen',
     message: 'C00K90 lädt nur die Fotos hoch, die du auswählst. Fortfahren?',
+  },
+  voiceConsent: {
+    title: 'Rezept laut aussprechen',
+    message:
+      'Deine Aufnahme wird nur an die KI Gemini von Google gesendet, um das Rezept aufzuschreiben, und wir speichern sie nicht. In der kostenlosen Version, die wir nutzen, kann Google sie zur Verbesserung seiner Dienste verwenden, also sag bitte keine persönlichen Informationen. Danach fragt dein Browser nach dem Mikrofon.',
+    confirm: 'Weiter',
   },
   report: {
     title: '🚩 Dieses Rezept melden',
